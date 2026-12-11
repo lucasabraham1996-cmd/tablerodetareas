@@ -1,18 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4c7dff" />
+  <meta name="theme-color" content="#f4f6f9" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="app-version" content="2026.12.11.studio.2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icon-192.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="https://lucasabraham1996-cmd.github.io/tablerodetareas/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="https://lucasabraham1996-cmd.github.io/tablerodetareas/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>Acciones móvil</title>
   <style>
     :root{
@@ -195,7 +200,7 @@
 
     .filters-grid{
       display:grid;
-      grid-template-columns:minmax(230px,1.4fr) 180px 180px 180px 180px auto;
+      grid-template-columns:minmax(230px,1.4fr) 165px 165px 165px 165px 165px auto;
       gap:10px;
     }
 
@@ -345,6 +350,7 @@
       background:#f3f6fb;
       padding:8px;
       box-shadow:0 1px 0 rgba(255,255,255,.65) inset;
+      overflow:visible;
     }
     .compact .task{padding:7px}
 
@@ -376,7 +382,7 @@
       flex:0 0 auto;
     }
 
-    .task-main{flex:1;min-width:0}
+    .task-main{flex:1;min-width:0;overflow:visible}
 
     .task-title{
       font-weight:800;
@@ -393,6 +399,136 @@
       font-size:.8rem;
       line-height:1.36;
       white-space:pre-wrap;
+    }
+
+    .subtasks-block{
+      margin-top:9px;
+      padding:9px;
+      border:1px solid rgba(69,82,112,.12);
+      border-radius:10px;
+      background:rgba(255,255,255,.52);
+      box-shadow:0 1px 0 rgba(255,255,255,.72) inset;
+    }
+    .subtask-progress-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:7px;
+      font-size:.72rem;
+      color:#53617d;
+    }
+    .subtask-progress-label{
+      display:flex;
+      align-items:center;
+      gap:5px;
+      min-width:0;
+      font-weight:700;
+    }
+    .subtask-progress-label svg{width:14px;height:14px}
+    .subtask-progress-label strong{color:#283752}
+    .subtask-progress-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:38px;
+      height:25px;
+      padding:0 7px;
+      border-radius:999px;
+      border:1px solid color-mix(in srgb, var(--accent, #6f8bd9) 52%, white);
+      background:color-mix(in srgb, var(--accent, #6f8bd9) 12%, white);
+      color:#2d3a55;
+      font-weight:800;
+      font-size:.69rem;
+      letter-spacing:-.01em;
+    }
+    .subtask-progress-track{
+      position:relative;
+      height:8px;
+      overflow:hidden;
+      border-radius:999px;
+      background:#dfe5ee;
+      box-shadow:inset 0 1px 2px rgba(42,56,83,.12);
+    }
+    .subtask-progress-fill{
+      position:relative;
+      height:100%;
+      min-width:0;
+      border-radius:inherit;
+      background:var(--accent, #6f8bd9);
+      transition:width .28s ease;
+      overflow:hidden;
+    }
+    .subtask-progress-fill::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0 7px, rgba(255,255,255,.04) 7px 14px);
+    }
+    .subtask-list{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      margin-top:8px;
+    }
+    .subtask-item{
+      display:flex;
+      align-items:flex-start;
+      gap:7px;
+      min-width:0;
+      padding:4px 2px;
+      font-size:.75rem;
+      color:#34425e;
+      line-height:1.3;
+    }
+    .subtask-check{
+      width:15px;
+      height:15px;
+      flex:0 0 auto;
+      margin:1px 0 0;
+      accent-color:var(--accent, #5d7fd8);
+      cursor:pointer;
+    }
+    .subtask-text{
+      min-width:0;
+      word-break:break-word;
+    }
+    .subtask-item.is-done .subtask-text{
+      text-decoration:line-through;
+      color:#8691a6;
+    }
+    .task.done .subtasks-block{opacity:.78}
+
+    .subtask-editor{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+      margin-top:8px;
+    }
+    .subtask-edit-row{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) auto;
+      align-items:center;
+      gap:8px;
+      padding:7px;
+      border:1px solid var(--line-soft);
+      background:#fafcff;
+      border-radius:9px;
+    }
+    .subtask-edit-row .field{padding:8px 10px}
+    .subtask-add-row{
+      display:flex;
+      gap:7px;
+      margin-top:8px;
+    }
+    .subtask-add-row .field{flex:1}
+    .subtask-empty{
+      padding:10px;
+      border:1px dashed var(--line);
+      border-radius:9px;
+      color:var(--muted);
+      font-size:.78rem;
+      background:#fbfcfe;
     }
 
     .task-tags{
@@ -706,6 +842,80 @@
       box-shadow:var(--shadow);
     }
 
+
+    /* Resúmenes clickeables */
+    .stat{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .stat:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(26,40,71,.13);border-color:#b7c5df}
+    .stat:focus-visible{outline:3px solid rgba(76,125,255,.26);outline-offset:2px}
+
+    /* Tareas mensuales: identidad visual propia */
+    .task.monthly{box-shadow:inset 0 0 0 1px rgba(124,92,224,.12)}
+    .tag.monthly-tag{background:#ede5ff;border-color:#c7b5f3;color:#593cae;font-weight:800}
+    .tag.daily-tag{background:#e4f4ff;border-color:#abd8f2;color:#176b96;font-weight:800}
+
+    /* Modal de listado por resumen */
+    #taskListDialog{width:min(920px,calc(100% - 24px))}
+    .summary-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+    .summary-modal-title{display:flex;align-items:center;gap:10px}
+    .summary-modal-title h3{margin:0}
+    .summary-modal-sub{margin-top:4px;color:var(--muted);font-size:.82rem}
+    .summary-list{display:grid;gap:9px;max-height:65vh;overflow:auto;padding:2px}
+    .summary-item{border:1px solid var(--line-soft);border-radius:12px;padding:12px;background:#fbfcff;cursor:pointer;transition:.18s ease}
+    .summary-item:hover{transform:translateY(-1px);border-color:#b9c7e2;box-shadow:0 8px 18px rgba(26,40,71,.08)}
+    .summary-item.overdue-summary{background:#fff1f1;border-color:#eab9b9}
+    .summary-item.today-summary{background:#fff8e8;border-color:#ead49b}
+    .summary-item.monthly-summary{box-shadow:inset 4px 0 0 #7c5ce0}
+    .summary-item-title{font-weight:800;font-size:.9rem}
+    .summary-item-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;color:#596783;font-size:.76rem}
+    .summary-due-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+    .summary-due-tabs[hidden]{display:none}
+    .summary-due-tabs .btn[aria-pressed="true"]{background:#fff0f0;border-color:#e4b7b7;color:#842a2a;font-weight:800}
+    .summary-item.has-complete{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .summary-item-main{flex:1;min-width:0;overflow-wrap:anywhere}
+    .summary-complete.btn{background:#eaf5e8;border-color:#aacba4;color:#285b31;font-weight:700;flex-shrink:0;white-space:nowrap}
+    .summary-complete.btn:hover{background:#d9eed5}
+    .floating-due-all.btn{margin-top:9px;width:100%;justify-content:center}
+    #overdueBtn{background:#fff1f1;border-color:#e4b7b7;color:#842a2a}
+    @media(max-width:540px){.summary-item.has-complete{align-items:stretch;flex-direction:column}.summary-complete.btn{align-self:flex-end}}
+
+    /* Avisos: vencidas en rojo, hoy en ámbar */
+    .floating-due-item{cursor:pointer;transition:.15s ease}
+    .floating-due-item:hover{transform:translateX(-2px)}
+    .floating-due-item.is-overdue{background:#ffe8e8;border-color:#e8aaaa;color:#7c2929}
+    .floating-due-item.is-today{background:#fff6dc;border-color:#e9ce80;color:#71530f}
+    .floating-due-alert.has-overdue{border-color:#df9696}
+    .floating-due-alert.only-today{border-color:#e5c96d}
+
+    .recurrence-day-wrap[hidden]{display:none}
+
+
+    /* Tipos de acción: color semántico de tarjeta + selector rápido */
+    .task-type-wrap{position:relative;margin-top:8px;display:block;width:100%;max-width:100%}
+    .task-type-button{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;max-width:100%;border:1px solid var(--type-border,#bdc9df);background:var(--type-soft,#eef3fb);color:#273652;border-radius:9px;padding:6px 9px;cursor:pointer;font-size:.72rem;font-weight:800;line-height:1.1}
+    .task-type-button:hover{filter:brightness(.985);transform:translateY(-1px)}
+    .task-type-button svg{width:14px;height:14px;flex:0 0 auto}
+    .task-type-button .type-label{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .task-type-menu{position:static;width:100%;max-width:100%;margin-top:6px;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 18px rgba(25,40,71,.10);display:flex;flex-direction:column;gap:5px}
+    .task-type-menu[hidden]{display:none}
+    .task-type-option{min-width:0;width:100%;border:1px solid var(--line-soft);background:#fafcff;color:#33425f;border-radius:8px;padding:8px 9px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;line-height:1.25;white-space:normal}
+    .task-type-option:hover{background:#f1f5fb;border-color:#bdc9df}
+    .task-type-option svg{width:14px;height:14px;flex:0 0 auto;margin-top:1px}
+    .task-type-option span:last-child{min-width:0;overflow-wrap:anywhere}
+    .type-dot{width:9px;height:9px;border-radius:999px;flex:0 0 auto;margin-top:2px}
+    .deadline-box{margin-top:9px;padding:9px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#34435f;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.72rem}
+    .deadline-box .deadline-main{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+    .deadline-box svg{width:15px;height:15px;flex:0 0 auto}
+    .deadline-box strong{font-size:.78rem;white-space:nowrap}
+    .deadline-box .deadline-relative{font-weight:800;text-align:right}
+    .deadline-box.no-date{color:#71809b;background:#f7f9fc}
+    .deadline-box.soon{background:#fff9e8;border-color:#e6cf8a;color:#735717}
+    .deadline-box.urgent,.deadline-box.overdue{background:#fff0f0;border-color:#e0a0a0;color:#8e2525;box-shadow:inset 4px 0 0 #d92d20}
+    .task.urgent-card{border-width:2px}
+    .task.done .deadline-box{opacity:.65;box-shadow:none}
+    .action-type-config-list{display:flex;flex-direction:column;gap:8px}
+    .action-type-config-row{display:grid;grid-template-columns:minmax(160px,1.4fr) 82px minmax(145px,1fr) auto;gap:8px;align-items:center}
+    .action-type-config-row .field{min-width:0}
+
     @media (max-width:1180px){
       header{position:static;flex-direction:column;align-items:flex-start}
       .toolbar{justify-content:flex-start}
@@ -729,8 +939,71 @@
       .config-row{grid-template-columns:1fr}
       .config-row.sub{grid-template-columns:1fr}
     }
+
+    /* Studio — responsive workspace */
+    :root{--bg:#f4f6f9;--panel:#fff;--panel-soft:#f8fafc;--text:#172337;--muted:#68768a;--line:#dce3eb;--line-soft:#e9edf2;--shadow:0 3px 16px #162b4810;--radius:18px;--card-radius:14px;--brand:#3855d6;--navy:#192844}
+    body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);font-size:14px}
+    .app{max-width:1600px;padding:24px 32px 48px}
+    .panel{background:#fff;box-shadow:none;backdrop-filter:none}
+    header.panel{position:relative;top:auto;z-index:60;display:flex;flex-direction:row;align-items:center;justify-content:space-between;border:0;background:transparent;padding:0 0 20px;margin:0;border-radius:0;gap:16px}
+    .brand{min-width:0;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:var(--navy);box-shadow:0 4px 10px #19284426}.logo svg{width:23px;height:23px}
+    h1{font-size:1.22rem;font-weight:800;letter-spacing:-.045em}.brand .sub{font-size:.72rem;color:var(--muted);margin-top:4px}
+    .toolbar{width:auto;display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.82rem;font-weight:650;min-height:38px;padding:9px 13px;border-radius:10px;line-height:1.2;transition:background .16s,border-color .16s,box-shadow .16s}
+    .btn svg{width:16px;height:16px;flex-shrink:0}.btn:hover{transform:none;background:#f1f4f8}.btn.primary{background:var(--brand);box-shadow:0 3px 8px #3855d62c}.btn.primary:hover{background:#304ac0}
+    button:focus-visible,summary:focus-visible,.field:focus-visible{outline:3px solid #9caeff;outline-offset:2px}
+    #overdueBtn{background:white;color:#ae3836;border-color:#eed4d3}#overdueBtnCount{background:#fce8e7;padding:2px 6px;border-radius:6px;font-size:.71rem}
+    .tools-menu{position:relative}.tools-menu summary{list-style:none;cursor:pointer}.tools-menu summary::-webkit-details-marker{display:none}
+    .tools-menu[open] summary{background:#eaf0ff;color:var(--brand)}
+    .tools-panel{position:absolute;right:0;top:calc(100% + 9px);width:258px;background:white;border:1px solid var(--line);border-radius:15px;padding:9px;box-shadow:0 15px 40px #17233726;z-index:100;display:grid;gap:3px;max-height:65dvh;overflow:auto}
+    .tools-panel .btn{justify-content:flex-start;border-color:transparent;background:transparent;text-align:left;white-space:normal}.tools-panel .btn:hover{background:#f1f4f8}.tools-label{font-size:.65rem;font-weight:800;color:#8490a0;letter-spacing:.08em;text-transform:uppercase;padding:9px 11px 3px}
+    .overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.52fr);gap:22px;align-items:center;background:linear-gradient(115deg,#182842,#263d6c);color:white;border-radius:22px;padding:26px 30px;margin-bottom:20px;position:relative;overflow:hidden}
+    .overview::before{content:"";position:absolute;right:-35px;top:-150px;width:390px;height:390px;border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 72px #ffffff06;pointer-events:none}
+    .overview>*{position:relative}.eyebrow{font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#b9c9e6;margin-bottom:10px}
+    .overview h2{margin:0 0 8px;font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.055em;line-height:1.08}.overview p{margin:0;font-size:.86rem;line-height:1.45;color:#d7e1f2}
+    .overview-progress{padding:15px 18px;background:#ffffff0e;border:1px solid #ffffff24;border-radius:15px}.overview-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d7e1f2;font-size:.75rem;font-weight:600}.overview-progress-head strong{font-size:1.7rem;letter-spacing:-.04em;color:white}
+    .progress-rail{height:7px;border-radius:20px;background:#ffffff21;overflow:hidden;margin:10px 0}.progress-rail>div{height:100%;width:0;background:#7ee2be;border-radius:20px;transition:width .25s}.overview-progress small{font-size:.72rem;color:#c1d0e7}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-heading h2{font-size:1.08rem;margin:0;letter-spacing:-.025em}.section-heading p{color:var(--muted);font-size:.75rem;margin:4px 0 0}.section-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 19px}
+    .stat{min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;border-radius:16px;padding:14px;position:relative;box-shadow:0 2px 8px #17233707}
+    .stat:hover{transform:translateY(-2px);border-color:#c2cde2;box-shadow:var(--shadow)}.stat strong{font-size:1.9rem;font-weight:750;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.stat small{font-size:.76rem;font-weight:600;color:var(--muted);line-height:1.2;margin:5px 0 0}
+    .stat .stat-icon{width:30px;height:30px;border-radius:9px;background:#edf1fa;display:grid;place-items:center;color:#52668c}.stat-icon svg{width:16px;height:16px}.stat .badge{display:none}
+    .stat[data-summary=urgente] .stat-icon,.stat[data-summary=overdue] .stat-icon{color:#b6403e;background:#fcebea}.stat[data-summary=overdue] strong{color:#b6403e}.stat[data-summary=today] .stat-icon{color:#9b650c;background:#fff3da}.stat[data-summary=completada] .stat-icon{color:#16805e;background:#e2f5ed}.stat[data-summary=en-proceso] .stat-icon{color:#3855d6;background:#e9edff}
+    .meta-grid{margin-bottom:12px}.filters.panel{padding:14px;border-radius:15px}.filters h3{display:none}.filter-top{display:flex;gap:10px;align-items:center}.search-wrap{position:relative;flex:1;min-width:0}.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#7a879b;pointer-events:none}.search-wrap .field{padding-left:38px}
+    .field{border-color:#dfe5ed;background:#f9fafc;border-radius:10px;min-height:40px;font-size:.84rem}.field:focus{background:#fff;border-color:#99a8e9}
+    .filters-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;margin-top:10px}.filters-grid[hidden]{display:none}.filters-grid>*{min-width:0}.filters-grid>:first-child{grid-column:auto}
+    #filterToggle[aria-expanded=true]{background:#eaf0ff;color:var(--brand);border-color:#c9d3fa}.quick-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quick-filter{border:0;border-radius:8px;padding:8px 11px;background:#f2f4f8;color:#5a687e;font-size:.76rem;font-weight:650;cursor:pointer;white-space:nowrap}.quick-filter[aria-pressed=true]{background:#e5ebff;color:#344bc2}.quick-filter[data-board-view=overdue][aria-pressed=true]{background:#fce8e7;color:#ad3533}
+    .alertbar.show{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff4f2;border-color:#f1d5d1;border-radius:13px;margin:0 0 16px;padding:11px 14px;font-size:.79rem}.alertbar .btn{min-height:32px;padding:6px 10px;color:#a62f32;border-color:#edcecc;background:white}
+    .top-scroll-wrap{display:none!important}.sheet-shell.panel{border:0;padding:0;background:transparent;overflow:visible}
+    .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;gap:16px;align-items:start;overflow:visible;min-height:100px;padding:0}.compact .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .column{width:auto;min-width:0;border-radius:17px;background:#edf1f5;border:1px solid #e0e5ec;overflow:hidden}.col-head{border:0}.col-main,.compact .col-main{min-height:62px;background:#edf1f5!important;color:#172337;padding:13px;font-size:.88rem;align-items:center;gap:8px}.col-left{align-items:center;gap:10px}.lucide-col{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--category-color,#3855d6) 17%,white);color:color-mix(in srgb,var(--category-color,#3855d6) 68%,#172337);display:grid;place-items:center;flex-shrink:0}.count{color:#67758a;font-size:.71rem;font-weight:500}.collapse{background:white;color:#58687e;border:1px solid #dce3eb;width:30px;height:30px;font-size:1.1rem}.column-body{background:transparent;padding:0 9px 10px}.quick-add{display:flex;flex-direction:row;gap:5px;margin-bottom:9px}.quick-add .field{min-width:0;background:#fff;padding:8px 10px;font-size:.75rem}.quick-add .btn{font-size:.73rem;padding:8px 10px;background:#fff}
+    .task-list{gap:9px}.task,.compact .task{padding:13px 12px;background:#fff!important;border:1px solid #dfe5ed!important;border-radius:14px;box-shadow:0 2px 7px #17233706;overflow:hidden}.task::before{width:3px;top:12px;bottom:12px;border-radius:3px}.task.overdue{border-color:#efc7c5!important}.task.overdue::before{background:#c84542}.task.urgent-card{border-color:#efc7c5!important}.task.done{background:#f9fafb!important}.task.done::before{background:#62a68b}.task-top{gap:9px}.task-title,.compact .task-title{font-size:.9rem;line-height:1.4;font-weight:700;letter-spacing:-.013em}.task-desc{font-size:.77rem;line-height:1.55;color:#5d6c80;margin-top:8px;overflow-wrap:anywhere}.check{width:20px;height:20px;margin:1px 0;accent-color:#19936e}.task-type-wrap{margin-top:7px}.task-type-button{width:auto;max-width:100%;gap:6px;border-color:transparent;font-size:.69rem;padding:5px 8px;border-radius:7px;justify-content:flex-start}.task-type-menu{box-shadow:none}.task-tags{gap:4px;margin-top:9px}.tag{font-size:.66rem;border:0;background:#f0f2f6;color:#59677a;border-radius:6px;font-weight:550}.status-chip{background:#e8edf9;color:#465e98;font-weight:700}.task.done .status-chip{background:#e5f5ed;color:#207956}.task.urgent-card .status-chip{background:#fce8e7;color:#ae3936}
+    .task-actions{margin-top:10px;gap:5px;padding-top:8px;border-top:1px solid #edf0f4}.icon-action{width:31px;height:31px;border-color:#e5e9ef;background:white;color:#607086}.icon-action:hover{background:#f1f4f8}
+    .deadline-box{margin-top:8px;background:#f6f8fa;border:0;border-radius:9px;padding:8px;font-size:.7rem;gap:5px;box-shadow:none!important}.deadline-box .deadline-main{gap:4px}.deadline-box .deadline-main span{display:none}.deadline-box.no-date .deadline-main span{display:inline}.deadline-box strong{font-size:.71rem}.deadline-box.overdue,.deadline-box.urgent{background:#fff0ef;color:#ae3936}.deadline-box.soon{background:#fff5e4;color:#99640c}.deadline-box .deadline-relative{font-weight:650;line-height:1.25}.column-footer .btn{background:transparent;border:1px dashed #c8d1df;color:#64748a;font-size:.76rem}
+    .compact .task{padding:10px}.compact .task-title{font-size:.84rem}.compact .task-desc{font-size:.73rem}.compact .task-type-button{font-size:.65rem}
+    .empty-board{grid-column:1/-1;min-height:220px;border:1px dashed #cbd5e1;border-radius:18px;display:grid;place-items:center;text-align:center;padding:26px;color:var(--muted);background:#fff}.empty-board svg{width:34px;height:34px;color:#91a0bb;margin-bottom:9px}.empty-board strong{display:block;font-size:1rem;color:var(--text);margin-bottom:6px}
+    dialog{border:1px solid #e0e5ed;border-radius:22px;max-height:calc(100dvh - 30px);box-shadow:0 24px 80px #14233d38}dialog::backdrop{background:#14233d70}.modal{padding:24px}.modal h3{letter-spacing:-.03em;font-size:1.2rem}.modal-actions{padding-top:12px;border-top:1px solid var(--line-soft)}.summary-item{border-radius:13px;padding:13px}.summary-item-title{font-weight:700}.summary-item.overdue-summary{background:#fff7f6;border-color:#f1d8d6}.summary-item.today-summary{background:#fffbef;border-color:#efdfb8}.summary-complete.btn{background:#e5f5ed;color:#217854;border-color:#c8e6d7}.summary-due-tabs .btn[aria-pressed=true]{background:#e8edff;color:#344bc2;border-color:#cbd5f8}
+    .floating-due-alert{display:none!important}.mobile-nav{display:none}.toast-wrap{bottom:20px}.toast{border-radius:12px;font-size:.82rem}
+    @media(max-width:1250px){.compact .board{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding:20px 22px 40px}}
+    @media(max-width:960px){.board,.compact .board{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.filters-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{gap:6px}}
+    @media(max-width:640px){
+      .app{padding:15px 13px calc(96px + env(safe-area-inset-bottom))}.brand .sub{font-size:.65rem}.brand h1{font-size:1.1rem}.logo{width:38px;height:38px;border-radius:12px}.logo svg{width:20px;height:20px}header.panel{padding-bottom:15px;gap:8px}.toolbar{width:auto;display:flex;gap:5px}.toolbar>.btn{width:auto}.toolbar>#overdueBtn,.toolbar>#newTaskBtn{display:none}.toolbar>#captureTaskBtn{font-size:0;min-width:38px;padding:10px}.toolbar>#captureTaskBtn svg{width:19px;height:19px}.tools-menu>summary{font-size:0;min-width:38px;padding:10px}.tools-menu>summary svg{width:19px;height:19px}
+      .tools-panel{position:fixed;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));right:12px;left:12px;width:auto;max-height:62dvh;z-index:200}.tools-panel .btn{min-height:44px;font-size:.86rem}
+      .overview{grid-template-columns:1fr;gap:13px;padding:20px;border-radius:19px;margin-bottom:14px}.overview h2{font-size:1.6rem}.overview p{font-size:.79rem}.eyebrow{font-size:.63rem;margin-bottom:7px}.overview-progress{padding:10px 13px}.overview-progress-head strong{font-size:1.3rem}.progress-rail{margin:7px 0;height:6px}
+      .stats{gap:7px;margin-bottom:15px}.stat{padding:10px;min-height:95px;border-radius:13px;gap:5px}.stat strong{font-size:1.53rem}.stat small{font-size:.67rem}.stat .stat-icon{width:26px;height:26px;border-radius:8px}.stat-icon svg{width:14px;height:14px}
+      .section-heading{margin:18px 0 10px}.section-heading h2{font-size:1rem}.section-heading p{font-size:.72rem}.section-actions .btn{font-size:.68rem;min-width:38px;padding:8px}
+      .filters.panel{padding:10px}.filter-top{gap:6px}.search-wrap .field{font-size:16px;min-height:43px;padding-right:8px}.search-wrap .field::placeholder{font-size:.82rem}.filter-top .btn{font-size:.72rem;padding:9px 10px;min-height:43px}.filters-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filters-grid .field{font-size:16px;min-width:0;width:100%;padding:8px}.filters-grid select{font-size:.78rem}.quick-filters{gap:5px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding-bottom:2px}.quick-filter{font-size:.72rem;padding:9px}
+      .alertbar.show{padding:10px;font-size:.73rem}.alertbar .btn{font-size:.72rem;flex-shrink:0}.board,.compact .board{grid-template-columns:minmax(0,1fr);gap:12px}.column{border-radius:15px}.col-main,.compact .col-main{min-height:58px}.column-body{padding:0 8px 8px}.quick-add .field{font-size:16px}.quick-add .field::placeholder{font-size:.78rem}.quick-add .btn{min-height:44px}.task,.compact .task{padding:13px}.task-title,.compact .task-title{font-size:.96rem}.task-desc,.compact .task-desc{font-size:.81rem}.task-type-button{padding:8px;font-size:.73rem}.check{width:24px;height:24px}.icon-action{width:40px;height:40px}.deadline-box{font-size:.75rem;padding:10px}.deadline-box strong{font-size:.76rem}.task-actions{gap:7px}
+      .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:110;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e8ef;box-shadow:0 -5px 22px #1723370e}.mobile-nav button{border:0;background:none;color:#68768a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:45px;padding:3px;font-size:.63rem;font-weight:650;cursor:pointer;position:relative}.mobile-nav button svg{width:21px;height:21px}.mobile-nav button:first-child{color:#3855d6}.mobile-nav .nav-create{color:#3855d6}.nav-create span:first-child{background:#3855d6;color:white;width:42px;height:42px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 9px #3855d63b;margin-top:-17px}.nav-create span:first-child svg{width:24px;height:24px}.nav-count{position:absolute;top:-2px;left:58%;border-radius:9px;background:#c84542;color:white;padding:2px 5px;font-size:.6rem}.nav-count:empty{display:none}
+      dialog{width:calc(100% - 16px);max-height:calc(100dvh - 18px);border-radius:19px}#taskListDialog{width:calc(100% - 16px)}.modal{padding:16px}.modal .field{font-size:16px}.modal .grid{grid-template-columns:1fr}.modal .full{grid-column:auto}.modal-actions .btn{min-height:44px}.summary-modal-head .btn{font-size:.73rem}.summary-list{max-height:65dvh}.summary-item.has-complete{flex-direction:row;align-items:center}.summary-complete.btn{font-size:.72rem;padding:8px;min-height:41px}.summary-due-tabs{gap:4px}.summary-due-tabs .btn{font-size:.69rem;padding:8px}.config-row,.category-config-row,.action-type-config-row{grid-template-columns:1fr}.toast-wrap{bottom:calc(83px + env(safe-area-inset-bottom));left:12px;right:12px}.toast{max-width:100%}
+    }
+    @media(max-width:640px){.section-actions .btn{font-size:0}.section-actions .btn svg{width:18px;height:18px}.brand h1{white-space:nowrap}.toolbar>#captureTaskBtn,.tools-menu>summary{min-width:42px;min-height:42px}.tools-menu[open] .tools-panel{padding-bottom:10px}}
+    .tools-menu:not([open])>.tools-panel{display:none}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
   </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body translate="no" class="notranslate">
   <div class="app" id="app">
@@ -739,35 +1012,46 @@
         <div class="logo"><i data-lucide="layout-dashboard"></i></div>
         <div>
           <h1>Tablero de acciones</h1>
-          <div class="sub">Versión móvil optimizada para gestionar tareas rápidamente</div>
+          <div class="sub">Tu espacio de trabajo</div>
         </div>
       </div>
       <div class="toolbar">
-        <button class="btn" id="pendingBtn"><i data-lucide="list-filter"></i> Solo no realizadas</button>
-        <button class="btn" id="compactBtn"><i data-lucide="columns-3"></i> Vista compacta</button>
-        <button class="btn" id="collapseBtn"><i data-lucide="minimize-2"></i> Contraer todo</button>
-        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
+        <button class="btn" id="overdueBtn"><i data-lucide="calendar-clock"></i> Vencidas <span id="overdueBtnCount">0</span></button>
+<details class="tools-menu" id="toolsMenu"><summary class="btn" aria-label="Herramientas"><i data-lucide="ellipsis"></i> Herramientas</summary><div class="tools-panel"><div class="tools-label">Personalización</div>        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
         <button class="btn" id="integrationBtn"><i data-lucide="bell-ring"></i> Recordatorios</button>
         <button class="btn" id="downloadMobileBtn"><i data-lucide="smartphone"></i> Descargar móvil</button>
-        <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button>
+        <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button><div class="tools-label">Datos y sincronización</div>        <button class="btn" id="importXlsBtn" title="Importar tareas desde un archivo .XLS"><i data-lucide="file-spreadsheet"></i> Importar XLS</button>
+        <button class="btn" id="exportXlsxBtn" title="Descargar un Excel con las tareas hechas y por hacer"><i data-lucide="download"></i> Exportar Excel</button>
+        <button class="btn" id="sheetSyncBtn" title="Enviar el tablero actual al Google Sheet"><i data-lucide="refresh-cw"></i> Actualizar Sheet</button>
+        <button class="btn" id="cloudPullBtn" title="Traer las tareas guardadas en la nube"><i data-lucide="cloud-download"></i> Traer de nube</button>
+        <button class="btn" id="cloudPushBtn" title="Usar las tareas de este equipo como copia principal"><i data-lucide="cloud-upload"></i> Subir a nube</button></div></details>
         <button class="btn primary" id="newTaskBtn"><i data-lucide="plus"></i> Nueva tarea</button>
       </div>
     </header>
+    <input id="importXlsFile" type="file" accept=".xls,application/vnd.ms-excel" hidden />
 
-    <section class="stats">
-      <div class="stat panel"><div><strong id="statTotal">0</strong><small>Total</small></div><span class="badge">Tablero</span></div>
-      <div class="stat panel"><div><strong id="statPending">0</strong><small>Urgentes</small></div><span class="badge" id="badgePending">Urgente</span></div>
-      <div class="stat panel"><div><strong id="statProgress">0</strong><small>En proceso</small></div><span class="badge" id="badgeProgress">Proceso</span></div>
-      <div class="stat panel"><div><strong id="statDone">0</strong><small>Completadas</small></div><span class="badge" id="badgeDone">Hecha</span></div>
-      <div class="stat panel"><div><strong id="statDue">0</strong><small>Vencidas / hoy</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
+    <section class="overview">
+      <div><div class="eyebrow" id="overviewDate">Tu jornada</div><h2>Organizá tu día.</h2><p id="overviewMessage">Todas tus acciones, en un solo lugar.</p></div>
+      <div class="overview-progress"><div class="overview-progress-head"><span>Avance general</span><strong id="overviewPercent">0%</strong></div><div class="progress-rail" role="progressbar" aria-label="Avance general" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overviewRail"><div id="overviewFill"></div></div><small id="overviewProgressText">0 de 0 tareas realizadas</small></div>
     </section>
-
+    <section class="stats" aria-label="Resumen de tareas">
+      <div class="stat panel" data-summary="total" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="layers"></i></span><div><strong id="statTotal">0</strong><small>Total</small></div><span class="badge">Tablero</span></div>
+      <div class="stat panel" data-summary="urgente" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="flame"></i></span><div><strong id="statPending">0</strong><small>Urgentes</small></div><span class="badge" id="badgePending">Urgente</span></div>
+      <div class="stat panel" data-summary="en-proceso" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="hourglass"></i></span><div><strong id="statProgress">0</strong><small>En proceso</small></div><span class="badge" id="badgeProgress">Proceso</span></div>
+      <div class="stat panel" data-summary="completada" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="circle-check"></i></span><div><strong id="statDone">0</strong><small>Completadas</small></div><span class="badge" id="badgeDone">Hecha</span></div>
+      <div class="stat panel" data-summary="overdue" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-x"></i></span><div><strong id="statDue">0</strong><small>Vencidas</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
+      <div class="stat panel" data-summary="today" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-days"></i></span><div><strong id="statToday">0</strong><small>Vencen hoy</small></div></div>
+    </section>
+    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
-        <h3>Filtros</h3>
-        <div class="filters-grid">
-          <input id="searchInput" class="field" placeholder="Buscar tarea, responsable o descripción..." />
+        <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
+        <div class="quick-filters" aria-label="Vistas rápidas">
+          <button class="quick-filter" data-board-view="pending" aria-pressed="true">Pendientes</button><button class="quick-filter" data-board-view="today" aria-pressed="false">Hoy</button><button class="quick-filter" data-board-view="overdue" aria-pressed="false">Vencidas</button><button class="quick-filter" data-board-view="completed" aria-pressed="false">Realizadas</button><button class="quick-filter" data-board-view="all" aria-pressed="false">Todas</button>
+        </div>
+        <div class="filters-grid" id="advancedFilters" hidden>
           <select id="areaFilter" class="field"><option value="">Todas las categorías</option></select>
+          <select id="actionTypeFilter" class="field"><option value="">Todos los tipos</option></select>
           <select id="statusFilter" class="field"><option value="">Todos los estados</option></select>
           <select id="substatusFilter" class="field"><option value="">Todos los subestados</option></select>
           <select id="deadlineFilter" class="field">
@@ -778,6 +1062,7 @@
             <option value="none">Sin plazo</option>
           </select>
           <button class="btn" id="clearFiltersBtn">Limpiar</button>
+          <div hidden>        <button class="btn" id="pendingBtn"><i data-lucide="list-filter"></i> Solo no realizadas</button></div>
         </div>
       </div>
     </section>
@@ -790,7 +1075,13 @@
       <main id="board" class="board"></main>
     </section>
   </div>
-
+  <nav class="mobile-nav" aria-label="Navegación rápida">
+    <button type="button" id="mobileBoard"><i data-lucide="layout-grid"></i><span>Tablero</span></button>
+    <button type="button" id="mobileDue"><i data-lucide="calendar-clock"></i><span class="nav-count" id="mobileDueCount"></span><span>Vencidas</span></button>
+    <button type="button" class="nav-create" id="mobileCreate"><span><i data-lucide="plus"></i></span><span>Nueva</span></button>
+    <button type="button" id="mobileDone"><i data-lucide="circle-check"></i><span>Realizadas</span></button>
+    <button type="button" id="mobileTools"><i data-lucide="ellipsis"></i><span>Más</span></button>
+  </nav>
   <dialog id="taskDialog">
     <form id="taskForm" class="modal">
       <h3 id="taskDialogTitle">Nueva tarea</h3>
@@ -815,12 +1106,30 @@
           </div>
         </div>
         <div>
+          <label for="taskActionType">Tipo de acción</label>
+          <select id="taskActionType" class="field"></select>
+          <div class="hint">Define el color suave y el icono de la tarjeta. El rojo queda reservado para urgencia.</div>
+        </div>
+        <div>
           <label for="taskOwner">Responsable</label>
           <input id="taskOwner" class="field" placeholder="Ej.: Lucas" />
         </div>
         <div>
           <label for="taskDeadline">Fecha límite</label>
           <input id="taskDeadline" class="field" type="date" />
+        </div>
+        <div>
+          <label for="taskRecurrence">Periodicidad</label>
+          <select id="taskRecurrence" class="field">
+            <option value="none">No periódica</option>
+            <option value="daily">Diaria</option>
+            <option value="monthly">Mensual</option>
+          </select>
+        </div>
+        <div class="recurrence-day-wrap" id="recurrenceDayWrap" hidden>
+          <label for="taskRecurrenceDay">Día de cada mes</label>
+          <input id="taskRecurrenceDay" class="field" type="number" min="1" max="31" placeholder="Ej.: 10" />
+          <div class="hint">Si un mes no tiene ese día, se usa el último día disponible.</div>
         </div>
         <div>
           <label for="taskStatus">Estado</label>
@@ -844,6 +1153,15 @@
           <textarea id="taskDescription" class="field" placeholder="Detalle, notas o próximos pasos..."></textarea>
         </div>
         <div class="full">
+          <label>Subtareas</label>
+          <div class="hint">Dividí la tarea en pasos. Al ir marcándolos, la tarjeta muestra automáticamente el porcentaje de avance.</div>
+          <div class="subtask-editor" id="subtaskEditList"></div>
+          <div class="subtask-add-row">
+            <input id="newSubtaskInput" class="field" placeholder="Ej.: Revisar datos del mes..." />
+            <button type="button" class="btn" id="addSubtaskBtn"><i data-lucide="plus"></i> Agregar</button>
+          </div>
+        </div>
+        <div class="full">
           <label for="taskAttachments">Adjuntos</label>
           <input id="taskAttachments" class="field" type="file" multiple />
           <div class="hint">Ideal para adjuntos livianos. Se guardan dentro del navegador.</div>
@@ -859,10 +1177,40 @@
     </form>
   </dialog>
 
+
+  <dialog id="taskListDialog">
+    <div class="modal">
+      <div class="summary-modal-head">
+        <div class="summary-modal-title">
+          <i data-lucide="list-checks"></i>
+          <div>
+            <h3 id="taskListTitle">Tareas</h3>
+            <div class="summary-modal-sub" id="taskListSubtitle"></div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="closeTaskListBtn"><i data-lucide="x"></i> Cerrar</button>
+      </div>
+      <div id="summaryDueTabs" class="summary-due-tabs" hidden>
+        <button type="button" class="btn" data-due-summary="overdue" aria-pressed="false">Vencidas</button>
+        <button type="button" class="btn" data-due-summary="today" aria-pressed="false">Vencen hoy</button>
+        <button type="button" class="btn" data-due-summary="due" aria-pressed="false">Todas las alertas</button>
+      </div>
+      <div id="taskListContent" class="summary-list"></div>
+    </div>
+  </dialog>
+
   <dialog id="configDialog">
     <form id="configForm" class="modal">
-      <h3>Configurar categorías, iconos, estados y subestados</h3>
+      <h3>Configurar categorías, tipos, colores e iconos</h3>
 
+      <div class="config-section">
+        <h4>Tipos de acción · color de la tarjeta</h4>
+        <div class="hint">Aparecen dentro de cada tarjeta y se pueden cambiar con un clic. Podés crear los tuyos. El rojo está reservado para Urgente y tareas vencidas.</div>
+        <div class="action-type-config-list" id="actionTypeConfigList"></div>
+        <div class="modal-actions" style="justify-content:flex-start;margin-top:10px">
+          <button type="button" class="btn" id="addActionTypeBtn">+ Agregar tipo de acción</button>
+        </div>
+      </div>
 
       <div class="config-section">
         <h4>Categorías</h4>
@@ -872,7 +1220,7 @@
 
       <div class="config-section">
         <h4>Estados</h4>
-        <div class="hint">Por defecto: rojo = urgente y no hecha, amarillo = en proceso, verde = realizada. Podés cambiar nombres y colores. El identificador se usa internamente.</div>
+        <div class="hint">Rojo = Urgente y queda reservado para ese estado. Los demás estados pueden personalizarse sin usar rojo.</div>
         <div class="status-config-list" id="statusConfigList"></div>
         <div class="modal-actions" style="justify-content:flex-start;margin-top:10px">
           <button type="button" class="btn" id="addStatusBtn">+ Agregar estado</button>
@@ -924,6 +1272,15 @@
             </div>
           </div>
         </details>
+        <div class="full" style="margin-top:10px">
+          <label for="sheetSyncEndpoint">Google Sheet · URL de sincronización</label>
+          <input id="sheetSyncEndpoint" class="field" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="hint">La URL debe ser la implementación como <b>Aplicación web</b> y terminar en <b>/exec</b>. La app enviará el tablero completo cada vez que guardes un cambio.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="btn" id="sheetSyncTestBtn"><i data-lucide="plug-zap"></i> Probar conexión</button>
+            <a class="btn" href="https://docs.google.com/spreadsheets/d/1cl-A3qyT9llxfibZmqXkO__mO-DpnTBdFponeajseSM/edit" target="_blank" rel="noopener" style="text-decoration:none"><i data-lucide="external-link"></i> Abrir Sheet</a>
+          </div>
+        </div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn" onclick="document.getElementById('integrationDialog').close()">Cancelar</button>
@@ -982,12 +1339,14 @@
       <button class="floating-close" id="floatingDueClose" title="Cerrar"><i data-lucide="x"></i></button>
     </div>
     <div class="floating-due-list" id="floatingDueList"></div>
+    <button type="button" class="btn floating-due-all" id="floatingDueAllBtn"><i data-lucide="list-checks"></i> Ver todas y completar</button>
   </aside>
 
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
     const STORAGE_KEY = "tablero_canvas_advanced_v1";
+    const CLOUD_SYNC_KEY = "tablero_canvas_cloud_sync_v1";
     const DEFAULT_FIREBASE_CONFIG = {"apiKey": "AIzaSyCyaPuH3e35AB9aIx_d2qUA28435UJqjf0", "authDomain": "aplicacionparajugaric.firebaseapp.com", "projectId": "aplicacionparajugaric", "storageBucket": "aplicacionparajugaric.firebasestorage.app", "messagingSenderId": "744240763447", "appId": "1:744240763447:web:79a21a7f7468dc231b65b2", "measurementId": "G-YMRZEF672J"};
     const SETTINGS_KEY = "tablero_canvas_advanced_settings_v1";
 
@@ -995,15 +1354,15 @@
       {name:"Inscripciones", color:"#7f72f4", icon:"clipboard-list"},
       {name:"Mejorar inscripciones", color:"#f2a10b", icon:"trending-up"},
       {name:"Hacer un plan de postventa", color:"#33b566", icon:"heart-handshake"},
-      {name:"Plan Retoma", color:"#ef7777", icon:"refresh-cw"},
+      {name:"Plan Retoma", color:"#0f9f78", icon:"refresh-cw"},
       {name:"Morosos", color:"#4b81d8", icon:"credit-card"},
       {name:"Rematriculaciones y reinscripciones", color:"#b75082", icon:"book-open-check"},
       {name:"Programa Puente", color:"#3d8f97", icon:"bridge"},
       {name:"Día del Estudiante", color:"#cc78d5", icon:"party-popper"},
-      {name:"Bajas", color:"#b51012", icon:"user-minus"},
+      {name:"Bajas", color:"#475569", icon:"user-minus"},
       {name:"Satisfacción", color:"#9ab9e4", icon:"message-square-text"},
       {name:"Jornada de Puertas Abiertas", color:"#d2a472", icon:"door-open"},
-      {name:"No inicios", color:"#ea6967", icon:"pause-circle"},
+      {name:"No inicios", color:"#c26b28", icon:"pause-circle"},
       {name:"Pedidos", color:"#c47ca3", icon:"package"},
       {name:"Acciones Talleres", color:"#1e4f9b", icon:"trophy"},
       {name:"Becas", color:"#8eb5e0", icon:"graduation-cap"},
@@ -1014,11 +1373,30 @@
     ];
     let columnDefs = [];
 
+
     const defaultStatuses = [
-      {id:"urgente", label:"Urgente", color:"#e6a4a4"},
+      {id:"pendiente", label:"Pendiente", color:"#8ca2d8"},
+      {id:"urgente", label:"Urgente", color:"#d92d20"},
       {id:"en-proceso", label:"En proceso", color:"#ecd88a"},
       {id:"completada", label:"Realizada", color:"#bfd6b0"},
       {id:"neutral", label:"Neutral", color:"#d9e2ef"}
+    ];
+
+    const defaultActionTypes = [
+      {id:"por-hacer", label:"Por hacer", color:"#4c7dff", icon:"square-check-big"},
+      {id:"seguimiento", label:"Dar seguimiento", color:"#7c5ce0", icon:"radar"},
+      {id:"recordatorio", label:"Recordatorio / tener presente", color:"#64748b", icon:"bell"},
+      {id:"con-vencimiento", label:"Tarea con vencimiento", color:"#ca8a04", icon:"calendar-range"},
+      {id:"tarea-diaria", label:"Tarea diaria", color:"#0284c7", icon:"calendar-check-2"},
+      {id:"reunion", label:"Reunión / coordinación", color:"#0f9f78", icon:"users-round"},
+      {id:"contactar", label:"Llamar / contactar", color:"#6366f1", icon:"phone-call"},
+      {id:"revisar", label:"Revisar / analizar", color:"#8b5cf6", icon:"search-check"},
+      {id:"enviar", label:"Enviar / entregar", color:"#0d9488", icon:"send"},
+      {id:"esperando", label:"Esperando respuesta", color:"#d39e00", icon:"hourglass"},
+      {id:"fecha-clave", label:"Fecha clave", color:"#b7791f", icon:"calendar-clock"},
+      {id:"delegada", label:"Delegada", color:"#3fa36c", icon:"user-round-check"},
+      {id:"para-evaluar", label:"Para evaluar", color:"#8492a6", icon:"lightbulb"},
+      {id:"bloqueada", label:"Bloqueada", color:"#c26b28", icon:"lock-keyhole"}
     ];
 
     const defaultSubstatuses = [
@@ -1034,6 +1412,19 @@
       "Listo para enviar",
       "Pendiente de documentación",
       "Coordinado"
+    ];
+
+    const WORK_TASKS_20260918 = [
+      {id:"work-20260918-01",title:"Hacer la capacitación de septiembre sobre Moras y Retención",area:"Morosos",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"urgente",substatus:"En análisis",priority:"alta",description:"Objetivo: Obj. 1. Evidencia esperada: material utilizado, asistentes, protocolo explicado y una pequeña evaluación o comparación antes/después.",attachments:[]},
+      {id:"work-20260918-02",title:"Auditar la gestión de leads de las 4 asistentes",area:"Inscripciones",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"urgente",substatus:"En análisis",priority:"alta",description:"Objetivo: Obj. 2. Evidencia esperada: % gestionados en menos de 24 h, % CRM completo, pendientes, seguimientos vencidos y resultado individual.",attachments:[]},
+      {id:"work-20260918-03",title:"Dejar Moras completamente ordenado",area:"Morosos",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"urgente",substatus:"En análisis",priority:"alta",description:"Objetivo: Obj. 3. Evidencia esperada: 100% de casos asignados/gestionados, estados actualizados, recuperados, pendientes y % de recupero.",attachments:[]},
+      {id:"work-20260918-04",title:"Armar un tablero de conversión comercial",area:"Mejorar inscripciones",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"urgente",substatus:"En análisis",priority:"alta",description:"Objetivo: Obj. 4. Evidencia esperada: Leads → matrículas, conversión por asistente, carrera y modalidad, más proyección contra objetivo.",attachments:[]},
+      {id:"work-20260918-05",title:"Dejar Retención al día",area:"Bajas",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"urgente",substatus:"En análisis",priority:"alta",description:"Objetivo: Obj. 5. Evidencia esperada: casos recibidos, gestionados, retenidos, bajas, pendientes, motivos y % de retención.",attachments:[]},
+      {id:"work-20260918-06",title:"Hacer reuniones individuales cortas con cada asistente",area:"Inscripciones",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"en-proceso",substatus:"Reunión programada",priority:"media",description:"Objetivos: Obj. 1 / 2 / 4. Evidencia esperada: una minuta por persona con resultado, dificultad encontrada y acción de mejora.",attachments:[]},
+      {id:"work-20260918-07",title:"Preparar completamente la capacitación con Directores de Carrera del 5/10",area:"Inscripciones",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"en-proceso",substatus:"Coordinado",priority:"media",description:"Objetivo: Obj. 1. Evidencia esperada: cronograma, preguntas por carrera, convocatoria y sistema de evaluación previa/posterior.",attachments:[]},
+      {id:"work-20260918-08",title:"Cerrar el Plan Comercial de Logística",area:"Mejorar inscripciones",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"en-proceso",substatus:"En revisión",priority:"media",description:"Objetivo: Obj. 4. Evidencia esperada: objetivo de 70 matrículas sobre 700 leads, conversión esperada del 10%, seguimiento, etapas y acciones ante desvíos.",attachments:[]},
+      {id:"work-20260918-09",title:"Analizar motivos de baja",area:"Bajas",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"en-proceso",substatus:"En análisis",priority:"media",description:"Objetivo: Obj. 5. Evidencia esperada: ranking descriptivo de causas, cantidad de casos y al menos una acción preventiva propuesta.",attachments:[]},
+      {id:"work-20260918-10",title:"Preparar un informe ejecutivo para el regreso de Magalí",area:"Pedidos",categoryMode:"manual",owner:"Lucas",deadline:"2026-10-02",recurrence:"none",recurrenceDay:null,status:"neutral",substatus:"En revisión",priority:"baja",description:"Objetivos: Obj. 1–5. Evidencia esperada: una sola hoja/tablero con avance, resultado, evidencia, problemas y próximos pasos de cada objetivo.",attachments:[]}
     ];
 
     const seedTasks = [
@@ -1099,24 +1490,59 @@
     let settings = loadSettings();
     columnDefs = (settings.categories || defaultColumnDefs).map(c => ({...c}));
     let tasks = loadTasks();
+    const restoreToken = new URLSearchParams(location.search).get("restaurar");
+    if(restoreToken === "trabajo-20260918"){
+      tasks = WORK_TASKS_20260918.map(t => ({...t, attachments:[...(t.attachments || [])]}));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      localStorage.removeItem(CLOUD_SYNC_KEY);
+      try{
+        const own = new URL(location.href);
+        own.searchParams.delete("restaurar");
+        history.replaceState({}, "", own.toString());
+        if(window.parent && window.parent !== window){
+          const pu = new URL(window.parent.location.href);
+          pu.searchParams.delete("restaurar");
+          window.parent.history.replaceState({}, "", pu.toString());
+        }
+      }catch(e){ console.warn("Limpieza URL restauración:", e); }
+      setTimeout(()=>toast("✅ Tareas del trabajo restauradas"),250);
+    }
     let onlyPending = settings.onlyPending !== false;
     let collapsedAreas = new Set(settings.collapsedAreas || []);
-    let compactMode = settings.compactMode !== false;
+    let compactMode = !!settings.compactMode;
     let collapseAll = false;
     let workingAttachments = [];
+    let workingSubtasks = [];
+    let activeSummary = null;
 
     const $ = id => document.getElementById(id);
 
     function loadSettings(){
       try{
         const s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
-        if(!Array.isArray(s.statuses) || !s.statuses.length) s.statuses = defaultStatuses;
+        if(!Array.isArray(s.statuses) || !s.statuses.length) s.statuses = defaultStatuses.map(x => ({...x}));
+        if(!s.statuses.some(x => x.id === "pendiente")) s.statuses.unshift({...defaultStatuses[0]});
+        s.statuses = s.statuses.map(x => x.id === "urgente" ? {...x, color:"#d92d20"} : x);
+        if(!Array.isArray(s.actionTypes) || !s.actionTypes.length) s.actionTypes = defaultActionTypes.map(x => ({...x}));
+        if(!s.actionTypesVersion || s.actionTypesVersion < 2){
+          const dueType = defaultActionTypes.find(x => x.id === "con-vencimiento");
+          if(dueType && !s.actionTypes.some(x => x.id === dueType.id)) s.actionTypes.splice(1,0,{...dueType});
+          const reminder = s.actionTypes.find(x => x.id === "recordatorio");
+          if(reminder && reminder.label === "Recordatorio") reminder.label = "Recordatorio / tener presente";
+          s.actionTypesVersion = 2;
+        }
         if(!Array.isArray(s.substatuses) || !s.substatuses.length) s.substatuses = defaultSubstatuses;
         if(!s.firebaseConfig) s.firebaseConfig = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
         if(!Array.isArray(s.categories) || !s.categories.length) s.categories = defaultColumnDefs.map(c => ({...c}));
+        s.categories = s.categories.map(cat => {
+          if(cat.name === "Plan Retoma" && String(cat.color).toLowerCase() === "#ef7777") return {...cat,color:"#0f9f78"};
+          if(cat.name === "Bajas" && String(cat.color).toLowerCase() === "#b51012") return {...cat,color:"#475569"};
+          if(cat.name === "No inicios" && String(cat.color).toLowerCase() === "#ea6967") return {...cat,color:"#c26b28"};
+          return cat;
+        });
         return s;
       }catch(e){
-        return {statuses: defaultStatuses, substatuses: defaultSubstatuses, categories: defaultColumnDefs.map(c => ({...c})), firebaseConfig: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)};
+        return {statuses: defaultStatuses.map(x => ({...x})), actionTypes: defaultActionTypes.map(x => ({...x})), substatuses: defaultSubstatuses, categories: defaultColumnDefs.map(c => ({...c})), firebaseConfig: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)};
       }
     }
 
@@ -1125,6 +1551,7 @@
       settings.collapsedAreas = [...collapsedAreas];
       settings.compactMode = compactMode;
       settings.categories = columnDefs.map(c => ({...c}));
+      settings.actionTypes = getActionTypes().map(x => ({...x}));
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     }
 
@@ -1148,6 +1575,27 @@
       return settings.substatuses && settings.substatuses.length ? settings.substatuses : defaultSubstatuses;
     }
 
+    function getActionTypes(){
+      return settings.actionTypes && settings.actionTypes.length ? settings.actionTypes : defaultActionTypes;
+    }
+
+    function actionTypeById(id){
+      return getActionTypes().find(x => x.id === id) || getActionTypes()[0] || defaultActionTypes[0];
+    }
+
+    function inferActionType(task){
+      const source = normalizeTextForDetection([task?.title, task?.description, task?.substatus].join(" "));
+      if(task?.recurrence === "daily") return "tarea-diaria";
+      if(source.includes("esperando respuesta") || source.includes("esperando envio") || source.includes("esperando confirmacion")) return "esperando";
+      if(source.includes("reunion") || source.includes("coordinar")) return "reunion";
+      if(source.includes("llamar") || source.includes("contactar") || source.includes("hablar con")) return "contactar";
+      if(source.includes("enviar") || source.includes("entregar") || source.includes("mandar")) return "enviar";
+      if(source.includes("revisar") || source.includes("analizar") || source.includes("evaluar") || source.includes("ver ")) return "revisar";
+      if(source.includes("seguimiento") || source.includes("seguir ") || source.includes("volver a")) return "seguimiento";
+      if(source.includes("recordar") || source.includes("recordatorio")) return "recordatorio";
+      return "por-hacer";
+    }
+
     function statusById(id){
       return getStatuses().find(s => s.id === id) || getStatuses()[0] || defaultStatuses[0];
     }
@@ -1155,9 +1603,12 @@
     function ensureTaskStatuses(){
       const valid = new Set(getStatuses().map(s => s.id));
       tasks.forEach(t => {
-        if(!valid.has(t.status)) t.status = getStatuses()[0]?.id || "urgente";
+        if(!valid.has(t.status)) t.status = getStatuses()[0]?.id || "pendiente";
+        if(!t.actionType || !getActionTypes().some(x => x.id === t.actionType)) t.actionType = inferActionType(t);
         if(!Array.isArray(t.attachments)) t.attachments = [];
       });
+      settings.actionTypes = getActionTypes().map(x => ({...x}));
+      saveSettings();
       saveTasks();
     }
 
@@ -1191,6 +1642,43 @@
       return Math.round((startOfDay(d) - startOfDay()) / 86400000);
     }
 
+    function daysInMonth(year, monthIndex){
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    function monthlyDateFor(year, monthIndex, requestedDay){
+      const day = Math.min(Math.max(Number(requestedDay) || 1, 1), daysInMonth(year, monthIndex));
+      const d = new Date(year, monthIndex, day);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function todayIso(fromDate=new Date()){
+      const d = startOfDay(fromDate);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function followingDailyDeadline(currentDeadline){
+      const d = parseDate(currentDeadline) || startOfDay();
+      d.setDate(d.getDate()+1);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function nextMonthlyDeadline(requestedDay, fromDate=new Date()){
+      const today = startOfDay(fromDate);
+      let candidate = parseDate(monthlyDateFor(today.getFullYear(), today.getMonth(), requestedDay));
+      if(candidate < today){
+        const nextMonth = new Date(today.getFullYear(), today.getMonth()+1, 1);
+        candidate = parseDate(monthlyDateFor(nextMonth.getFullYear(), nextMonth.getMonth(), requestedDay));
+      }
+      return `${candidate.getFullYear()}-${String(candidate.getMonth()+1).padStart(2,"0")}-${String(candidate.getDate()).padStart(2,"0")}`;
+    }
+
+    function followingMonthlyDeadline(currentDeadline, requestedDay){
+      const current = parseDate(currentDeadline) || new Date();
+      const nextMonth = new Date(current.getFullYear(), current.getMonth()+1, 1);
+      return monthlyDateFor(nextMonth.getFullYear(), nextMonth.getMonth(), requestedDay);
+    }
+
     function deadlineLabel(s){
       const diff = dayDiff(s);
       if(diff === null) return "";
@@ -1212,13 +1700,19 @@
       return {r:(num>>16)&255, g:(num>>8)&255, b:num&255};
     }
 
-    function taskStyle(statusId){
-      const status = statusById(statusId);
-      const {r,g,b} = hexToRgb(status.color);
-      const bg = `rgba(${r},${g},${b},0.33)`;   // leve, no invasivo
-      const border = `rgba(${r},${g},${b},0.72)`;
-      const accent = `rgba(${r},${g},${b},1)`;
-      return `background:${bg}; border-color:${border}; --accent:${accent};`;
+    function taskStyle(task){
+      const type = actionTypeById(task?.actionType);
+      const {r,g,b} = hexToRgb(type.color);
+      const urgent = task?.status === "urgente";
+      const border = urgent ? "rgba(217,45,32,.78)" : `rgba(${r},${g},${b},.58)`;
+      const accent = urgent ? "#d92d20" : `rgba(${r},${g},${b},1)`;
+      const bg = `rgba(${r},${g},${b},.14)`;
+      return `background:${bg}; border-color:${border}; --accent:${accent}; --type-soft:rgba(${r},${g},${b},.12); --type-border:rgba(${r},${g},${b},.48);`;
+    }
+
+    function isUrgencyRedColor(hex){
+      const {r,g,b} = hexToRgb(hex);
+      return r >= 150 && r > g * 1.28 && r > b * 1.18;
     }
 
     function colorSwatchStyle(hex, alpha=.33){
@@ -1231,11 +1725,16 @@
     function renderSelectors(){
       const areas = uniqueAreas();
       const statuses = getStatuses();
+      const actionTypes = getActionTypes();
       const substatuses = getSubstatuses();
 
       const currentArea = $("areaFilter").value;
       $("areaFilter").innerHTML = `<option value="">Todas las categorías</option>` + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
       $("areaFilter").value = areas.includes(currentArea) ? currentArea : "";
+
+      const currentActionType = $("actionTypeFilter").value;
+      $("actionTypeFilter").innerHTML = `<option value="">Todos los tipos</option>` + actionTypes.map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
+      $("actionTypeFilter").value = actionTypes.some(x => x.id === currentActionType) ? currentActionType : "";
 
       const currentStatus = $("statusFilter").value;
       $("statusFilter").innerHTML = `<option value="">Todos los estados</option>` + statuses.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
@@ -1248,23 +1747,26 @@
 
       $("areaList").innerHTML = areas.map(a => `<option value="${esc(a)}"></option>`).join("");
       $("taskStatus").innerHTML = statuses.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
+      $("taskActionType").innerHTML = actionTypes.map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
       $("substatusList").innerHTML = uniqueSub.map(s => `<option value="${esc(s)}"></option>`).join("");
     }
 
     function filteredTasks(){
       const q = $("searchInput").value.trim().toLowerCase();
       const area = $("areaFilter").value;
+      const actionType = $("actionTypeFilter").value;
       const status = $("statusFilter").value;
       const substatus = $("substatusFilter").value;
       const deadline = $("deadlineFilter").value;
 
       return tasks.filter(t => {
-        if(onlyPending && t.status === "completada") return false;
+        if(onlyPending && status !== "completada" && t.status === "completada") return false;
         if(area && t.area !== area) return false;
+        if(actionType && t.actionType !== actionType) return false;
         if(status && t.status !== status) return false;
         if(substatus && (t.substatus || "") !== substatus) return false;
 
-        const hay = [t.title, t.description, t.owner, t.area, t.substatus].join(" ").toLowerCase();
+        const hay = [t.title, t.description, t.owner, t.area, t.substatus, ...normalizeSubtasks(t.subtasks).map(s => s.text)].join(" ").toLowerCase();
         if(q && !hay.includes(q)) return false;
 
         if(deadline){
@@ -1291,21 +1793,142 @@
       </div>`;
     }
 
+    function formatDateAR(s){
+      const d = parseDate(s);
+      return d ? d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"}) : "";
+    }
+
+    function deadlineBoxHtml(t){
+      if(!t.deadline){
+        return `<div class="deadline-box no-date"><div class="deadline-main"><i data-lucide="calendar-minus-2"></i><span>Sin fecha de vencimiento</span></div></div>`;
+      }
+      const diff = dayDiff(t.deadline);
+      const overdue = diff !== null && diff < 0 && t.status !== "completada";
+      const today = diff === 0 && t.status !== "completada";
+      const soon = diff !== null && diff > 0 && diff <= 3 && t.status !== "completada";
+      const urgent = t.status === "urgente" && t.status !== "completada";
+      const cls = overdue ? "overdue" : (urgent ? "urgent" : (today || soon ? "soon" : ""));
+      return `<div class="deadline-box ${cls}">
+        <div class="deadline-main"><i data-lucide="calendar-clock"></i><span>Vencimiento</span><strong>${esc(formatDateAR(t.deadline))}</strong></div>
+        <span class="deadline-relative">${esc(deadlineLabel(t.deadline))}</span>
+      </div>`;
+    }
+
+    function actionTypeMenuHtml(t){
+      const current = actionTypeById(t.actionType);
+      return `<div class="task-type-wrap">
+        <button type="button" class="task-type-button" onclick="toggleActionTypeMenu(event,'${t.id}')" title="Cambiar tipo de acción">
+          <i data-lucide="${esc(current.icon || "circle-dot")}"></i>
+          <span class="type-label">${esc(current.label)}</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="task-type-menu" id="type-menu-${t.id}" hidden onclick="event.stopPropagation()">
+          ${getActionTypes().map(x => `<button type="button" class="task-type-option" onclick="setActionType('${t.id}','${esc(x.id)}')">
+            <span class="type-dot" style="background:${esc(x.color)}"></span>
+            <i data-lucide="${esc(x.icon || "circle-dot")}"></i>
+            <span>${esc(x.label)}</span>
+          </button>`).join("")}
+        </div>
+      </div>`;
+    }
+
+    function toggleActionTypeMenu(event,id){
+      event?.stopPropagation();
+      const target = document.getElementById(`type-menu-${id}`);
+      document.querySelectorAll(".task-type-menu").forEach(menu => {
+        if(menu !== target) menu.hidden = true;
+      });
+      if(target) target.hidden = !target.hidden;
+      refreshIcons();
+    }
+
+    function setActionType(id,typeId){
+      const task = tasks.find(t => t.id === id);
+      if(!task || !getActionTypes().some(x => x.id === typeId)) return;
+      task.actionType = typeId;
+      if(typeId === "tarea-diaria"){
+        task.recurrence = "daily";
+        task.deadline = task.deadline || todayIso();
+      }
+      saveTasksCloudReady();
+      renderBoard();
+      toast(`Tipo: ${actionTypeById(typeId).label}`);
+    }
+
+    function normalizeSubtasks(items){
+      if(!Array.isArray(items)) return [];
+      return items.map((item, index) => {
+        if(typeof item === "string"){
+          const text = item.trim();
+          return text ? {id:`legacy-${index}-${slug(text).slice(0,12)}`, text, done:false} : null;
+        }
+        const text = String(item?.text ?? item?.title ?? item?.label ?? "").trim();
+        if(!text) return null;
+        return {
+          id: item?.id || `legacy-${index}-${slug(text).slice(0,12)}`,
+          text,
+          done: !!item?.done
+        };
+      }).filter(Boolean);
+    }
+
+    function subtaskCardHtml(task){
+      const subtasks = normalizeSubtasks(task.subtasks);
+      if(!subtasks.length) return "";
+      const completed = subtasks.filter(s => s.done).length;
+      const percent = Math.round((completed / subtasks.length) * 100);
+      return `
+        <div class="subtasks-block">
+          <div class="subtask-progress-head">
+            <span class="subtask-progress-label"><i data-lucide="list-checks"></i> Subtareas <strong>${completed}/${subtasks.length}</strong></span>
+            <span class="subtask-progress-badge">${percent}%</span>
+          </div>
+          <div class="subtask-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-label="Progreso de subtareas">
+            <div class="subtask-progress-fill" style="width:${percent}%"></div>
+          </div>
+          <div class="subtask-list">
+            ${subtasks.map((subtask, index) => `
+              <label class="subtask-item ${subtask.done ? "is-done" : ""}">
+                <input class="subtask-check" type="checkbox" ${subtask.done ? "checked" : ""} onchange="toggleSubtask('${task.id}', ${index}, this.checked)" />
+                <span class="subtask-text">${esc(subtask.text)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSubtask(taskId, index, checked){
+      const task = tasks.find(t => t.id === taskId);
+      if(!task) return;
+      const subtasks = normalizeSubtasks(task.subtasks);
+      if(!subtasks[index]) return;
+      subtasks[index].done = !!checked;
+      task.subtasks = subtasks;
+      saveTasksCloudReady();
+      queueReminderSync();
+      renderBoard();
+      if(checked && subtasks.length && subtasks.every(s => s.done)) toast("✅ Todas las subtareas están completas");
+    }
+
     function taskCard(t){
-      const due = t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0 && t.status !== "completada";
+      const due = t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) < 0 && t.status !== "completada";
       const status = statusById(t.status);
       return `
-        <article class="task ${t.status === "completada" ? "done" : ""} ${due ? "overdue" : ""}" style="${taskStyle(t.status)}">
+        <article class="task ${t.status === "completada" ? "done" : ""} ${due ? "overdue" : ""} ${t.status === "urgente" ? "urgent-card" : ""} ${t.recurrence === "monthly" ? "monthly" : ""} ${t.recurrence === "daily" ? "daily" : ""}" style="${taskStyle(t)}">
           <div class="task-top">
-            <input class="check" type="checkbox" ${t.status === "completada" ? "checked" : ""} onchange="toggleDone('${t.id}', this.checked)" />
+            <input class="check" type="checkbox" title="Marcar como realizada" ${t.status === "completada" ? "checked" : ""} onchange="toggleDone('${t.id}', this.checked)" />
             <div class="task-main">
               <div class="task-title">${esc(t.title)}</div>
+              ${actionTypeMenuHtml(t)}
               ${t.description ? `<div class="task-desc">${esc(t.description)}</div>` : ""}
+              ${subtaskCardHtml(t)}
               <div class="task-tags">
                 <span class="tag status-chip">${esc(status.label)}</span>
                 ${t.substatus ? `<span class="tag">${esc(t.substatus)}</span>` : ""}
                 ${t.categoryMode === "auto" ? `<span class="tag"><i data-lucide="sparkles"></i> Categoría detectada</span>` : ""}
-                ${t.deadline ? `<span class="tag"><i data-lucide="calendar-days"></i> ${esc(deadlineLabel(t.deadline))}</span>` : ""}
+                ${t.recurrence === "daily" ? `<span class="tag daily-tag"><i data-lucide="repeat-2"></i> Diaria</span>` : ""}
+                ${t.recurrence === "monthly" ? `<span class="tag monthly-tag"><i data-lucide="repeat-2"></i> Mensual · día ${esc(t.recurrenceDay || "-")}</span>` : ""}
                 ${t.priority ? `<span class="tag">Prioridad ${priorityLabel(t.priority)}</span>` : ""}
                 ${t.owner ? `<span class="tag"><i data-lucide="user-round"></i> ${esc(t.owner)}</span>` : ""}
               </div>
@@ -1329,6 +1952,7 @@
               </svg>
             </button>
           </div>
+          ${deadlineBoxHtml(t)}
         </article>
       `;
     }
@@ -1339,11 +1963,11 @@
 
 
     function showFloatingDueNotification(){
-      const todayTasks = tasks.filter(t =>
-        t.status !== "completada" &&
-        t.deadline &&
-        dayDiff(t.deadline) === 0
-      );
+      const alertTasks = tasks.filter(t =>
+        t.status !== "completada" && t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0
+      ).sort((a,b) => String(a.deadline).localeCompare(String(b.deadline)));
+      const overdueTasks = alertTasks.filter(t => dayDiff(t.deadline) < 0);
+      const todayTasks = alertTasks.filter(t => dayDiff(t.deadline) === 0);
 
       const alert = $("floatingDueAlert");
       const title = $("floatingDueTitle");
@@ -1351,20 +1975,24 @@
       const list = $("floatingDueList");
       if(!alert || !title || !text || !list) return;
 
-      if(!todayTasks.length){
-        alert.classList.remove("show");
+      if(!alertTasks.length){
+        alert.classList.remove("show","has-overdue","only-today");
         return;
       }
 
-      title.textContent = todayTasks.length === 1
-        ? "Una tarea vence hoy"
-        : `${todayTasks.length} tareas vencen hoy`;
-
-      text.textContent = "Revisá estas tareas antes de que termine el día.";
-      list.innerHTML = todayTasks.slice(0, 6).map(t => `
-        <div class="floating-due-item">
+      alert.classList.toggle("has-overdue", overdueTasks.length > 0);
+      alert.classList.toggle("only-today", overdueTasks.length === 0 && todayTasks.length > 0);
+      title.textContent = overdueTasks.length
+        ? `${overdueTasks.length} vencida${overdueTasks.length===1?"":"s"}${todayTasks.length ? ` · ${todayTasks.length} para hoy` : ""}`
+        : (todayTasks.length === 1 ? "Una tarea vence hoy" : `${todayTasks.length} tareas vencen hoy`);
+      text.textContent = overdueTasks.length
+        ? "Las vencidas aparecen en rojo y las que vencen hoy en amarillo. Podés verlas todas y completarlas."
+        : "Revisá estas tareas antes de que termine el día.";
+      list.innerHTML = alertTasks.slice(0, 8).map(t => `
+        <div class="floating-due-item ${dayDiff(t.deadline)<0 ? "is-overdue" : "is-today"}" onclick="openTaskFromSummary('${t.id}')">
           <strong>${esc(t.title)}</strong>
           ${t.area ? `<div>${esc(t.area)}</div>` : ""}
+          <div>${esc(deadlineLabel(t.deadline))}</div>
         </div>
       `).join("");
 
@@ -1379,17 +2007,101 @@
       $("statDone").textContent = tasks.filter(t => t.status === "completada").length;
 
       const due = tasks.filter(t => t.status !== "completada" && t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0).length;
-      $("statDue").textContent = due;
+      const overdue = tasksForSummary("overdue").length, today = tasksForSummary("today").length;
+      $("statDue").textContent = overdue;
+      $("statToday").textContent = today;
+      $("overdueBtnCount").textContent = overdue;
+      $("mobileDueCount").textContent = overdue || "";
+      const done = tasksForSummary("completada").length;
+      const percent = tasks.length ? Math.round(done/tasks.length*100) : 0;
+      $("overviewPercent").textContent = percent+"%";
+      $("overviewFill").style.width = percent+"%";
+      $("overviewRail").setAttribute("aria-valuenow",percent);
+      $("overviewProgressText").textContent = done+" de "+tasks.length+" tareas realizadas";
+      $("overviewDate").textContent = new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+      $("overviewMessage").textContent = (tasks.length-done)+" pendientes · "+today+" para hoy · "+overdue+" vencidas";
 
       const bar = $("alertBar");
       if(due > 0){
         bar.classList.add("show");
-        bar.innerHTML = `Tenés <b>${due}</b> tarea${due===1?"":"s"} vencida${due===1?"":"s"} o con vencimiento hoy.`;
+        bar.innerHTML = `<span><strong>${overdue} vencidas</strong> · ${today} para hoy</span><button class="btn" type="button" id="reviewAlertsBtn">Revisar alertas <i data-lucide="arrow-right"></i></button>`;
       }else{
         bar.classList.remove("show");
         bar.innerHTML = "";
       }
-      showFloatingDueNotification();
+      if($("taskListDialog").open && activeSummary) renderSummary(activeSummary);
+    }
+
+    function isDueSummary(type){ return ["due","overdue","today"].includes(type); }
+
+    function tasksForSummary(type){
+      if(type === "total") return [...tasks];
+      if(isDueSummary(type)) return tasks.filter(t => {
+        if(t.status === "completada" || !t.deadline) return false;
+        const diff = dayDiff(t.deadline);
+        return diff !== null && (type === "overdue" ? diff < 0 : type === "today" ? diff === 0 : diff <= 0);
+      });
+      return tasks.filter(t => t.status === type);
+    }
+
+    function openSummary(type){
+      activeSummary = type;
+      renderSummary(type);
+      if(!$("taskListDialog").open) $("taskListDialog").showModal();
+      refreshIcons();
+    }
+
+    function renderSummary(type){
+      const labels = {
+        total:["Todas las tareas","Vista completa del tablero"],
+        urgente:["Tareas urgentes","Pendientes marcadas como urgentes"],
+        "en-proceso":["Tareas en proceso","Acciones que ya están en marcha"],
+        completada:["Tareas completadas","Historial de acciones realizadas"],
+        due:["Vencidas y de hoy","Marcá las tareas realizadas directamente desde este listado"],
+        overdue:["Tareas vencidas","Primero las más atrasadas · marcá las que ya realizaste"],
+        today:["Tareas que vencen hoy","Marcá las que ya realizaste"]
+      };
+      const rows = tasksForSummary(type).sort((a,b) => {
+        if(isDueSummary(type)) return String(a.deadline||"").localeCompare(String(b.deadline||""));
+        return String(a.title||"").localeCompare(String(b.title||""));
+      });
+      $("taskListTitle").textContent = labels[type]?.[0] || "Tareas";
+      $("taskListSubtitle").textContent = `${rows.length} tarea${rows.length===1?"":"s"} · ${labels[type]?.[1] || ""}`;
+      $("summaryDueTabs").hidden = !isDueSummary(type);
+      $("summaryDueTabs").querySelectorAll("[data-due-summary]").forEach(btn => {
+        const tab = btn.dataset.dueSummary;
+        const label = {overdue:"Vencidas",today:"Vencen hoy",due:"Todas las alertas"}[tab];
+        btn.textContent = label + " (" + tasksForSummary(tab).length + ")";
+        btn.setAttribute("aria-pressed", String(tab === type));
+      });
+      const content = $("taskListContent");
+      const scrollTop = content.scrollTop;
+      content.innerHTML = rows.length ? rows.map(t => {
+        const diff = dayDiff(t.deadline);
+        const deadlineClass = diff !== null && diff < 0 && t.status !== "completada" ? "overdue-summary" : (diff === 0 && t.status !== "completada" ? "today-summary" : "");
+        const canComplete = isDueSummary(type) && t.status !== "completada";
+        return `<div class="summary-item ${deadlineClass} ${t.recurrence === "monthly" ? "monthly-summary" : ""} ${canComplete ? "has-complete" : ""}" data-summary-task="${esc(t.id)}">
+          <div class="summary-item-main">
+          <div class="summary-item-title">${esc(t.title)}</div>
+          <div class="summary-item-meta">
+            <span>${esc(t.area || "Sin categoría")}</span>
+            <span>· ${esc(statusById(t.status).label)}</span>
+            <span>· ${esc(actionTypeById(t.actionType).label)}</span>
+            ${t.owner ? `<span>· ${esc(t.owner)}</span>` : ""}
+            ${t.deadline ? `<span>· ${esc(formatDateAR(t.deadline))}${t.status !== "completada" ? ` · ${esc(deadlineLabel(t.deadline))}` : ""}</span>` : ""}
+            ${t.recurrence === "monthly" ? `<span>· Mensual día ${esc(t.recurrenceDay || "-")}</span>` : ""}
+          </div>
+          </div>
+          ${canComplete ? `<button type="button" class="btn summary-complete" data-complete-task="${esc(t.id)}" aria-label="Marcar como completa: ${esc(t.title)}"><i data-lucide="check-circle"></i> Completar</button>` : ""}
+        </div>`;
+      }).join("") : `<div class="empty">${type === "overdue" ? "No tenés tareas vencidas pendientes." : type === "today" ? "No tenés tareas pendientes para hoy." : type === "due" ? "Estás al día: no hay alertas pendientes." : "No hay tareas en esta categoría."}</div>`;
+      content.scrollTop = scrollTop;
+      refreshIcons();
+    }
+
+    function openTaskFromSummary(id){
+      if($("taskListDialog")?.open) $("taskListDialog").close();
+      editTask(id);
     }
 
 
@@ -1487,7 +2199,7 @@
         return `
           <section class="column ${collapsed ? "collapsed" : ""}">
             <div class="col-head">
-              <div class="col-main" style="background:${info.color}">
+              <div class="col-main" style="--category-color:${esc(info.color)}">
                 <div class="col-left">
                   <span class="lucide-col"><i data-lucide="${info.icon}"></i></span>
                   <div class="col-title">
@@ -1512,12 +2224,13 @@
             </div>
           </section>
         `;
-      }).join("");
-
+      }).join("") || '<div class="empty-board"><div><i data-lucide="inbox"></i><strong>No hay tareas para mostrar</strong><span>Probá otra vista o ajustá los filtros.</span></div></div>';
+      $("boardResultCount").textContent = rows.length+" tarea"+(rows.length===1?"":"s")+" · "+new Set(rows.map(t=>t.area)).size+" categorías";
+      refreshQuickViews();
       renderStats();
 
       $("pendingBtn").classList.toggle("active", onlyPending);
-      
+
 
       $("compactBtn").classList.toggle("active", compactMode);
       $("compactBtn").innerHTML = compactMode ? '<i data-lucide="columns-3"></i> Vista simple activada' : '<i data-lucide="columns-3"></i> Vista compacta';
@@ -1532,15 +2245,68 @@
       $("taskArea").value = areaEncoded ? decodeURIComponent(areaEncoded) : "";
       $("categoryMode").value = areaEncoded ? "manual" : "auto";
       updateCategoryModeUI();
-      $("taskStatus").value = getStatuses()[0]?.id || "urgente";
+      $("taskStatus").value = getStatuses()[0]?.id || "pendiente";
+      $("taskActionType").value = getActionTypes()[0]?.id || "por-hacer";
       $("taskPriority").value = "media";
       $("taskSubstatus").value = "";
+      $("taskRecurrence").value = "none";
+      $("taskRecurrenceDay").value = "";
+      updateRecurrenceUI();
       workingAttachments = [];
+      workingSubtasks = [];
+      renderSubtaskEditor();
+      $("newSubtaskInput").value = "";
       $("attachmentEditList").innerHTML = "";
       $("taskAttachments").value = "";
       $("taskDialog").showModal();
       updateDetectedCategoryPreview();
     }
+
+    function renderSubtaskEditor(){
+      const box = $("subtaskEditList");
+      if(!box) return;
+      box.innerHTML = workingSubtasks.length ? workingSubtasks.map((subtask, index) => `
+        <div class="subtask-edit-row">
+          <input class="subtask-check" type="checkbox" ${subtask.done ? "checked" : ""} onchange="updateWorkingSubtaskDone(${index}, this.checked)" title="Marcar como realizada" />
+          <input class="field" value="${esc(subtask.text)}" oninput="updateWorkingSubtaskText(${index}, this.value)" placeholder="Descripción de la subtarea" />
+          <button type="button" class="mini danger" onclick="removeWorkingSubtask(${index})" title="Quitar subtarea"><i data-lucide="trash-2"></i></button>
+        </div>
+      `).join("") : `<div class="subtask-empty">Sin subtareas. Podés agregar pasos concretos para medir el avance.</div>`;
+      refreshIcons();
+    }
+
+    function addWorkingSubtask(){
+      const input = $("newSubtaskInput");
+      const text = input?.value.trim();
+      if(!text) return;
+      workingSubtasks.push({id:crypto.randomUUID(), text, done:false});
+      input.value = "";
+      renderSubtaskEditor();
+      input.focus();
+    }
+
+    function removeWorkingSubtask(index){
+      workingSubtasks.splice(index, 1);
+      renderSubtaskEditor();
+    }
+
+    function updateWorkingSubtaskText(index, value){
+      if(!workingSubtasks[index]) return;
+      workingSubtasks[index].text = value;
+    }
+
+    function updateWorkingSubtaskDone(index, checked){
+      if(!workingSubtasks[index]) return;
+      workingSubtasks[index].done = !!checked;
+    }
+
+    $("addSubtaskBtn")?.addEventListener("click", addWorkingSubtask);
+    $("newSubtaskInput")?.addEventListener("keydown", e => {
+      if(e.key === "Enter"){
+        e.preventDefault();
+        addWorkingSubtask();
+      }
+    });
 
     function renderAttachmentEditor(){
       const box = $("attachmentEditList");
@@ -1572,9 +2338,38 @@
       })));
     }
 
+    function updateRecurrenceUI(){
+      const recurrence = $("taskRecurrence")?.value || "none";
+      const monthly = recurrence === "monthly";
+      if($("recurrenceDayWrap")) $("recurrenceDayWrap").hidden = !monthly;
+      if(monthly && !$("taskRecurrenceDay").value){
+        const deadline = parseDate($("taskDeadline").value);
+        $("taskRecurrenceDay").value = deadline ? deadline.getDate() : new Date().getDate();
+      }
+      if(recurrence === "daily" && $("taskActionType")){
+        $("taskActionType").value = "tarea-diaria";
+        if(!$("taskDeadline").value) $("taskDeadline").value = todayIso();
+      }
+    }
+    $("taskRecurrence").addEventListener("change", updateRecurrenceUI);    $("taskRecurrence").addEventListener("change", updateRecurrenceUI);
+    $("taskDeadline").addEventListener("change", () => {
+      if($("taskRecurrence").value === "monthly" && $("taskDeadline").value){
+        const d = parseDate($("taskDeadline").value);
+        if(d) $("taskRecurrenceDay").value = d.getDate();
+      }
+    });
+
     $("categoryMode").addEventListener("change", updateCategoryModeUI);
     ["taskTitle","taskDescription","taskSubstatus"].forEach(id => {
       $(id).addEventListener("input", updateDetectedCategoryPreview);
+    });
+
+    $("taskActionType").addEventListener("change", () => {
+      if($("taskActionType").value === "tarea-diaria"){
+        $("taskRecurrence").value = "daily";
+        if(!$("taskDeadline").value) $("taskDeadline").value = todayIso();
+        updateRecurrenceUI();
+      }
     });
 
     $("taskAttachments").addEventListener("change", async e => {
@@ -1602,10 +2397,17 @@
       updateCategoryModeUI();
       $("taskOwner").value = task.owner || "";
       $("taskDeadline").value = task.deadline || "";
-      $("taskStatus").value = task.status || getStatuses()[0]?.id || "urgente";
+      $("taskRecurrence").value = task.recurrence || "none";
+      $("taskRecurrenceDay").value = task.recurrenceDay || "";
+      updateRecurrenceUI();
+      $("taskStatus").value = task.status || getStatuses()[0]?.id || "pendiente";
+      $("taskActionType").value = task.actionType || inferActionType(task);
       $("taskSubstatus").value = task.substatus || "";
       $("taskPriority").value = task.priority || "media";
       $("taskDescription").value = task.description || "";
+      workingSubtasks = normalizeSubtasks(task.subtasks).map(s => ({...s}));
+      renderSubtaskEditor();
+      $("newSubtaskInput").value = "";
       workingAttachments = Array.isArray(task.attachments) ? [...task.attachments] : [];
       renderAttachmentEditor();
       $("taskAttachments").value = "";
@@ -1627,7 +2429,7 @@
     function duplicateTask(id){
       const task = tasks.find(t => t.id === id);
       if(!task) return;
-      tasks.push({...task, id:crypto.randomUUID(), title: task.title + " (copia)"});
+      tasks.push({...task, id:crypto.randomUUID(), title: task.title + " (copia)", subtasks: normalizeSubtasks(task.subtasks).map(s => ({...s, id:crypto.randomUUID()}))});
       saveTasksCloudReady();
       queueReminderSync();
       renderBoard();
@@ -1637,7 +2439,30 @@
     function toggleDone(id, checked){
       const task = tasks.find(t => t.id === id);
       if(!task) return;
-      task.status = checked ? "completada" : (getStatuses()[0]?.id || "pendiente");
+
+      if(checked && (task.recurrence === "monthly" || task.recurrence === "daily") && !task.nextGeneratedId){
+        const nextId = crypto.randomUUID();
+        const nextDeadline = task.recurrence === "daily"
+          ? followingDailyDeadline(task.deadline)
+          : followingMonthlyDeadline(task.deadline, task.recurrenceDay);
+        const nextTask = {
+          ...task,
+          id: nextId,
+          deadline: nextDeadline,
+          status: task.recurringStatus || getStatuses()[0]?.id || "pendiente",
+          subtasks: normalizeSubtasks(task.subtasks).map(s => ({...s, id:crypto.randomUUID(), done:false})),
+          nextGeneratedId: null,
+          previousOccurrenceId: task.id
+        };
+        task.nextGeneratedId = nextId;
+        task.recurringStatus = task.status;
+        tasks.push(nextTask);
+        toast(task.recurrence === "daily"
+          ? `Próxima tarea diaria creada para ${nextTask.deadline}`
+          : `Próxima tarea mensual creada para ${nextTask.deadline}`);
+      }
+
+      task.status = checked ? "completada" : (task.recurringStatus || getStatuses()[0]?.id || "pendiente");
       saveTasksCloudReady();
       queueReminderSync();
       renderBoard();
@@ -1664,10 +2489,12 @@
         area,
         owner:"",
         deadline:"",
-        status:getStatuses()[0]?.id || "urgente",
+        status:getStatuses()[0]?.id || "pendiente",
+        actionType:"por-hacer",
         substatus:"",
         priority:"media",
         description:"",
+        subtasks:[],
         attachments:[]
       });
 
@@ -1694,12 +2521,21 @@
         categoryMode,
         owner: $("taskOwner").value.trim(),
         deadline: $("taskDeadline").value,
+        recurrence: $("taskRecurrence").value,
+        recurrenceDay: $("taskRecurrence").value === "monthly" ? Math.min(31, Math.max(1, Number($("taskRecurrenceDay").value) || new Date().getDate())) : null,
         status: $("taskStatus").value,
+        actionType: $("taskActionType").value || "por-hacer",
         substatus,
         priority: $("taskPriority").value,
         description,
+        subtasks: normalizeSubtasks(workingSubtasks),
         attachments: [...workingAttachments]
       };
+
+      if(data.recurrence === "daily") data.deadline = data.deadline || todayIso();
+      if(data.recurrence === "monthly"){
+        data.deadline = data.deadline || nextMonthlyDeadline(data.recurrenceDay);
+      }
 
       if(!data.title || (!data.area && categoryMode === "manual")){
         toast("Completá al menos el título y la categoría");
@@ -1723,6 +2559,7 @@
         const previousArea = data.area;
         const previousMode = categoryMode;
         const previousStatus = data.status;
+        const previousActionType = data.actionType;
         const previousOwner = data.owner;
 
         $("taskForm").reset();
@@ -1731,10 +2568,14 @@
         $("categoryMode").value = previousMode;
         $("taskArea").value = previousMode === "manual" ? previousArea : "";
         $("taskStatus").value = previousStatus;
+        $("taskActionType").value = previousActionType;
         $("taskOwner").value = previousOwner;
         $("taskPriority").value = "media";
         workingAttachments = [];
+        workingSubtasks = [];
         renderAttachmentEditor();
+        renderSubtaskEditor();
+        $("newSubtaskInput").value = "";
         updateCategoryModeUI();
         $("taskTitle").focus();
         toast("Tarea guardada. Podés cargar la siguiente.");
@@ -1744,9 +2585,19 @@
     });
 
     function renderConfigDialog(){
+      const actionTypeBox = $("actionTypeConfigList");
       const categoryBox = $("categoryConfigList");
       const statusBox = $("statusConfigList");
       const subBox = $("substatusConfigList");
+
+      actionTypeBox.innerHTML = getActionTypes().map((x, i) => `
+        <div class="action-type-config-row">
+          <input class="field action-type-label" data-index="${i}" data-id="${esc(x.id)}" value="${esc(x.label)}" placeholder="Tipo de acción" />
+          <input type="color" class="field action-type-color" data-index="${i}" value="${esc(normalizeColor(x.color))}" title="Color" />
+          <input class="field action-type-icon" data-index="${i}" value="${esc(x.icon || "circle-dot")}" placeholder="Icono Lucide" />
+          <button type="button" class="btn" onclick="removeActionTypeRow(${i})">Quitar</button>
+        </div>
+      `).join("");
 
       categoryBox.innerHTML = columnDefs.map((c, i) => `
         <div class="category-config-row">
@@ -1780,6 +2631,15 @@
       return "#d9e2ef";
     }
 
+    function removeActionTypeRow(index){
+      if(getActionTypes().length <= 1){
+        toast("Debe quedar al menos un tipo de acción");
+        return;
+      }
+      settings.actionTypes.splice(index, 1);
+      renderConfigDialog();
+    }
+
     function removeStatusRow(index){
       if(getStatuses().length <= 1){
         toast("Debe quedar al menos un estado");
@@ -1793,6 +2653,16 @@
       settings.substatuses.splice(index, 1);
       renderConfigDialog();
     }
+
+    $("addActionTypeBtn").addEventListener("click", () => {
+      settings.actionTypes.push({
+        id:"tipo-" + Math.random().toString(36).slice(2,8),
+        label:"Nuevo tipo",
+        color:"#4c7dff",
+        icon:"circle-dot"
+      });
+      renderConfigDialog();
+    });
 
     $("addStatusBtn").addEventListener("click", () => {
       settings.statuses.push({
@@ -1815,6 +2685,25 @@
 
     $("configForm").addEventListener("submit", e => {
       e.preventDefault();
+
+      const typeLabels = [...document.querySelectorAll(".action-type-label")];
+      const typeColors = [...document.querySelectorAll(".action-type-color")];
+      const typeIcons = [...document.querySelectorAll(".action-type-icon")];
+      const newActionTypes = typeLabels.map((input,i) => ({
+        id: input.dataset.id || ("tipo-" + Math.random().toString(36).slice(2,8)),
+        label: input.value.trim(),
+        color: typeColors[i]?.value || "#4c7dff",
+        icon: typeIcons[i]?.value.trim() || "circle-dot"
+      })).filter(x => x.label);
+
+      if(!newActionTypes.length){
+        toast("Cargá al menos un tipo de acción");
+        return;
+      }
+      if(newActionTypes.some(x => isUrgencyRedColor(x.color))){
+        toast("El rojo está reservado para Urgente. Elegí otro color para los tipos de acción.");
+        return;
+      }
 
       const labels = [...document.querySelectorAll(".status-label")];
       const ids = [...document.querySelectorAll(".status-id")];
@@ -1849,6 +2738,10 @@
       });
 
       const categoryColors = [...document.querySelectorAll(".category-color")];
+      if(categoryColors.some(x => isUrgencyRedColor(x.value))){
+        toast("El rojo está reservado para Urgente. Elegí otro color para las categorías.");
+        return;
+      }
       const categoryIcons = [...document.querySelectorAll(".category-icon")];
       columnDefs = columnDefs.map((c, i) => ({
         ...c,
@@ -1856,7 +2749,15 @@
         icon: categoryIcons[i]?.value.trim() || "circle-dot"
       }));
 
-      settings.statuses = newStatuses;
+      const normalizedStatuses = newStatuses.map(s => s.id === "urgente" ? {...s,color:"#d92d20"} : s);
+      if(normalizedStatuses.some(s => s.id !== "urgente" && isUrgencyRedColor(s.color))){
+        toast("El rojo está reservado para el estado Urgente.");
+        return;
+      }
+      settings.statuses = normalizedStatuses;
+      settings.actionTypes = newActionTypes;
+      const validActionTypeIds = new Set(newActionTypes.map(x => x.id));
+      tasks = tasks.map(t => validActionTypeIds.has(t.actionType) ? t : {...t, actionType:newActionTypes[0].id});
       settings.substatuses = newSubstatuses.length ? newSubstatuses : defaultSubstatuses;
       settings.categories = columnDefs.map(c => ({...c}));
       saveSettings();
@@ -1872,6 +2773,7 @@
       $("reminderEmail").value = settings.reminderEmail || "lucasabraham1996@gmail.com";
       $("reminderWhatsapp").value = settings.reminderWhatsapp || "5493515580770";
       $("reminderEndpoint").value = settings.reminderEndpoint || "";
+      $("sheetSyncEndpoint").value = settings.sheetSyncEndpoint || "";
       $("integrationDialog").showModal();
     });
 
@@ -1886,6 +2788,13 @@
       settings.reminderEmail = $("reminderEmail").value.trim();
       settings.reminderWhatsapp = $("reminderWhatsapp").value.trim();
       settings.reminderEndpoint = $("reminderEndpoint").value.trim();
+      const sheetEndpoint = $("sheetSyncEndpoint").value.trim();
+      if(sheetEndpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/i.test(sheetEndpoint)){
+        toast("La URL del Sheet no es válida. Debe terminar en /exec");
+        $("sheetSyncEndpoint").focus();
+        return;
+      }
+      settings.sheetSyncEndpoint = sheetEndpoint;
       saveSettings();
       $("integrationDialog").close();
       await initializeFirebaseIfConfigured();
@@ -1979,6 +2888,450 @@
 
     $("floatingDueClose").addEventListener("click", () => $("floatingDueAlert").classList.remove("show"));
 
+    const XLS_IMPORT_HEADERS = [
+      "Tarea",
+      "Categoría",
+      "Responsable",
+      "Fecha límite",
+      "Estado",
+      "Subestado",
+      "Prioridad",
+      "Descripción",
+      "Periodicidad",
+      "Día mensual"
+    ];
+
+    function normalizeImportText(value){
+      return String(value ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function importCell(row, names){
+      const wanted = names.map(normalizeImportText);
+      for(const [key, value] of Object.entries(row || {})){
+        if(wanted.includes(normalizeImportText(key))) return value;
+      }
+      return "";
+    }
+
+    function formatImportedDate(value){
+      if(value === null || value === undefined || value === "") return "";
+
+      let d = null;
+      if(value instanceof Date && !isNaN(value.getTime())){
+        d = value;
+      }else if(typeof value === "number" && window.XLSX?.SSF?.parse_date_code){
+        const parts = window.XLSX.SSF.parse_date_code(value);
+        if(parts) d = new Date(parts.y, parts.m - 1, parts.d);
+      }else{
+        const s = String(value).trim();
+        let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+        if(m){
+          const year = Number(m[3].length === 2 ? "20" + m[3] : m[3]);
+          d = new Date(year, Number(m[2]) - 1, Number(m[1]));
+        }else{
+          m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+          if(m) d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        }
+      }
+
+      if(!d || isNaN(d.getTime())) return "";
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function resolveImportedStatus(value){
+      const statuses = getStatuses();
+      const raw = normalizeImportText(value);
+      if(!raw) return statuses[0]?.id || "urgente";
+
+      const direct = statuses.find(s =>
+        normalizeImportText(s.id) === raw || normalizeImportText(s.label) === raw
+      );
+      if(direct) return direct.id;
+
+      const aliases = {
+        "pendiente":"urgente",
+        "urgente":"urgente",
+        "en proceso":"en-proceso",
+        "proceso":"en-proceso",
+        "realizada":"completada",
+        "realizado":"completada",
+        "completada":"completada",
+        "completado":"completada",
+        "hecha":"completada",
+        "hecho":"completada",
+        "neutral":"neutral"
+      };
+      const target = aliases[raw];
+      return statuses.find(s => s.id === target)?.id || statuses[0]?.id || "urgente";
+    }
+
+    function resolveImportedPriority(value){
+      const raw = normalizeImportText(value);
+      if(["alta","high","urgente"].includes(raw)) return "alta";
+      if(["baja","low"].includes(raw)) return "baja";
+      return "media";
+    }
+
+    function resolveImportedRecurrence(value){
+      const raw = normalizeImportText(value);
+      return ["mensual","monthly","mes","si","yes"].includes(raw) ? "monthly" : "none";
+    }
+
+    async function importTasksFromXls(file){
+      if(!file) return;
+      if(!/\.xls$/i.test(file.name || "")){
+        toast("El archivo debe estar en formato .XLS");
+        return;
+      }
+      if(!window.XLSX){
+        toast("No se pudo cargar el lector de Excel");
+        return;
+      }
+
+      try{
+        const data = await file.arrayBuffer();
+        const workbook = XLSX.read(data, {type:"array", cellDates:true});
+        const firstSheet = workbook.SheetNames?.[0];
+        if(!firstSheet){
+          toast("El XLS no contiene hojas");
+          return;
+        }
+
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], {defval:"", raw:true});
+        if(!rows.length){
+          toast("El XLS no contiene tareas");
+          return;
+        }
+
+        const headers = Object.keys(rows[0] || {}).map(normalizeImportText);
+        if(!headers.includes(normalizeImportText("Tarea"))){
+          toast('Falta el encabezado obligatorio "Tarea"');
+          return;
+        }
+
+        let imported = 0;
+        let skipped = 0;
+
+        for(const row of rows){
+          const title = String(importCell(row, ["Tarea","Título","Titulo"]) || "").trim();
+          if(!title){
+            skipped++;
+            continue;
+          }
+
+          const description = String(importCell(row, ["Descripción","Descripcion","Detalle","Notas"]) || "").trim();
+          const substatus = String(importCell(row, ["Subestado"]) || "").trim();
+          const areaRaw = String(importCell(row, ["Categoría","Categoria","Área","Area"]) || "").trim();
+          const area = areaRaw || detectCategory(title, description, substatus);
+          const recurrence = resolveImportedRecurrence(importCell(row, ["Periodicidad","Recurrencia"]));
+          let recurrenceDay = Number(importCell(row, ["Día mensual","Dia mensual","Día","Dia"])) || null;
+          let deadline = formatImportedDate(importCell(row, ["Fecha límite","Fecha limite","Vencimiento","Fecha"]));
+
+          if(recurrence === "monthly"){
+            if(!recurrenceDay && deadline){
+              const parsed = parseDate(deadline);
+              recurrenceDay = parsed ? parsed.getDate() : null;
+            }
+            recurrenceDay = Math.min(31, Math.max(1, recurrenceDay || new Date().getDate()));
+            deadline = deadline || nextMonthlyDeadline(recurrenceDay);
+          }
+
+          tasks.push({
+            id: crypto.randomUUID(),
+            title,
+            area,
+            categoryMode: areaRaw ? "manual" : "auto",
+            owner: String(importCell(row, ["Responsable","Owner"]) || "").trim(),
+            deadline,
+            recurrence,
+            recurrenceDay: recurrence === "monthly" ? recurrenceDay : null,
+            status: resolveImportedStatus(importCell(row, ["Estado","Status"])),
+            substatus,
+            priority: resolveImportedPriority(importCell(row, ["Prioridad","Priority"])),
+            description,
+            attachments: []
+          });
+          imported++;
+        }
+
+        if(!imported){
+          toast("No encontré tareas válidas para importar");
+          return;
+        }
+
+        saveTasksCloudReady();
+        queueReminderSync();
+        renderBoard();
+        toast(`Se importaron ${imported} tarea${imported===1?"":"s"} desde XLS${skipped ? ` · ${skipped} fila${skipped===1?"":"s"} omitida${skipped===1?"":"s"}` : ""}`);
+      }catch(err){
+        console.error("Importación XLS:", err);
+        toast("No se pudo leer el XLS. Revisá el formato y los encabezados");
+      }
+    }
+
+    $("importXlsBtn").addEventListener("click", () => {
+      $("importXlsFile").value = "";
+      $("importXlsFile").click();
+    });
+
+    $("importXlsFile").addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      await importTasksFromXls(file);
+      e.target.value = "";
+    });
+
+    function exportTaskDate(value){
+      if(!value) return "";
+      const parts = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if(!parts) return String(value);
+      return `${parts[3]}/${parts[2]}/${parts[1]}`;
+    }
+
+    function exportTaskRow(task){
+      const status = getStatuses().find(s => s.id === task.status);
+      const actionType = actionTypeById(task.actionType || inferActionType(task));
+      const subtasks = normalizeSubtasks(task.subtasks);
+      const completedSubtasks = subtasks.filter(s => s.done).length;
+      const subtaskProgress = subtasks.length
+        ? `${completedSubtasks}/${subtasks.length} (${Math.round((completedSubtasks / subtasks.length) * 100)}%)`
+        : "";
+      const subtaskText = subtasks.map(s => `${s.done ? "✓" : "☐"} ${s.text || ""}`).join(" | ");
+
+      return {
+        "Tarea": task.title || "",
+        "Categoría": task.area || "",
+        "Tipo de acción": actionType?.label || "",
+        "Responsable": task.owner || "",
+        "Fecha límite": exportTaskDate(task.deadline),
+        "Estado": status?.label || task.status || "",
+        "Subestado": task.substatus || "",
+        "Prioridad": task.priority ? task.priority.charAt(0).toUpperCase() + task.priority.slice(1) : "",
+        "Progreso subtareas": subtaskProgress,
+        "Subtareas": subtaskText,
+        "Periodicidad": task.recurrence === "daily" ? "Diaria" : task.recurrence === "monthly" ? "Mensual" : "",
+        "Descripción": task.description || ""
+      };
+    }
+
+    function configureExportSheet(sheet, rowCount){
+      sheet["!cols"] = [
+        {wch:42},
+        {wch:28},
+        {wch:22},
+        {wch:22},
+        {wch:15},
+        {wch:18},
+        {wch:22},
+        {wch:12},
+        {wch:20},
+        {wch:52},
+        {wch:16},
+        {wch:58}
+      ];
+      if(rowCount > 0 && sheet["!ref"]){
+        sheet["!autofilter"] = {ref: sheet["!ref"]};
+      }
+    }
+
+    function exportTasksToExcel(){
+      if(!window.XLSX){
+        toast("No se pudo cargar el generador de Excel");
+        return;
+      }
+
+      const pendingTasks = tasks.filter(t => t.status !== "completada");
+      const doneTasks = tasks.filter(t => t.status === "completada");
+      const headers = [
+        "Tarea","Categoría","Tipo de acción","Responsable","Fecha límite","Estado",
+        "Subestado","Prioridad","Progreso subtareas","Subtareas","Periodicidad","Descripción"
+      ];
+
+      const makeSheet = list => {
+        const rows = list.map(exportTaskRow);
+        const sheet = XLSX.utils.json_to_sheet(rows, {header:headers});
+        configureExportSheet(sheet, rows.length);
+        return sheet;
+      };
+
+      const summaryRows = [
+        ["TABLERO DE TAREAS", ""],
+        ["Generado", new Date().toLocaleString("es-AR")],
+        ["", ""],
+        ["Resumen", "Cantidad"],
+        ["Total", tasks.length],
+        ["Por hacer", pendingTasks.length],
+        ["Hechas", doneTasks.length]
+      ];
+      const summarySheet = XLSX.utils.aoa_to_sheet(summaryRows);
+      summarySheet["!cols"] = [{wch:24},{wch:22}];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, summarySheet, "Resumen");
+      XLSX.utils.book_append_sheet(workbook, makeSheet(pendingTasks), "Por hacer");
+      XLSX.utils.book_append_sheet(workbook, makeSheet(doneTasks), "Hechas");
+
+      const stamp = new Date().toISOString().slice(0,10);
+      XLSX.writeFile(workbook, `tablero-tareas-${stamp}.xlsx`, {compression:true});
+      toast(`Excel descargado: ${pendingTasks.length} por hacer · ${doneTasks.length} hechas`);
+    }
+
+    $("exportXlsxBtn").addEventListener("click", exportTasksToExcel);
+
+    let sheetSyncTimer = null;
+
+    function queueSheetSync(force=false){
+      const endpoint = String(settings.sheetSyncEndpoint || "").trim();
+      if(!endpoint){
+        if(force){
+          toast("Configurá primero la URL del Google Sheet en Recordatorios");
+          $("integrationBtn")?.click();
+        }
+        return;
+      }
+
+      const send = () => {
+        const payload = {
+          source: "tablero-de-tareas",
+          updatedAt: new Date().toISOString(),
+          rows: tasks.map(exportTaskRow)
+        };
+        fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {"Content-Type":"text/plain;charset=utf-8"},
+          body: JSON.stringify(payload)
+        }).then(() => {
+          if(force) toast(`Envío al Sheet solicitado · ${tasks.length} tareas. Revisá la pestaña Sincronización`);
+        }).catch(err => {
+          console.error("Google Sheet sync:", err);
+          if(force) toast("No se pudo enviar al Google Sheet");
+        });
+      };
+
+      if(force){
+        clearTimeout(sheetSyncTimer);
+        send();
+        return;
+      }
+      clearTimeout(sheetSyncTimer);
+      sheetSyncTimer = setTimeout(send, 700);
+    }
+
+    $("sheetSyncBtn").addEventListener("click", () => queueSheetSync(true));
+
+    $("sheetSyncTestBtn").addEventListener("click", () => {
+      const endpoint = String($("sheetSyncEndpoint").value || settings.sheetSyncEndpoint || "").trim();
+      if(!endpoint){
+        toast("Pegá primero la URL de Apps Script que termina en /exec");
+        $("sheetSyncEndpoint").focus();
+        return;
+      }
+      if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/i.test(endpoint)){
+        toast("Esa no parece ser la URL publicada. Debe terminar en /exec");
+        $("sheetSyncEndpoint").focus();
+        return;
+      }
+      const testUrl = endpoint + (endpoint.includes("?") ? "&" : "?") + "ping=1";
+      window.open(testUrl, "_blank", "noopener");
+      toast("Se abrió la prueba. Debe decir: Sincronización activa");
+    });
+
+    async function ensureCloudReady(){
+      if(window.canvasFirestore && window.loadTasksFromFirestore && window.replaceTasksInFirestore) return true;
+      for(let i=0;i<60 && !window.initCanvasFirebase;i++){
+        await new Promise(resolve => setTimeout(resolve,100));
+      }
+      if(!window.initCanvasFirebase) return false;
+      await initializeFirebaseIfConfigured();
+      for(let i=0;i<30 && (!window.canvasFirestore || !window.loadTasksFromFirestore || !window.replaceTasksInFirestore);i++){
+        await new Promise(resolve => setTimeout(resolve,100));
+      }
+      return !!(window.canvasFirestore && window.loadTasksFromFirestore && window.replaceTasksInFirestore);
+    }
+
+    async function pullTasksFromCloud(){
+      const btn = $("cloudPullBtn");
+      const originalText = btn?.innerHTML;
+      if(btn){ btn.disabled = true; btn.textContent = "Conectando…"; }
+      if(!await ensureCloudReady()){
+        if(btn){ btn.disabled = false; btn.innerHTML = originalText; refreshIcons(); }
+        toast("No se pudo conectar con Firebase. Recargá la página y probá de nuevo.");
+        return;
+      }
+      try{
+        if(btn) btn.textContent = "Descargando…";
+        const remote = await window.loadTasksFromFirestore();
+        if(!Array.isArray(remote) || !remote.length){
+          toast("La nube está vacía: no encontré tareas para traer.");
+          return;
+        }
+        const preview = remote.slice(0,12).map((t,i) => `${i+1}. ${t.title || "(sin título)"}`).join("\n");
+        const projectId = (() => {
+          try{
+            const raw = settings.firebaseConfig;
+            const cfg = typeof raw === "string" ? JSON.parse(raw) : raw;
+            return cfg?.projectId || "(sin projectId)";
+          }catch{ return "(config inválida)"; }
+        })();
+        alert(`Firebase (${projectId}) tiene ${remote.length} tarea${remote.length===1?"":"s"}:\n\n${preview}${remote.length>12?"\n\n…y más.":""}`);
+        tasks = remote.map(t => ({...t, attachments:t.attachments || []}));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        localStorage.setItem(CLOUD_SYNC_KEY, "1");
+
+        onlyPending = false;
+        collapsedAreas = new Set();
+        const clearIds = ["searchInput","areaFilter","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"];
+        clearIds.forEach(id => {
+          const el = $(id);
+          if(el) el.value = "";
+        });
+        saveSettings();
+        renderBoard();
+        try{
+          const own = new URL(location.href);
+          own.searchParams.delete("nube");
+          history.replaceState({}, "", own.toString());
+          if(window.parent && window.parent !== window){
+            const pu = new URL(window.parent.location.href);
+            pu.searchParams.delete("nube");
+            window.parent.history.replaceState({}, "", pu.toString());
+          }
+        }catch(e){}
+        toast(`☁️ LISTO: se trajeron ${tasks.length} tareas de la nube`);
+      }catch(err){
+        console.error("Traer nube:", err);
+        toast("Error al descargar de la nube: " + (err?.message || "desconocido"));
+      }finally{
+        if(btn){ btn.disabled = false; btn.innerHTML = originalText; refreshIcons(); }
+      }
+    }
+
+    async function pushTasksToCloud(){
+      if(!await ensureCloudReady()){
+        toast("No se pudo conectar con la nube");
+        return;
+      }
+      const ok = confirm(`Vas a usar las ${tasks.length} tareas de ESTE equipo como lista principal y reemplazar la copia de la nube. ¿Continuar?`);
+      if(!ok) return;
+      try{
+        const uploaded = await window.replaceTasksInFirestore(tasks);
+        if(uploaded !== true) throw new Error("Firebase no confirmó la subida");
+        localStorage.setItem(CLOUD_SYNC_KEY, "1");
+        toast(`☁️ Se subieron ${tasks.length} tareas. Este tablero quedó como principal.`);
+      }catch(err){
+        console.error("Subir nube:", err);
+        const detail = err?.code || err?.message || "error desconocido";
+        toast("No se pudieron subir las tareas: " + detail);
+      }
+    }
+
+    $("cloudPullBtn").addEventListener("click", pullTasksFromCloud);
+    $("cloudPushBtn").addEventListener("click", pushTasksToCloud);
+    const cloudMode = new URLSearchParams(location.search).get("nube");
+    if(cloudMode === "traer" || cloudMode === "diagnostico"){
+      setTimeout(pullTasksFromCloud, 150);
+    }
+
     $("newTaskBtn").addEventListener("click", () => openTaskDialog());
 
     $("pendingBtn").addEventListener("click", () => {
@@ -1997,28 +3350,33 @@
       collapseAll = !collapseAll;
       if(collapseAll){
         collapsedAreas = new Set(uniqueAreas());
-        $("collapseBtn").textContent = "Expandir todo";
+        $("collapseBtn").innerHTML = '<i data-lucide="maximize-2"></i> Expandir todo';
       }else{
         collapsedAreas = new Set();
-        $("collapseBtn").textContent = "Contraer todo";
+        $("collapseBtn").innerHTML = '<i data-lucide="minimize-2"></i> Contraer todo';
       }
       saveSettings();
       renderBoard();
     });
 
-    ["searchInput","areaFilter","statusFilter","substatusFilter","deadlineFilter"].forEach(id => {
+    ["searchInput","areaFilter","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"].forEach(id => {
       $(id).addEventListener(id === "searchInput" ? "input" : "change", renderBoard);
     });
 
     $("clearFiltersBtn").addEventListener("click", () => {
       $("searchInput").value = "";
       $("areaFilter").value = "";
+      $("actionTypeFilter").value = "";
       $("statusFilter").value = "";
       $("substatusFilter").value = "";
       $("deadlineFilter").value = "";
       renderBoard();
     });
 
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".task-type-menu").forEach(menu => menu.hidden = true);
+    });
 
     function refreshIcons(){
       if(window.lucide) window.lucide.createIcons();
@@ -2045,13 +3403,15 @@
       };
     }
 
+    window.addEventListener("canvas-firebase-ready", () => initializeFirebaseIfConfigured());
+
     async function initializeFirebaseIfConfigured(){
       const raw = settings.firebaseConfig;
       if(!raw || !window.initCanvasFirebase) return;
       try{
         const config = typeof raw === "string" ? JSON.parse(raw) : raw;
         const db = await window.initCanvasFirebase(config);
-        if(db && settings.loadFromFirestore === true){
+        if(db && localStorage.getItem(CLOUD_SYNC_KEY) === "1"){
           const remote = await window.loadTasksFromFirestore();
           if(Array.isArray(remote) && remote.length){
             tasks = remote;
@@ -2066,9 +3426,10 @@
 
     function saveTasksCloudReady(){
       saveTasks();
-      if(window.canvasFirestore && window.syncTasksToFirestore){
+      if(localStorage.getItem(CLOUD_SYNC_KEY) === "1" && window.canvasFirestore && window.syncTasksToFirestore){
         window.syncTasksToFirestore(tasks).catch(console.error);
       }
+      queueSheetSync();
     }
 
     function queueReminderSync(){
@@ -2099,18 +3460,101 @@
     window.deleteTask = deleteTask;
     window.duplicateTask = duplicateTask;
     window.toggleDone = toggleDone;
+    window.toggleSubtask = toggleSubtask;
+    window.addWorkingSubtask = addWorkingSubtask;
+    window.removeWorkingSubtask = removeWorkingSubtask;
+    window.updateWorkingSubtaskText = updateWorkingSubtaskText;
+    window.updateWorkingSubtaskDone = updateWorkingSubtaskDone;
     window.quickAdd = quickAdd;
     window.toggleColumn = toggleColumn;
+    window.openTaskFromSummary = openTaskFromSummary;
+    window.openSummary = openSummary;
     window.removeWorkingAttachment = removeWorkingAttachment;
     window.removeStatusRow = removeStatusRow;
     window.removeSubstatusRow = removeSubstatusRow;
 
+
+    window.getCanvasTasks = () => tasks;
+    window.applyCanvasRemoteTasks = remote => {
+      if(!Array.isArray(remote)) return;
+      tasks = remote;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      renderBoard();
+      toast("Tablero actualizado automáticamente");
+    };
+
+    document.querySelectorAll(".stat[data-summary]").forEach(el => {
+      const open = () => openSummary(el.dataset.summary);
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+    });
+    $("closeTaskListBtn")?.addEventListener("click", () => $("taskListDialog").close());
+    $("taskListDialog").addEventListener("close", () => { activeSummary = null; });
+    $("overdueBtn").addEventListener("click", () => openSummary("overdue"));
+    $("floatingDueAllBtn").addEventListener("click", () => openSummary("due"));
+    $("summaryDueTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-due-summary]");
+      if(btn) openSummary(btn.dataset.dueSummary);
+    });
+    $("taskListContent").addEventListener("click", e => {
+      const btn = e.target.closest("[data-complete-task]");
+      if(btn){
+        const id = btn.dataset.completeTask;
+        const task = tasks.find(t => t.id === id);
+        if(task && task.status !== "completada"){
+          toggleDone(id, true);
+          toast("Tarea marcada como completa");
+          ($("taskListContent").querySelector(".summary-complete") || $("closeTaskListBtn")).focus({preventScroll:true});
+        }
+        return;
+      }
+      const item = e.target.closest("[data-summary-task]");
+      if(item) openTaskFromSummary(item.dataset.summaryTask);
+    });
+
+    function refreshQuickViews(){
+      const deadline = $("deadlineFilter").value, status = $("statusFilter").value;
+      const view = status === "completada" ? "completed" : deadline === "overdue" ? "overdue" : deadline === "today" ? "today" : !deadline && !status ? (onlyPending ? "pending" : "all") : "";
+      document.querySelectorAll("[data-board-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardView===view)));
+    }
+    function setBoardView(view){
+      $("deadlineFilter").value = view === "today" || view === "overdue" ? view : "";
+      $("statusFilter").value = view === "completed" ? "completada" : "";
+      onlyPending = view !== "all" && view !== "completed";
+      if(view === "pending" || view === "all") saveSettings();
+      renderBoard();
+    }
+    document.querySelectorAll("[data-board-view]").forEach(b=>b.addEventListener("click",()=>setBoardView(b.dataset.boardView)));
+    $("filterToggle").addEventListener("click",()=>{
+      const panel = $("advancedFilters");
+      panel.hidden = !panel.hidden;
+      $("filterToggle").setAttribute("aria-expanded",String(!panel.hidden));
+    });
+    $("alertBar").addEventListener("click",e=>{if(e.target.closest("#reviewAlertsBtn"))openSummary("due");});
+    const toolsMenu = $("toolsMenu");
+    toolsMenu.addEventListener("click",e=>{if(e.target.closest(".tools-panel button"))toolsMenu.open=false;});
+    document.addEventListener("click",e=>{if(!toolsMenu.contains(e.target)&&!e.target.closest("#mobileTools"))toolsMenu.open=false;});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")toolsMenu.open=false;});
+    $("mobileBoard").addEventListener("click",()=>{setBoardView("pending");$("boardHeading").scrollIntoView({behavior:"smooth",block:"start"});});
+    $("mobileDue").addEventListener("click",()=>openSummary("overdue"));
+    $("mobileCreate").addEventListener("click",()=>openTaskDialog());
+    $("mobileDone").addEventListener("click",()=>openSummary("completada"));
+    $("mobileTools").addEventListener("click",()=>{toolsMenu.open=!toolsMenu.open;});
     renderBoard();
     openTaskFromShortcut();
 
+    // Evita que una versión vieja del Service Worker siga entregando un index anterior.
+    // Se prioriza que el tablero siempre abra la versión publicada más reciente.
     if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      window.addEventListener("load", async () => {
+        try{
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for(const reg of regs) await reg.unregister();
+          if("caches" in window){
+            const names = await caches.keys();
+            await Promise.all(names.map(name => caches.delete(name)));
+          }
+        }catch(err){ console.warn("Limpieza de caché:", err); }
       });
     }
 
@@ -2123,15 +3567,26 @@
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, setDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     window.initCanvasFirebase = async function(config){
       try{
         if(!config || !config.projectId) return null;
-        const app = initializeApp(config);
+        const app = getApps().length ? getApp() : initializeApp(config);
         const db = getFirestore(app);
         window.canvasFirestore = db;
+        if(!window.canvasLiveUnsubscribe){
+          window.canvasLiveUnsubscribe = onSnapshot(collection(db, "canvas_tasks"), snap => {
+            if(!snap || snap.empty) return;
+            const remote = snap.docs.map(d => ({id:d.id, ...d.data()}));
+            const localJson = JSON.stringify((window.getCanvasTasks?.() || []).map(t => ({...t, attachments:t.attachments || []})));
+            const remoteJson = JSON.stringify(remote.map(t => ({...t, attachments:t.attachments || []})));
+            if(localStorage.getItem("tablero_canvas_cloud_sync_v1") === "1" && localJson !== remoteJson && window.applyCanvasRemoteTasks){
+              window.applyCanvasRemoteTasks(remote);
+            }
+          }, err => console.error("Firebase live:", err));
+        }
         return db;
       }catch(err){
         console.error("Firebase:", err);
@@ -2139,11 +3594,38 @@
       }
     };
 
+    function cloudSafeTask(task){
+      const safe = JSON.parse(JSON.stringify(task || {}));
+      if(Array.isArray(safe.attachments)){
+        let dataBudget = 650000;
+        safe.attachments = safe.attachments.map(att => {
+          const copy = {...(att || {})};
+          if(typeof copy.data === "string"){
+            if(copy.data.length <= dataBudget){
+              dataBudget -= copy.data.length;
+            }else{
+              delete copy.data;
+              copy.cloudDataOmitted = true;
+            }
+          }
+          return copy;
+        });
+      }
+      return safe;
+    }
+
     window.syncTasksToFirestore = async function(tasks){
       const db = window.canvasFirestore;
       if(!db) return false;
-      for(const task of tasks){
-        await setDoc(doc(db, "canvas_tasks", task.id), task);
+      const ref = collection(db, "canvas_tasks");
+      const snap = await getDocs(ref);
+      const safeTasks = (tasks || []).map(cloudSafeTask);
+      const wanted = new Set(safeTasks.map(t => String(t.id)));
+      for(const item of snap.docs){
+        if(!wanted.has(String(item.id))) await deleteDoc(doc(db, "canvas_tasks", item.id));
+      }
+      for(const task of safeTasks){
+        await setDoc(doc(db, "canvas_tasks", String(task.id)), task);
       }
       return true;
     };
@@ -2154,6 +3636,24 @@
       const snap = await getDocs(collection(db, "canvas_tasks"));
       return snap.docs.map(d => ({id:d.id, ...d.data()}));
     };
+
+    window.replaceTasksInFirestore = async function(tasks){
+      const db = window.canvasFirestore;
+      if(!db) return false;
+      const ref = collection(db, "canvas_tasks");
+      const snap = await getDocs(ref);
+      const safeTasks = (tasks || []).map(cloudSafeTask);
+      const wanted = new Set(safeTasks.map(t => String(t.id)));
+      for(const item of snap.docs){
+        if(!wanted.has(String(item.id))) await deleteDoc(doc(db, "canvas_tasks", item.id));
+      }
+      for(const task of safeTasks){
+        await setDoc(doc(db, "canvas_tasks", String(task.id)), task);
+      }
+      return true;
+    };
+
+    window.dispatchEvent(new Event("canvas-firebase-ready"));
   </script>
 
 </body>
