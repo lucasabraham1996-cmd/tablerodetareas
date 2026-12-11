@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.09.29.sheetfix.2" />
+  <meta name="app-version" content="2026.12.11.overdue.1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -867,6 +867,16 @@
     .summary-item.monthly-summary{box-shadow:inset 4px 0 0 #7c5ce0}
     .summary-item-title{font-weight:800;font-size:.9rem}
     .summary-item-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;color:#596783;font-size:.76rem}
+    .summary-due-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+    .summary-due-tabs[hidden]{display:none}
+    .summary-due-tabs .btn[aria-pressed="true"]{background:#fff0f0;border-color:#e4b7b7;color:#842a2a;font-weight:800}
+    .summary-item.has-complete{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .summary-item-main{flex:1;min-width:0;overflow-wrap:anywhere}
+    .summary-complete.btn{background:#eaf5e8;border-color:#aacba4;color:#285b31;font-weight:700;flex-shrink:0;white-space:nowrap}
+    .summary-complete.btn:hover{background:#d9eed5}
+    .floating-due-all.btn{margin-top:9px;width:100%;justify-content:center}
+    #overdueBtn{background:#fff1f1;border-color:#e4b7b7;color:#842a2a}
+    @media(max-width:540px){.summary-item.has-complete{align-items:stretch;flex-direction:column}.summary-complete.btn{align-self:flex-end}}
 
     /* Avisos: vencidas en rojo, hoy en ámbar */
     .floating-due-item{cursor:pointer;transition:.15s ease}
@@ -944,6 +954,7 @@
         </div>
       </div>
       <div class="toolbar">
+        <button class="btn" id="overdueBtn"><i data-lucide="calendar-clock"></i> Vencidas <span id="overdueBtnCount">0</span></button>
         <button class="btn" id="pendingBtn"><i data-lucide="list-filter"></i> Solo no realizadas</button>
         <button class="btn" id="compactBtn"><i data-lucide="columns-3"></i> Vista compacta</button>
         <button class="btn" id="collapseBtn"><i data-lucide="minimize-2"></i> Contraer todo</button>
@@ -1107,6 +1118,11 @@
         </div>
         <button type="button" class="btn" id="closeTaskListBtn"><i data-lucide="x"></i> Cerrar</button>
       </div>
+      <div id="summaryDueTabs" class="summary-due-tabs" hidden>
+        <button type="button" class="btn" data-due-summary="overdue" aria-pressed="false">Vencidas</button>
+        <button type="button" class="btn" data-due-summary="today" aria-pressed="false">Vencen hoy</button>
+        <button type="button" class="btn" data-due-summary="due" aria-pressed="false">Todas las alertas</button>
+      </div>
       <div id="taskListContent" class="summary-list"></div>
     </div>
   </dialog>
@@ -1251,6 +1267,7 @@
       <button class="floating-close" id="floatingDueClose" title="Cerrar"><i data-lucide="x"></i></button>
     </div>
     <div class="floating-due-list" id="floatingDueList"></div>
+    <button type="button" class="btn floating-due-all" id="floatingDueAllBtn"><i data-lucide="list-checks"></i> Ver todas y completar</button>
   </aside>
 
   <div class="toast-wrap" id="toastWrap"></div>
@@ -1424,6 +1441,7 @@
     let collapseAll = false;
     let workingAttachments = [];
     let workingSubtasks = [];
+    let activeSummary = null;
 
     const $ = id => document.getElementById(id);
 
@@ -1896,7 +1914,7 @@
         ? `${overdueTasks.length} vencida${overdueTasks.length===1?"":"s"}${todayTasks.length ? ` · ${todayTasks.length} para hoy` : ""}`
         : (todayTasks.length === 1 ? "Una tarea vence hoy" : `${todayTasks.length} tareas vencen hoy`);
       text.textContent = overdueTasks.length
-        ? "Las vencidas aparecen en rojo y las que vencen hoy en amarillo. Tocá una para abrirla."
+        ? "Las vencidas aparecen en rojo y las que vencen hoy en amarillo. Podés verlas todas y completarlas."
         : "Revisá estas tareas antes de que termine el día.";
       list.innerHTML = alertTasks.slice(0, 8).map(t => `
         <div class="floating-due-item ${dayDiff(t.deadline)<0 ? "is-overdue" : "is-today"}" onclick="openTaskFromSummary('${t.id}')">
@@ -1918,6 +1936,7 @@
 
       const due = tasks.filter(t => t.status !== "completada" && t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0).length;
       $("statDue").textContent = due;
+      $("overdueBtnCount").textContent = tasksForSummary("overdue").length;
 
       const bar = $("alertBar");
       if(due > 0){
@@ -1928,44 +1947,73 @@
         bar.innerHTML = "";
       }
       showFloatingDueNotification();
+      if($("taskListDialog").open && activeSummary) renderSummary(activeSummary);
     }
+
+    function isDueSummary(type){ return ["due","overdue","today"].includes(type); }
 
     function tasksForSummary(type){
       if(type === "total") return [...tasks];
-      if(type === "due") return tasks.filter(t => t.status !== "completada" && t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0);
+      if(isDueSummary(type)) return tasks.filter(t => {
+        if(t.status === "completada" || !t.deadline) return false;
+        const diff = dayDiff(t.deadline);
+        return diff !== null && (type === "overdue" ? diff < 0 : type === "today" ? diff === 0 : diff <= 0);
+      });
       return tasks.filter(t => t.status === type);
     }
 
     function openSummary(type){
+      activeSummary = type;
+      renderSummary(type);
+      if(!$("taskListDialog").open) $("taskListDialog").showModal();
+      refreshIcons();
+    }
+
+    function renderSummary(type){
       const labels = {
         total:["Todas las tareas","Vista completa del tablero"],
         urgente:["Tareas urgentes","Pendientes marcadas como urgentes"],
         "en-proceso":["Tareas en proceso","Acciones que ya están en marcha"],
         completada:["Tareas completadas","Historial de acciones realizadas"],
-        due:["Vencidas y de hoy","Primero se muestran las más atrasadas"]
+        due:["Vencidas y de hoy","Marcá las tareas realizadas directamente desde este listado"],
+        overdue:["Tareas vencidas","Primero las más atrasadas · marcá las que ya realizaste"],
+        today:["Tareas que vencen hoy","Marcá las que ya realizaste"]
       };
       const rows = tasksForSummary(type).sort((a,b) => {
-        if(type === "due") return String(a.deadline||"").localeCompare(String(b.deadline||""));
+        if(isDueSummary(type)) return String(a.deadline||"").localeCompare(String(b.deadline||""));
         return String(a.title||"").localeCompare(String(b.title||""));
       });
       $("taskListTitle").textContent = labels[type]?.[0] || "Tareas";
       $("taskListSubtitle").textContent = `${rows.length} tarea${rows.length===1?"":"s"} · ${labels[type]?.[1] || ""}`;
-      $("taskListContent").innerHTML = rows.length ? rows.map(t => {
+      $("summaryDueTabs").hidden = !isDueSummary(type);
+      $("summaryDueTabs").querySelectorAll("[data-due-summary]").forEach(btn => {
+        const tab = btn.dataset.dueSummary;
+        const label = {overdue:"Vencidas",today:"Vencen hoy",due:"Todas las alertas"}[tab];
+        btn.textContent = label + " (" + tasksForSummary(tab).length + ")";
+        btn.setAttribute("aria-pressed", String(tab === type));
+      });
+      const content = $("taskListContent");
+      const scrollTop = content.scrollTop;
+      content.innerHTML = rows.length ? rows.map(t => {
         const diff = dayDiff(t.deadline);
         const deadlineClass = diff !== null && diff < 0 && t.status !== "completada" ? "overdue-summary" : (diff === 0 && t.status !== "completada" ? "today-summary" : "");
-        return `<div class="summary-item ${deadlineClass} ${t.recurrence === "monthly" ? "monthly-summary" : ""}" onclick="openTaskFromSummary('${t.id}')">
+        const canComplete = isDueSummary(type) && t.status !== "completada";
+        return `<div class="summary-item ${deadlineClass} ${t.recurrence === "monthly" ? "monthly-summary" : ""} ${canComplete ? "has-complete" : ""}" data-summary-task="${esc(t.id)}">
+          <div class="summary-item-main">
           <div class="summary-item-title">${esc(t.title)}</div>
           <div class="summary-item-meta">
             <span>${esc(t.area || "Sin categoría")}</span>
             <span>· ${esc(statusById(t.status).label)}</span>
             <span>· ${esc(actionTypeById(t.actionType).label)}</span>
             ${t.owner ? `<span>· ${esc(t.owner)}</span>` : ""}
-            ${t.deadline ? `<span>· ${esc(deadlineLabel(t.deadline))}</span>` : ""}
+            ${t.deadline ? `<span>· ${esc(formatDateAR(t.deadline))}${t.status !== "completada" ? ` · ${esc(deadlineLabel(t.deadline))}` : ""}</span>` : ""}
             ${t.recurrence === "monthly" ? `<span>· Mensual día ${esc(t.recurrenceDay || "-")}</span>` : ""}
           </div>
+          </div>
+          ${canComplete ? `<button type="button" class="btn summary-complete" data-complete-task="${esc(t.id)}" aria-label="Marcar como completa: ${esc(t.title)}"><i data-lucide="check-circle"></i> Completar</button>` : ""}
         </div>`;
-      }).join("") : `<div class="empty">No hay tareas en esta categoría.</div>`;
-      $("taskListDialog").showModal();
+      }).join("") : `<div class="empty">${type === "overdue" ? "No tenés tareas vencidas pendientes." : type === "today" ? "No tenés tareas pendientes para hoy." : type === "due" ? "Estás al día: no hay alertas pendientes." : "No hay tareas en esta categoría."}</div>`;
+      content.scrollTop = scrollTop;
       refreshIcons();
     }
 
@@ -3358,6 +3406,28 @@
       el.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
     });
     $("closeTaskListBtn")?.addEventListener("click", () => $("taskListDialog").close());
+    $("taskListDialog").addEventListener("close", () => { activeSummary = null; });
+    $("overdueBtn").addEventListener("click", () => openSummary("overdue"));
+    $("floatingDueAllBtn").addEventListener("click", () => openSummary("due"));
+    $("summaryDueTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-due-summary]");
+      if(btn) openSummary(btn.dataset.dueSummary);
+    });
+    $("taskListContent").addEventListener("click", e => {
+      const btn = e.target.closest("[data-complete-task]");
+      if(btn){
+        const id = btn.dataset.completeTask;
+        const task = tasks.find(t => t.id === id);
+        if(task && task.status !== "completada"){
+          toggleDone(id, true);
+          toast("Tarea marcada como completa");
+          ($("taskListContent").querySelector(".summary-complete") || $("closeTaskListBtn")).focus({preventScroll:true});
+        }
+        return;
+      }
+      const item = e.target.closest("[data-summary-task]");
+      if(item) openTaskFromSummary(item.dataset.summaryTask);
+    });
 
     renderBoard();
     openTaskFromShortcut();
