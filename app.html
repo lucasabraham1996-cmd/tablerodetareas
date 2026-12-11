@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4c7dff" />
+  <meta name="theme-color" content="#f4f6f9" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.11.overdue.1" />
+  <meta name="app-version" content="2026.12.11.studio.2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="https://lucasabraham1996-cmd.github.io/tablerodetareas/icon-192.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>Tablero de acciones · avanzado</title>
   <style>
     :root{
@@ -939,6 +939,66 @@
       .config-row{grid-template-columns:1fr}
       .config-row.sub{grid-template-columns:1fr}
     }
+
+    /* Studio — responsive workspace */
+    :root{--bg:#f4f6f9;--panel:#fff;--panel-soft:#f8fafc;--text:#172337;--muted:#68768a;--line:#dce3eb;--line-soft:#e9edf2;--shadow:0 3px 16px #162b4810;--radius:18px;--card-radius:14px;--brand:#3855d6;--navy:#192844}
+    body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);font-size:14px}
+    .app{max-width:1600px;padding:24px 32px 48px}
+    .panel{background:#fff;box-shadow:none;backdrop-filter:none}
+    header.panel{position:relative;top:auto;z-index:60;display:flex;flex-direction:row;align-items:center;justify-content:space-between;border:0;background:transparent;padding:0 0 20px;margin:0;border-radius:0;gap:16px}
+    .brand{min-width:0;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:var(--navy);box-shadow:0 4px 10px #19284426}.logo svg{width:23px;height:23px}
+    h1{font-size:1.22rem;font-weight:800;letter-spacing:-.045em}.brand .sub{font-size:.72rem;color:var(--muted);margin-top:4px}
+    .toolbar{width:auto;display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.82rem;font-weight:650;min-height:38px;padding:9px 13px;border-radius:10px;line-height:1.2;transition:background .16s,border-color .16s,box-shadow .16s}
+    .btn svg{width:16px;height:16px;flex-shrink:0}.btn:hover{transform:none;background:#f1f4f8}.btn.primary{background:var(--brand);box-shadow:0 3px 8px #3855d62c}.btn.primary:hover{background:#304ac0}
+    button:focus-visible,summary:focus-visible,.field:focus-visible{outline:3px solid #9caeff;outline-offset:2px}
+    #overdueBtn{background:white;color:#ae3836;border-color:#eed4d3}#overdueBtnCount{background:#fce8e7;padding:2px 6px;border-radius:6px;font-size:.71rem}
+    .tools-menu{position:relative}.tools-menu summary{list-style:none;cursor:pointer}.tools-menu summary::-webkit-details-marker{display:none}
+    .tools-menu[open] summary{background:#eaf0ff;color:var(--brand)}
+    .tools-panel{position:absolute;right:0;top:calc(100% + 9px);width:258px;background:white;border:1px solid var(--line);border-radius:15px;padding:9px;box-shadow:0 15px 40px #17233726;z-index:100;display:grid;gap:3px;max-height:65dvh;overflow:auto}
+    .tools-panel .btn{justify-content:flex-start;border-color:transparent;background:transparent;text-align:left;white-space:normal}.tools-panel .btn:hover{background:#f1f4f8}.tools-label{font-size:.65rem;font-weight:800;color:#8490a0;letter-spacing:.08em;text-transform:uppercase;padding:9px 11px 3px}
+    .overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.52fr);gap:22px;align-items:center;background:linear-gradient(115deg,#182842,#263d6c);color:white;border-radius:22px;padding:26px 30px;margin-bottom:20px;position:relative;overflow:hidden}
+    .overview::before{content:"";position:absolute;right:-35px;top:-150px;width:390px;height:390px;border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 72px #ffffff06;pointer-events:none}
+    .overview>*{position:relative}.eyebrow{font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#b9c9e6;margin-bottom:10px}
+    .overview h2{margin:0 0 8px;font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.055em;line-height:1.08}.overview p{margin:0;font-size:.86rem;line-height:1.45;color:#d7e1f2}
+    .overview-progress{padding:15px 18px;background:#ffffff0e;border:1px solid #ffffff24;border-radius:15px}.overview-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d7e1f2;font-size:.75rem;font-weight:600}.overview-progress-head strong{font-size:1.7rem;letter-spacing:-.04em;color:white}
+    .progress-rail{height:7px;border-radius:20px;background:#ffffff21;overflow:hidden;margin:10px 0}.progress-rail>div{height:100%;width:0;background:#7ee2be;border-radius:20px;transition:width .25s}.overview-progress small{font-size:.72rem;color:#c1d0e7}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-heading h2{font-size:1.08rem;margin:0;letter-spacing:-.025em}.section-heading p{color:var(--muted);font-size:.75rem;margin:4px 0 0}.section-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 19px}
+    .stat{min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;border-radius:16px;padding:14px;position:relative;box-shadow:0 2px 8px #17233707}
+    .stat:hover{transform:translateY(-2px);border-color:#c2cde2;box-shadow:var(--shadow)}.stat strong{font-size:1.9rem;font-weight:750;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.stat small{font-size:.76rem;font-weight:600;color:var(--muted);line-height:1.2;margin:5px 0 0}
+    .stat .stat-icon{width:30px;height:30px;border-radius:9px;background:#edf1fa;display:grid;place-items:center;color:#52668c}.stat-icon svg{width:16px;height:16px}.stat .badge{display:none}
+    .stat[data-summary=urgente] .stat-icon,.stat[data-summary=overdue] .stat-icon{color:#b6403e;background:#fcebea}.stat[data-summary=overdue] strong{color:#b6403e}.stat[data-summary=today] .stat-icon{color:#9b650c;background:#fff3da}.stat[data-summary=completada] .stat-icon{color:#16805e;background:#e2f5ed}.stat[data-summary=en-proceso] .stat-icon{color:#3855d6;background:#e9edff}
+    .meta-grid{margin-bottom:12px}.filters.panel{padding:14px;border-radius:15px}.filters h3{display:none}.filter-top{display:flex;gap:10px;align-items:center}.search-wrap{position:relative;flex:1;min-width:0}.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#7a879b;pointer-events:none}.search-wrap .field{padding-left:38px}
+    .field{border-color:#dfe5ed;background:#f9fafc;border-radius:10px;min-height:40px;font-size:.84rem}.field:focus{background:#fff;border-color:#99a8e9}
+    .filters-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;margin-top:10px}.filters-grid[hidden]{display:none}.filters-grid>*{min-width:0}.filters-grid>:first-child{grid-column:auto}
+    #filterToggle[aria-expanded=true]{background:#eaf0ff;color:var(--brand);border-color:#c9d3fa}.quick-filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quick-filter{border:0;border-radius:8px;padding:8px 11px;background:#f2f4f8;color:#5a687e;font-size:.76rem;font-weight:650;cursor:pointer;white-space:nowrap}.quick-filter[aria-pressed=true]{background:#e5ebff;color:#344bc2}.quick-filter[data-board-view=overdue][aria-pressed=true]{background:#fce8e7;color:#ad3533}
+    .alertbar.show{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff4f2;border-color:#f1d5d1;border-radius:13px;margin:0 0 16px;padding:11px 14px;font-size:.79rem}.alertbar .btn{min-height:32px;padding:6px 10px;color:#a62f32;border-color:#edcecc;background:white}
+    .top-scroll-wrap{display:none!important}.sheet-shell.panel{border:0;padding:0;background:transparent;overflow:visible}
+    .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;gap:16px;align-items:start;overflow:visible;min-height:100px;padding:0}.compact .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .column{width:auto;min-width:0;border-radius:17px;background:#edf1f5;border:1px solid #e0e5ec;overflow:hidden}.col-head{border:0}.col-main,.compact .col-main{min-height:62px;background:#edf1f5!important;color:#172337;padding:13px;font-size:.88rem;align-items:center;gap:8px}.col-left{align-items:center;gap:10px}.lucide-col{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--category-color,#3855d6) 17%,white);color:color-mix(in srgb,var(--category-color,#3855d6) 68%,#172337);display:grid;place-items:center;flex-shrink:0}.count{color:#67758a;font-size:.71rem;font-weight:500}.collapse{background:white;color:#58687e;border:1px solid #dce3eb;width:30px;height:30px;font-size:1.1rem}.column-body{background:transparent;padding:0 9px 10px}.quick-add{display:flex;flex-direction:row;gap:5px;margin-bottom:9px}.quick-add .field{min-width:0;background:#fff;padding:8px 10px;font-size:.75rem}.quick-add .btn{font-size:.73rem;padding:8px 10px;background:#fff}
+    .task-list{gap:9px}.task,.compact .task{padding:13px 12px;background:#fff!important;border:1px solid #dfe5ed!important;border-radius:14px;box-shadow:0 2px 7px #17233706;overflow:hidden}.task::before{width:3px;top:12px;bottom:12px;border-radius:3px}.task.overdue{border-color:#efc7c5!important}.task.overdue::before{background:#c84542}.task.urgent-card{border-color:#efc7c5!important}.task.done{background:#f9fafb!important}.task.done::before{background:#62a68b}.task-top{gap:9px}.task-title,.compact .task-title{font-size:.9rem;line-height:1.4;font-weight:700;letter-spacing:-.013em}.task-desc{font-size:.77rem;line-height:1.55;color:#5d6c80;margin-top:8px;overflow-wrap:anywhere}.check{width:20px;height:20px;margin:1px 0;accent-color:#19936e}.task-type-wrap{margin-top:7px}.task-type-button{width:auto;max-width:100%;gap:6px;border-color:transparent;font-size:.69rem;padding:5px 8px;border-radius:7px;justify-content:flex-start}.task-type-menu{box-shadow:none}.task-tags{gap:4px;margin-top:9px}.tag{font-size:.66rem;border:0;background:#f0f2f6;color:#59677a;border-radius:6px;font-weight:550}.status-chip{background:#e8edf9;color:#465e98;font-weight:700}.task.done .status-chip{background:#e5f5ed;color:#207956}.task.urgent-card .status-chip{background:#fce8e7;color:#ae3936}
+    .task-actions{margin-top:10px;gap:5px;padding-top:8px;border-top:1px solid #edf0f4}.icon-action{width:31px;height:31px;border-color:#e5e9ef;background:white;color:#607086}.icon-action:hover{background:#f1f4f8}
+    .deadline-box{margin-top:8px;background:#f6f8fa;border:0;border-radius:9px;padding:8px;font-size:.7rem;gap:5px;box-shadow:none!important}.deadline-box .deadline-main{gap:4px}.deadline-box .deadline-main span{display:none}.deadline-box.no-date .deadline-main span{display:inline}.deadline-box strong{font-size:.71rem}.deadline-box.overdue,.deadline-box.urgent{background:#fff0ef;color:#ae3936}.deadline-box.soon{background:#fff5e4;color:#99640c}.deadline-box .deadline-relative{font-weight:650;line-height:1.25}.column-footer .btn{background:transparent;border:1px dashed #c8d1df;color:#64748a;font-size:.76rem}
+    .compact .task{padding:10px}.compact .task-title{font-size:.84rem}.compact .task-desc{font-size:.73rem}.compact .task-type-button{font-size:.65rem}
+    .empty-board{grid-column:1/-1;min-height:220px;border:1px dashed #cbd5e1;border-radius:18px;display:grid;place-items:center;text-align:center;padding:26px;color:var(--muted);background:#fff}.empty-board svg{width:34px;height:34px;color:#91a0bb;margin-bottom:9px}.empty-board strong{display:block;font-size:1rem;color:var(--text);margin-bottom:6px}
+    dialog{border:1px solid #e0e5ed;border-radius:22px;max-height:calc(100dvh - 30px);box-shadow:0 24px 80px #14233d38}dialog::backdrop{background:#14233d70}.modal{padding:24px}.modal h3{letter-spacing:-.03em;font-size:1.2rem}.modal-actions{padding-top:12px;border-top:1px solid var(--line-soft)}.summary-item{border-radius:13px;padding:13px}.summary-item-title{font-weight:700}.summary-item.overdue-summary{background:#fff7f6;border-color:#f1d8d6}.summary-item.today-summary{background:#fffbef;border-color:#efdfb8}.summary-complete.btn{background:#e5f5ed;color:#217854;border-color:#c8e6d7}.summary-due-tabs .btn[aria-pressed=true]{background:#e8edff;color:#344bc2;border-color:#cbd5f8}
+    .floating-due-alert{display:none!important}.mobile-nav{display:none}.toast-wrap{bottom:20px}.toast{border-radius:12px;font-size:.82rem}
+    @media(max-width:1250px){.compact .board{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding:20px 22px 40px}}
+    @media(max-width:960px){.board,.compact .board{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.filters-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{gap:6px}}
+    @media(max-width:640px){
+      .app{padding:15px 13px calc(96px + env(safe-area-inset-bottom))}.brand .sub{font-size:.65rem}.brand h1{font-size:1.1rem}.logo{width:38px;height:38px;border-radius:12px}.logo svg{width:20px;height:20px}header.panel{padding-bottom:15px;gap:8px}.toolbar{width:auto;display:flex;gap:5px}.toolbar>.btn{width:auto}.toolbar>#overdueBtn,.toolbar>#newTaskBtn{display:none}.toolbar>#captureTaskBtn{font-size:0;min-width:38px;padding:10px}.toolbar>#captureTaskBtn svg{width:19px;height:19px}.tools-menu>summary{font-size:0;min-width:38px;padding:10px}.tools-menu>summary svg{width:19px;height:19px}
+      .tools-panel{position:fixed;top:auto;bottom:calc(78px + env(safe-area-inset-bottom));right:12px;left:12px;width:auto;max-height:62dvh;z-index:200}.tools-panel .btn{min-height:44px;font-size:.86rem}
+      .overview{grid-template-columns:1fr;gap:13px;padding:20px;border-radius:19px;margin-bottom:14px}.overview h2{font-size:1.6rem}.overview p{font-size:.79rem}.eyebrow{font-size:.63rem;margin-bottom:7px}.overview-progress{padding:10px 13px}.overview-progress-head strong{font-size:1.3rem}.progress-rail{margin:7px 0;height:6px}
+      .stats{gap:7px;margin-bottom:15px}.stat{padding:10px;min-height:95px;border-radius:13px;gap:5px}.stat strong{font-size:1.53rem}.stat small{font-size:.67rem}.stat .stat-icon{width:26px;height:26px;border-radius:8px}.stat-icon svg{width:14px;height:14px}
+      .section-heading{margin:18px 0 10px}.section-heading h2{font-size:1rem}.section-heading p{font-size:.72rem}.section-actions .btn{font-size:.68rem;min-width:38px;padding:8px}
+      .filters.panel{padding:10px}.filter-top{gap:6px}.search-wrap .field{font-size:16px;min-height:43px;padding-right:8px}.search-wrap .field::placeholder{font-size:.82rem}.filter-top .btn{font-size:.72rem;padding:9px 10px;min-height:43px}.filters-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filters-grid .field{font-size:16px;min-width:0;width:100%;padding:8px}.filters-grid select{font-size:.78rem}.quick-filters{gap:5px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding-bottom:2px}.quick-filter{font-size:.72rem;padding:9px}
+      .alertbar.show{padding:10px;font-size:.73rem}.alertbar .btn{font-size:.72rem;flex-shrink:0}.board,.compact .board{grid-template-columns:minmax(0,1fr);gap:12px}.column{border-radius:15px}.col-main,.compact .col-main{min-height:58px}.column-body{padding:0 8px 8px}.quick-add .field{font-size:16px}.quick-add .field::placeholder{font-size:.78rem}.quick-add .btn{min-height:44px}.task,.compact .task{padding:13px}.task-title,.compact .task-title{font-size:.96rem}.task-desc,.compact .task-desc{font-size:.81rem}.task-type-button{padding:8px;font-size:.73rem}.check{width:24px;height:24px}.icon-action{width:40px;height:40px}.deadline-box{font-size:.75rem;padding:10px}.deadline-box strong{font-size:.76rem}.task-actions{gap:7px}
+      .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:110;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e8ef;box-shadow:0 -5px 22px #1723370e}.mobile-nav button{border:0;background:none;color:#68768a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:45px;padding:3px;font-size:.63rem;font-weight:650;cursor:pointer;position:relative}.mobile-nav button svg{width:21px;height:21px}.mobile-nav button:first-child{color:#3855d6}.mobile-nav .nav-create{color:#3855d6}.nav-create span:first-child{background:#3855d6;color:white;width:42px;height:42px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 9px #3855d63b;margin-top:-17px}.nav-create span:first-child svg{width:24px;height:24px}.nav-count{position:absolute;top:-2px;left:58%;border-radius:9px;background:#c84542;color:white;padding:2px 5px;font-size:.6rem}.nav-count:empty{display:none}
+      dialog{width:calc(100% - 16px);max-height:calc(100dvh - 18px);border-radius:19px}#taskListDialog{width:calc(100% - 16px)}.modal{padding:16px}.modal .field{font-size:16px}.modal .grid{grid-template-columns:1fr}.modal .full{grid-column:auto}.modal-actions .btn{min-height:44px}.summary-modal-head .btn{font-size:.73rem}.summary-list{max-height:65dvh}.summary-item.has-complete{flex-direction:row;align-items:center}.summary-complete.btn{font-size:.72rem;padding:8px;min-height:41px}.summary-due-tabs{gap:4px}.summary-due-tabs .btn{font-size:.69rem;padding:8px}.config-row,.category-config-row,.action-type-config-row{grid-template-columns:1fr}.toast-wrap{bottom:calc(83px + env(safe-area-inset-bottom));left:12px;right:12px}.toast{max-width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
   </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -950,41 +1010,44 @@
         <div class="logo"><i data-lucide="layout-dashboard"></i></div>
         <div>
           <h1>Tablero de acciones</h1>
-          <div class="sub">Tipos de acción por color e icono · rojo reservado para urgencias · vencimientos bien visibles al pie de cada tarjeta</div>
+          <div class="sub">Tu espacio de trabajo</div>
         </div>
       </div>
       <div class="toolbar">
         <button class="btn" id="overdueBtn"><i data-lucide="calendar-clock"></i> Vencidas <span id="overdueBtnCount">0</span></button>
-        <button class="btn" id="pendingBtn"><i data-lucide="list-filter"></i> Solo no realizadas</button>
-        <button class="btn" id="compactBtn"><i data-lucide="columns-3"></i> Vista compacta</button>
-        <button class="btn" id="collapseBtn"><i data-lucide="minimize-2"></i> Contraer todo</button>
-        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
+<details class="tools-menu" id="toolsMenu"><summary class="btn" aria-label="Herramientas"><i data-lucide="ellipsis"></i> Herramientas</summary><div class="tools-panel"><div class="tools-label">Personalización</div>        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
         <button class="btn" id="integrationBtn"><i data-lucide="bell-ring"></i> Recordatorios</button>
         <button class="btn" id="downloadMobileBtn"><i data-lucide="smartphone"></i> Descargar móvil</button>
-        <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button>
-        <button class="btn" id="importXlsBtn" title="Importar tareas desde un archivo .XLS"><i data-lucide="file-spreadsheet"></i> Importar XLS</button>
+        <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button><div class="tools-label">Datos y sincronización</div>        <button class="btn" id="importXlsBtn" title="Importar tareas desde un archivo .XLS"><i data-lucide="file-spreadsheet"></i> Importar XLS</button>
         <button class="btn" id="exportXlsxBtn" title="Descargar un Excel con las tareas hechas y por hacer"><i data-lucide="download"></i> Exportar Excel</button>
         <button class="btn" id="sheetSyncBtn" title="Enviar el tablero actual al Google Sheet"><i data-lucide="refresh-cw"></i> Actualizar Sheet</button>
         <button class="btn" id="cloudPullBtn" title="Traer las tareas guardadas en la nube"><i data-lucide="cloud-download"></i> Traer de nube</button>
-        <button class="btn" id="cloudPushBtn" title="Usar las tareas de este equipo como copia principal"><i data-lucide="cloud-upload"></i> Subir a nube</button>
+        <button class="btn" id="cloudPushBtn" title="Usar las tareas de este equipo como copia principal"><i data-lucide="cloud-upload"></i> Subir a nube</button></div></details>
         <button class="btn primary" id="newTaskBtn"><i data-lucide="plus"></i> Nueva tarea</button>
       </div>
     </header>
     <input id="importXlsFile" type="file" accept=".xls,application/vnd.ms-excel" hidden />
 
-    <section class="stats">
-      <div class="stat panel" data-summary="total" tabindex="0" role="button"><div><strong id="statTotal">0</strong><small>Total</small></div><span class="badge">Tablero</span></div>
-      <div class="stat panel" data-summary="urgente" tabindex="0" role="button"><div><strong id="statPending">0</strong><small>Urgentes</small></div><span class="badge" id="badgePending">Urgente</span></div>
-      <div class="stat panel" data-summary="en-proceso" tabindex="0" role="button"><div><strong id="statProgress">0</strong><small>En proceso</small></div><span class="badge" id="badgeProgress">Proceso</span></div>
-      <div class="stat panel" data-summary="completada" tabindex="0" role="button"><div><strong id="statDone">0</strong><small>Completadas</small></div><span class="badge" id="badgeDone">Hecha</span></div>
-      <div class="stat panel" data-summary="due" tabindex="0" role="button"><div><strong id="statDue">0</strong><small>Vencidas / hoy</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
+    <section class="overview">
+      <div><div class="eyebrow" id="overviewDate">Tu jornada</div><h2>Organizá tu día.</h2><p id="overviewMessage">Todas tus acciones, en un solo lugar.</p></div>
+      <div class="overview-progress"><div class="overview-progress-head"><span>Avance general</span><strong id="overviewPercent">0%</strong></div><div class="progress-rail" role="progressbar" aria-label="Avance general" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overviewRail"><div id="overviewFill"></div></div><small id="overviewProgressText">0 de 0 tareas realizadas</small></div>
     </section>
-
+    <section class="stats" aria-label="Resumen de tareas">
+      <div class="stat panel" data-summary="total" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="layers"></i></span><div><strong id="statTotal">0</strong><small>Total</small></div><span class="badge">Tablero</span></div>
+      <div class="stat panel" data-summary="urgente" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="flame"></i></span><div><strong id="statPending">0</strong><small>Urgentes</small></div><span class="badge" id="badgePending">Urgente</span></div>
+      <div class="stat panel" data-summary="en-proceso" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="hourglass"></i></span><div><strong id="statProgress">0</strong><small>En proceso</small></div><span class="badge" id="badgeProgress">Proceso</span></div>
+      <div class="stat panel" data-summary="completada" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="circle-check"></i></span><div><strong id="statDone">0</strong><small>Completadas</small></div><span class="badge" id="badgeDone">Hecha</span></div>
+      <div class="stat panel" data-summary="overdue" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-x"></i></span><div><strong id="statDue">0</strong><small>Vencidas</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
+      <div class="stat panel" data-summary="today" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-days"></i></span><div><strong id="statToday">0</strong><small>Vencen hoy</small></div></div>
+    </section>
+    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
-        <h3>Filtros</h3>
-        <div class="filters-grid">
-          <input id="searchInput" class="field" placeholder="Buscar tarea, responsable o descripción..." />
+        <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
+        <div class="quick-filters" aria-label="Vistas rápidas">
+          <button class="quick-filter" data-board-view="pending" aria-pressed="true">Pendientes</button><button class="quick-filter" data-board-view="today" aria-pressed="false">Hoy</button><button class="quick-filter" data-board-view="overdue" aria-pressed="false">Vencidas</button><button class="quick-filter" data-board-view="completed" aria-pressed="false">Realizadas</button><button class="quick-filter" data-board-view="all" aria-pressed="false">Todas</button>
+        </div>
+        <div class="filters-grid" id="advancedFilters" hidden>
           <select id="areaFilter" class="field"><option value="">Todas las categorías</option></select>
           <select id="actionTypeFilter" class="field"><option value="">Todos los tipos</option></select>
           <select id="statusFilter" class="field"><option value="">Todos los estados</option></select>
@@ -997,6 +1060,7 @@
             <option value="none">Sin plazo</option>
           </select>
           <button class="btn" id="clearFiltersBtn">Limpiar</button>
+          <div hidden>        <button class="btn" id="pendingBtn"><i data-lucide="list-filter"></i> Solo no realizadas</button></div>
         </div>
       </div>
     </section>
@@ -1009,7 +1073,13 @@
       <main id="board" class="board"></main>
     </section>
   </div>
-
+  <nav class="mobile-nav" aria-label="Navegación rápida">
+    <button type="button" id="mobileBoard"><i data-lucide="layout-grid"></i><span>Tablero</span></button>
+    <button type="button" id="mobileDue"><i data-lucide="calendar-clock"></i><span class="nav-count" id="mobileDueCount"></span><span>Vencidas</span></button>
+    <button type="button" class="nav-create" id="mobileCreate"><span><i data-lucide="plus"></i></span><span>Nueva</span></button>
+    <button type="button" id="mobileDone"><i data-lucide="circle-check"></i><span>Realizadas</span></button>
+    <button type="button" id="mobileTools"><i data-lucide="ellipsis"></i><span>Más</span></button>
+  </nav>
   <dialog id="taskDialog">
     <form id="taskForm" class="modal">
       <h3 id="taskDialogTitle">Nueva tarea</h3>
@@ -1688,7 +1758,7 @@
       const deadline = $("deadlineFilter").value;
 
       return tasks.filter(t => {
-        if(onlyPending && t.status === "completada") return false;
+        if(onlyPending && status !== "completada" && t.status === "completada") return false;
         if(area && t.area !== area) return false;
         if(actionType && t.actionType !== actionType) return false;
         if(status && t.status !== status) return false;
@@ -1840,7 +1910,7 @@
     }
 
     function taskCard(t){
-      const due = t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0 && t.status !== "completada";
+      const due = t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) < 0 && t.status !== "completada";
       const status = statusById(t.status);
       return `
         <article class="task ${t.status === "completada" ? "done" : ""} ${due ? "overdue" : ""} ${t.status === "urgente" ? "urgent-card" : ""} ${t.recurrence === "monthly" ? "monthly" : ""} ${t.recurrence === "daily" ? "daily" : ""}" style="${taskStyle(t)}">
@@ -1935,18 +2005,28 @@
       $("statDone").textContent = tasks.filter(t => t.status === "completada").length;
 
       const due = tasks.filter(t => t.status !== "completada" && t.deadline && dayDiff(t.deadline) !== null && dayDiff(t.deadline) <= 0).length;
-      $("statDue").textContent = due;
-      $("overdueBtnCount").textContent = tasksForSummary("overdue").length;
+      const overdue = tasksForSummary("overdue").length, today = tasksForSummary("today").length;
+      $("statDue").textContent = overdue;
+      $("statToday").textContent = today;
+      $("overdueBtnCount").textContent = overdue;
+      $("mobileDueCount").textContent = overdue || "";
+      const done = tasksForSummary("completada").length;
+      const percent = tasks.length ? Math.round(done/tasks.length*100) : 0;
+      $("overviewPercent").textContent = percent+"%";
+      $("overviewFill").style.width = percent+"%";
+      $("overviewRail").setAttribute("aria-valuenow",percent);
+      $("overviewProgressText").textContent = done+" de "+tasks.length+" tareas realizadas";
+      $("overviewDate").textContent = new Date().toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+      $("overviewMessage").textContent = (tasks.length-done)+" pendientes · "+today+" para hoy · "+overdue+" vencidas";
 
       const bar = $("alertBar");
       if(due > 0){
         bar.classList.add("show");
-        bar.innerHTML = `Tenés <b>${due}</b> tarea${due===1?"":"s"} vencida${due===1?"":"s"} o con vencimiento hoy.`;
+        bar.innerHTML = `<span><strong>${overdue} vencidas</strong> · ${today} para hoy</span><button class="btn" type="button" id="reviewAlertsBtn">Revisar alertas <i data-lucide="arrow-right"></i></button>`;
       }else{
         bar.classList.remove("show");
         bar.innerHTML = "";
       }
-      showFloatingDueNotification();
       if($("taskListDialog").open && activeSummary) renderSummary(activeSummary);
     }
 
@@ -2117,7 +2197,7 @@
         return `
           <section class="column ${collapsed ? "collapsed" : ""}">
             <div class="col-head">
-              <div class="col-main" style="background:${info.color}">
+              <div class="col-main" style="--category-color:${esc(info.color)}">
                 <div class="col-left">
                   <span class="lucide-col"><i data-lucide="${info.icon}"></i></span>
                   <div class="col-title">
@@ -2142,8 +2222,9 @@
             </div>
           </section>
         `;
-      }).join("");
-
+      }).join("") || '<div class="empty-board"><div><i data-lucide="inbox"></i><strong>No hay tareas para mostrar</strong><span>Probá otra vista o ajustá los filtros.</span></div></div>';
+      $("boardResultCount").textContent = rows.length+" tarea"+(rows.length===1?"":"s")+" · "+new Set(rows.map(t=>t.area)).size+" categorías";
+      refreshQuickViews();
       renderStats();
 
       $("pendingBtn").classList.toggle("active", onlyPending);
@@ -3429,6 +3510,34 @@
       if(item) openTaskFromSummary(item.dataset.summaryTask);
     });
 
+    function refreshQuickViews(){
+      const deadline = $("deadlineFilter").value, status = $("statusFilter").value;
+      const view = status === "completada" ? "completed" : deadline === "overdue" ? "overdue" : deadline === "today" ? "today" : !deadline && !status ? (onlyPending ? "pending" : "all") : "";
+      document.querySelectorAll("[data-board-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.boardView===view)));
+    }
+    function setBoardView(view){
+      $("deadlineFilter").value = view === "today" || view === "overdue" ? view : "";
+      $("statusFilter").value = view === "completed" ? "completada" : "";
+      onlyPending = view !== "all" && view !== "completed";
+      saveSettings();
+      renderBoard();
+    }
+    document.querySelectorAll("[data-board-view]").forEach(b=>b.addEventListener("click",()=>setBoardView(b.dataset.boardView)));
+    $("filterToggle").addEventListener("click",()=>{
+      const panel = $("advancedFilters");
+      panel.hidden = !panel.hidden;
+      $("filterToggle").setAttribute("aria-expanded",String(!panel.hidden));
+    });
+    $("alertBar").addEventListener("click",e=>{if(e.target.closest("#reviewAlertsBtn"))openSummary("due");});
+    const toolsMenu = $("toolsMenu");
+    toolsMenu.addEventListener("click",e=>{if(e.target.closest(".tools-panel button"))toolsMenu.open=false;});
+    document.addEventListener("click",e=>{if(!toolsMenu.contains(e.target)&&!e.target.closest("#mobileTools"))toolsMenu.open=false;});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")toolsMenu.open=false;});
+    $("mobileBoard").addEventListener("click",()=>{setBoardView("pending");$("boardHeading").scrollIntoView({behavior:"smooth",block:"start"});});
+    $("mobileDue").addEventListener("click",()=>openSummary("overdue"));
+    $("mobileCreate").addEventListener("click",()=>openTaskDialog());
+    $("mobileDone").addEventListener("click",()=>openSummary("completada"));
+    $("mobileTools").addEventListener("click",()=>{toolsMenu.open=!toolsMenu.open;});
     renderBoard();
     openTaskFromShortcut();
 
