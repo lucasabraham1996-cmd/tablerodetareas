@@ -997,6 +997,8 @@
       .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:110;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e8ef;box-shadow:0 -5px 22px #1723370e}.mobile-nav button{border:0;background:none;color:#68768a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:45px;padding:3px;font-size:.63rem;font-weight:650;cursor:pointer;position:relative}.mobile-nav button svg{width:21px;height:21px}.mobile-nav button:first-child{color:#3855d6}.mobile-nav .nav-create{color:#3855d6}.nav-create span:first-child{background:#3855d6;color:white;width:42px;height:42px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 9px #3855d63b;margin-top:-17px}.nav-create span:first-child svg{width:24px;height:24px}.nav-count{position:absolute;top:-2px;left:58%;border-radius:9px;background:#c84542;color:white;padding:2px 5px;font-size:.6rem}.nav-count:empty{display:none}
       dialog{width:calc(100% - 16px);max-height:calc(100dvh - 18px);border-radius:19px}#taskListDialog{width:calc(100% - 16px)}.modal{padding:16px}.modal .field{font-size:16px}.modal .grid{grid-template-columns:1fr}.modal .full{grid-column:auto}.modal-actions .btn{min-height:44px}.summary-modal-head .btn{font-size:.73rem}.summary-list{max-height:65dvh}.summary-item.has-complete{flex-direction:row;align-items:center}.summary-complete.btn{font-size:.72rem;padding:8px;min-height:41px}.summary-due-tabs{gap:4px}.summary-due-tabs .btn{font-size:.69rem;padding:8px}.config-row,.category-config-row,.action-type-config-row{grid-template-columns:1fr}.toast-wrap{bottom:calc(83px + env(safe-area-inset-bottom));left:12px;right:12px}.toast{max-width:100%}
     }
+    @media(max-width:640px){.section-actions .btn{font-size:0}.section-actions .btn svg{width:18px;height:18px}.brand h1{white-space:nowrap}.toolbar>#captureTaskBtn,.tools-menu>summary{min-width:42px;min-height:42px}.tools-menu[open] .tools-panel{padding-bottom:10px}}
+    .tools-menu:not([open])>.tools-panel{display:none}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
   </style>
@@ -1040,7 +1042,7 @@
       <div class="stat panel" data-summary="overdue" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-x"></i></span><div><strong id="statDue">0</strong><small>Vencidas</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
       <div class="stat panel" data-summary="today" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-days"></i></span><div><strong id="statToday">0</strong><small>Vencen hoy</small></div></div>
     </section>
-    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
+    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
         <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
@@ -3348,10 +3350,10 @@
       collapseAll = !collapseAll;
       if(collapseAll){
         collapsedAreas = new Set(uniqueAreas());
-        $("collapseBtn").textContent = "Expandir todo";
+        $("collapseBtn").innerHTML = '<i data-lucide="maximize-2"></i> Expandir todo';
       }else{
         collapsedAreas = new Set();
-        $("collapseBtn").textContent = "Contraer todo";
+        $("collapseBtn").innerHTML = '<i data-lucide="minimize-2"></i> Contraer todo';
       }
       saveSettings();
       renderBoard();
@@ -3519,7 +3521,7 @@
       $("deadlineFilter").value = view === "today" || view === "overdue" ? view : "";
       $("statusFilter").value = view === "completed" ? "completada" : "";
       onlyPending = view !== "all" && view !== "completed";
-      saveSettings();
+      if(view === "pending" || view === "all") saveSettings();
       renderBoard();
     }
     document.querySelectorAll("[data-board-view]").forEach(b=>b.addEventListener("click",()=>setBoardView(b.dataset.boardView)));
