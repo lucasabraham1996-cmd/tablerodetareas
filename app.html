@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.11.studio.2" />
+  <meta name="app-version" content="2026.12.11.studio.3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -999,6 +999,20 @@
     }
     @media(max-width:640px){.section-actions .btn{font-size:0}.section-actions .btn svg{width:18px;height:18px}.brand h1{white-space:nowrap}.toolbar>#captureTaskBtn,.tools-menu>summary{min-width:42px;min-height:42px}.tools-menu[open] .tools-panel{padding-bottom:10px}}
     .tools-menu:not([open])>.tools-panel{display:none}
+    /* Category identity and quick to-do inbox */
+    .column{--category-color:#5274db;background:color-mix(in srgb,var(--category-color) 13%,white);border-color:color-mix(in srgb,var(--category-color) 42%,white);border-top:4px solid var(--category-color)}
+    .col-main,.compact .col-main{background:linear-gradient(115deg,color-mix(in srgb,var(--category-color) 32%,white),color-mix(in srgb,var(--category-color) 17%,white))!important;color:#18243b}
+    .col-head{border-bottom:1px solid color-mix(in srgb,var(--category-color) 22%,white);margin-bottom:9px}
+    .lucide-col{background:color-mix(in srgb,var(--category-color) 58%,#192844);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--category-color) 25%,transparent)}
+    .column .count{color:color-mix(in srgb,var(--category-color) 38%,#24364c);font-weight:650}
+    .column .collapse{border-color:color-mix(in srgb,var(--category-color) 30%,white);color:#334155}
+    .column .task:not(.overdue):not(.urgent-card):not(.done){border-color:color-mix(in srgb,var(--category-color) 24%,white)!important}
+    .column .column-footer .btn{border-color:color-mix(in srgb,var(--category-color) 50%,white);color:color-mix(in srgb,var(--category-color) 48%,#18243b);background:#ffffff80}
+    .stat[data-summary=total]{background:#f1f4fe;border-color:#dbe3f8}.stat[data-summary=urgente]{background:#fff4f3;border-color:#f5d9d6}.stat[data-summary=en-proceso]{background:#eff3ff;border-color:#dce4fc}.stat[data-summary=completada]{background:#edf9f2;border-color:#d2ebdf}.stat[data-summary=overdue]{background:#fff0ef;border-color:#f3d1cf}.stat[data-summary=today]{background:#fff8e9;border-color:#f2e2bc}
+    #todoBtn{background:#e9edff;border-color:#cbd6ff;color:#344bc2;font-weight:750}#todoBtn:hover{background:#dce4ff}#todoBtnCount{background:#fff;border-radius:6px;padding:2px 6px;font-size:.71rem}
+    .summary-category{border-radius:6px;padding:3px 6px;font-weight:700;background:color-mix(in srgb,var(--summary-color,#5274db) 20%,white);color:color-mix(in srgb,var(--summary-color,#5274db) 38%,#192844)}
+    .summary-item{border-left:4px solid var(--summary-color,#dce3eb)}.summary-item.overdue-summary{border-left-color:#c84542}.summary-item.today-summary{border-left-color:#d89b22}
+    @media(max-width:640px){.toolbar>#todoBtn{display:none}.mobile-nav button:first-child{color:#3855d6}.mobile-nav #mobileTodoCount{background:#3855d6}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
   </style>
@@ -1016,6 +1030,7 @@
         </div>
       </div>
       <div class="toolbar">
+        <button class="btn" id="todoBtn" type="button"><i data-lucide="list-todo"></i> Por hacer <span id="todoBtnCount">0</span></button>
         <button class="btn" id="overdueBtn"><i data-lucide="calendar-clock"></i> Vencidas <span id="overdueBtnCount">0</span></button>
 <details class="tools-menu" id="toolsMenu"><summary class="btn" aria-label="Herramientas"><i data-lucide="ellipsis"></i> Herramientas</summary><div class="tools-panel"><div class="tools-label">Personalización</div>        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
         <button class="btn" id="integrationBtn"><i data-lucide="bell-ring"></i> Recordatorios</button>
@@ -1047,7 +1062,7 @@
       <div class="filters panel" style="grid-column:1/-1">
         <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
         <div class="quick-filters" aria-label="Vistas rápidas">
-          <button class="quick-filter" data-board-view="pending" aria-pressed="true">Pendientes</button><button class="quick-filter" data-board-view="today" aria-pressed="false">Hoy</button><button class="quick-filter" data-board-view="overdue" aria-pressed="false">Vencidas</button><button class="quick-filter" data-board-view="completed" aria-pressed="false">Realizadas</button><button class="quick-filter" data-board-view="all" aria-pressed="false">Todas</button>
+          <button class="quick-filter" data-board-view="pending" aria-pressed="true">Por hacer</button><button class="quick-filter" data-board-view="today" aria-pressed="false">Hoy</button><button class="quick-filter" data-board-view="overdue" aria-pressed="false">Vencidas</button><button class="quick-filter" data-board-view="completed" aria-pressed="false">Realizadas</button><button class="quick-filter" data-board-view="all" aria-pressed="false">Todas</button>
         </div>
         <div class="filters-grid" id="advancedFilters" hidden>
           <select id="areaFilter" class="field"><option value="">Todas las categorías</option></select>
@@ -1076,7 +1091,7 @@
     </section>
   </div>
   <nav class="mobile-nav" aria-label="Navegación rápida">
-    <button type="button" id="mobileBoard"><i data-lucide="layout-grid"></i><span>Tablero</span></button>
+    <button type="button" id="mobileBoard"><i data-lucide="list-todo"></i><span class="nav-count" id="mobileTodoCount"></span><span>Por hacer</span></button>
     <button type="button" id="mobileDue"><i data-lucide="calendar-clock"></i><span class="nav-count" id="mobileDueCount"></span><span>Vencidas</span></button>
     <button type="button" class="nav-create" id="mobileCreate"><span><i data-lucide="plus"></i></span><span>Nueva</span></button>
     <button type="button" id="mobileDone"><i data-lucide="circle-check"></i><span>Realizadas</span></button>
@@ -1191,6 +1206,7 @@
         <button type="button" class="btn" id="closeTaskListBtn"><i data-lucide="x"></i> Cerrar</button>
       </div>
       <div id="summaryDueTabs" class="summary-due-tabs" hidden>
+        <button type="button" class="btn" data-due-summary="todo" aria-pressed="false">Por hacer</button>
         <button type="button" class="btn" data-due-summary="overdue" aria-pressed="false">Vencidas</button>
         <button type="button" class="btn" data-due-summary="today" aria-pressed="false">Vencen hoy</button>
         <button type="button" class="btn" data-due-summary="due" aria-pressed="false">Todas las alertas</button>
@@ -1623,7 +1639,11 @@
     }
 
     function columnInfo(name){
-      return columnDefs.find(c => c.name === name) || {name, color:"#4379ff", icon:"circle-dot"};
+      const defined = columnDefs.find(c => c.name === name);
+      if(defined) return defined;
+      const palette = ["#7357d7","#0d927c","#d58d19","#3b77d1","#bc5890","#268ea0","#ac702d","#8a61c8","#558e36","#2770b1"];
+      const hash = [...String(name||"")].reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,0);
+      return {name,color:palette[hash%palette.length],icon:"circle-dot"};
     }
 
     function parseDate(s){
@@ -2013,6 +2033,9 @@
       $("overdueBtnCount").textContent = overdue;
       $("mobileDueCount").textContent = overdue || "";
       const done = tasksForSummary("completada").length;
+      const todo = tasksForSummary("todo").length;
+      $("todoBtnCount").textContent = todo;
+      $("mobileTodoCount").textContent = todo || "";
       const percent = tasks.length ? Math.round(done/tasks.length*100) : 0;
       $("overviewPercent").textContent = percent+"%";
       $("overviewFill").style.width = percent+"%";
@@ -2036,6 +2059,7 @@
 
     function tasksForSummary(type){
       if(type === "total") return [...tasks];
+      if(type === "todo") return tasks.filter(t => t.status !== "completada");
       if(isDueSummary(type)) return tasks.filter(t => {
         if(t.status === "completada" || !t.deadline) return false;
         const diff = dayDiff(t.deadline);
@@ -2054,6 +2078,7 @@
     function renderSummary(type){
       const labels = {
         total:["Todas las tareas","Vista completa del tablero"],
+        todo:["Por hacer","Todas las tareas sin completar, incluidas las vencidas"],
         urgente:["Tareas urgentes","Pendientes marcadas como urgentes"],
         "en-proceso":["Tareas en proceso","Acciones que ya están en marcha"],
         completada:["Tareas completadas","Historial de acciones realizadas"],
@@ -2063,14 +2088,15 @@
       };
       const rows = tasksForSummary(type).sort((a,b) => {
         if(isDueSummary(type)) return String(a.deadline||"").localeCompare(String(b.deadline||""));
+        if(type === "todo") return (parseDate(a.deadline)?a.deadline:"9999-12-31").localeCompare(parseDate(b.deadline)?b.deadline:"9999-12-31") || Number(b.status==="urgente")-Number(a.status==="urgente") || String(a.title||"").localeCompare(String(b.title||""));
         return String(a.title||"").localeCompare(String(b.title||""));
       });
       $("taskListTitle").textContent = labels[type]?.[0] || "Tareas";
       $("taskListSubtitle").textContent = `${rows.length} tarea${rows.length===1?"":"s"} · ${labels[type]?.[1] || ""}`;
-      $("summaryDueTabs").hidden = !isDueSummary(type);
+      $("summaryDueTabs").hidden = !isDueSummary(type) && type !== "todo";
       $("summaryDueTabs").querySelectorAll("[data-due-summary]").forEach(btn => {
         const tab = btn.dataset.dueSummary;
-        const label = {overdue:"Vencidas",today:"Vencen hoy",due:"Todas las alertas"}[tab];
+        const label = {todo:"Por hacer",overdue:"Vencidas",today:"Vencen hoy",due:"Todas las alertas"}[tab];
         btn.textContent = label + " (" + tasksForSummary(tab).length + ")";
         btn.setAttribute("aria-pressed", String(tab === type));
       });
@@ -2079,12 +2105,13 @@
       content.innerHTML = rows.length ? rows.map(t => {
         const diff = dayDiff(t.deadline);
         const deadlineClass = diff !== null && diff < 0 && t.status !== "completada" ? "overdue-summary" : (diff === 0 && t.status !== "completada" ? "today-summary" : "");
-        const canComplete = isDueSummary(type) && t.status !== "completada";
-        return `<div class="summary-item ${deadlineClass} ${t.recurrence === "monthly" ? "monthly-summary" : ""} ${canComplete ? "has-complete" : ""}" data-summary-task="${esc(t.id)}">
+        const canComplete = (type === "todo" || isDueSummary(type)) && t.status !== "completada";
+        const categoryColor = columnInfo(t.area).color;
+        return `<div class="summary-item ${deadlineClass} ${t.recurrence === "monthly" ? "monthly-summary" : ""} ${canComplete ? "has-complete" : ""}" data-summary-task="${esc(t.id)}" style="--summary-color:${esc(categoryColor)}">
           <div class="summary-item-main">
           <div class="summary-item-title">${esc(t.title)}</div>
           <div class="summary-item-meta">
-            <span>${esc(t.area || "Sin categoría")}</span>
+            <span class="summary-category">${esc(t.area || "Sin categoría")}</span>
             <span>· ${esc(statusById(t.status).label)}</span>
             <span>· ${esc(actionTypeById(t.actionType).label)}</span>
             ${t.owner ? `<span>· ${esc(t.owner)}</span>` : ""}
@@ -2094,7 +2121,7 @@
           </div>
           ${canComplete ? `<button type="button" class="btn summary-complete" data-complete-task="${esc(t.id)}" aria-label="Marcar como completa: ${esc(t.title)}"><i data-lucide="check-circle"></i> Completar</button>` : ""}
         </div>`;
-      }).join("") : `<div class="empty">${type === "overdue" ? "No tenés tareas vencidas pendientes." : type === "today" ? "No tenés tareas pendientes para hoy." : type === "due" ? "Estás al día: no hay alertas pendientes." : "No hay tareas en esta categoría."}</div>`;
+      }).join("") : `<div class="empty">${type === "todo" ? "¡Estás al día! No hay tareas por hacer." : type === "overdue" ? "No tenés tareas vencidas pendientes." : type === "today" ? "No tenés tareas pendientes para hoy." : type === "due" ? "Estás al día: no hay alertas pendientes." : "No hay tareas en esta categoría."}</div>`;
       content.scrollTop = scrollTop;
       refreshIcons();
     }
@@ -2197,7 +2224,7 @@
         const collapsed = collapsedAreas.has(area);
 
         return `
-          <section class="column ${collapsed ? "collapsed" : ""}">
+          <section class="column ${collapsed ? "collapsed" : ""}" style="--category-color:${esc(info.color)}">
             <div class="col-head">
               <div class="col-main" style="--category-color:${esc(info.color)}">
                 <div class="col-left">
@@ -3535,7 +3562,8 @@
     toolsMenu.addEventListener("click",e=>{if(e.target.closest(".tools-panel button"))toolsMenu.open=false;});
     document.addEventListener("click",e=>{if(!toolsMenu.contains(e.target)&&!e.target.closest("#mobileTools"))toolsMenu.open=false;});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")toolsMenu.open=false;});
-    $("mobileBoard").addEventListener("click",()=>{setBoardView("pending");$("boardHeading").scrollIntoView({behavior:"smooth",block:"start"});});
+    $("mobileBoard").addEventListener("click",()=>openSummary("todo"));
+    $("todoBtn").addEventListener("click",()=>openSummary("todo"));
     $("mobileDue").addEventListener("click",()=>openSummary("overdue"));
     $("mobileCreate").addEventListener("click",()=>openTaskDialog());
     $("mobileDone").addEventListener("click",()=>openSummary("completada"));
