@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.11.studio.3" />
+  <meta name="app-version" content="2026.12.11.studio.4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1013,6 +1013,12 @@
     .summary-category{border-radius:6px;padding:3px 6px;font-weight:700;background:color-mix(in srgb,var(--summary-color,#5274db) 20%,white);color:color-mix(in srgb,var(--summary-color,#5274db) 38%,#192844)}
     .summary-item{border-left:4px solid var(--summary-color,#dce3eb)}.summary-item.overdue-summary{border-left-color:#c84542}.summary-item.today-summary{border-left-color:#d89b22}
     @media(max-width:640px){.toolbar>#todoBtn{display:none}.mobile-nav button:first-child{color:#3855d6}.mobile-nav #mobileTodoCount{background:#3855d6}}
+    .task-dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+    .task-dialog-heading h3{margin:0}
+    .complete-open-task.btn{background:#19805b;color:#fff;border-color:#19805b;box-shadow:0 3px 10px #19805b25;font-weight:750;min-height:42px}
+    .complete-open-task.btn:hover{background:#136b4c;border-color:#136b4c}
+    .complete-open-task[hidden]{display:none}
+    @media(max-width:640px){.task-dialog-heading{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:16px}.complete-open-task.btn{width:100%;min-height:46px;font-size:.9rem}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
   </style>
@@ -1099,7 +1105,7 @@
   </nav>
   <dialog id="taskDialog">
     <form id="taskForm" class="modal">
-      <h3 id="taskDialogTitle">Nueva tarea</h3>
+      <div class="task-dialog-heading"><h3 id="taskDialogTitle">Nueva tarea</h3><button type="submit" id="completeOpenTaskBtn" class="btn complete-open-task" data-submit-mode="complete" hidden><i data-lucide="circle-check"></i> Marcar como completa</button></div>
       <input type="hidden" id="taskId" />
       <div class="grid">
         <div class="full">
@@ -2127,7 +2133,7 @@
     }
 
     function openTaskFromSummary(id){
-      if($("taskListDialog")?.open) $("taskListDialog").close();
+      // Keep the summary underneath the editor so completing a task returns to the refreshed list.
       editTask(id);
     }
 
@@ -2267,6 +2273,7 @@
 
     function openTaskDialog(areaEncoded=""){
       $("taskForm").reset();
+      $("completeOpenTaskBtn").hidden = true;
       $("taskId").value = "";
       $("taskDialogTitle").textContent = "Nueva tarea";
       $("taskArea").value = areaEncoded ? decodeURIComponent(areaEncoded) : "";
@@ -2439,7 +2446,9 @@
       renderAttachmentEditor();
       $("taskAttachments").value = "";
       $("taskDialogTitle").textContent = "Editar tarea";
+      $("completeOpenTaskBtn").hidden = task.status === "completada";
       $("taskDialog").showModal();
+      refreshIcons();
       updateDetectedCategoryPreview();
     }
 
@@ -2535,6 +2544,9 @@
     $("taskForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = $("taskId").value;
+      const submitMode = e.submitter?.dataset.submitMode || "close";
+      const existing = id ? tasks.find(t => t.id === id) : null;
+      if(id && !existing){ toast("Esta tarea ya no está disponible."); $("taskDialog").close(); return; }
       const categoryMode = $("categoryMode").value;
       const title = $("taskTitle").value.trim();
       const description = $("taskDescription").value.trim();
@@ -2542,6 +2554,7 @@
       const detectedArea = detectCategory(title, description, substatus);
 
       const data = {
+        ...(existing || {}),
         id: id || crypto.randomUUID(),
         title,
         area: categoryMode === "auto" ? detectedArea : $("taskArea").value.trim(),
@@ -2569,6 +2582,16 @@
         return;
       }
 
+      if(submitMode === "complete" && existing){
+        // Save edits together with completion, using the same recurrence and sync logic as the cards.
+        data.status = existing.status;
+        tasks = tasks.map(t => t.id === id ? data : t);
+        if(data.status !== "completada") toggleDone(id, true);
+        else { saveTasksCloudReady(); queueReminderSync(); renderBoard(); }
+        $("taskDialog").close();
+        toast("Tarea marcada como completa");
+        return;
+      }
       if(id){
         tasks = tasks.map(t => t.id === id ? data : t);
         toast("Tarea actualizada");
@@ -2581,7 +2604,6 @@
       queueReminderSync();
       renderBoard();
 
-      const submitMode = e.submitter?.dataset.submitMode || "close";
       if(submitMode === "add-another"){
         const previousArea = data.area;
         const previousMode = categoryMode;
@@ -2590,6 +2612,7 @@
         const previousOwner = data.owner;
 
         $("taskForm").reset();
+        $("completeOpenTaskBtn").hidden = true;
         $("taskId").value = "";
         $("taskDialogTitle").textContent = "Nueva tarea";
         $("categoryMode").value = previousMode;
