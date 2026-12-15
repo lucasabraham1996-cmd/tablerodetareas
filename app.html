@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.15.studio.8" />
+  <meta name="app-version" content="2026.12.15.studio.9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1084,7 +1084,7 @@
       <div class="stat panel" data-summary="overdue" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-x"></i></span><div><strong id="statDue">0</strong><small>Vencidas</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
       <div class="stat panel" data-summary="today" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-days"></i></span><div><strong id="statToday">0</strong><small>Vencen hoy</small></div></div>
     </section>
-    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn primary" type="button" id="newCategoryBtn"><i data-lucide="plus"></i> Nueva categoría</button><button class="btn" type="button" id="emptyCategoriesBtn" aria-pressed="true"><i data-lucide="layout-grid"></i> Ver vacías</button><button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
+    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn primary" type="button" id="newCategoryBtn"><i data-lucide="plus"></i> Nueva categoría</button><button class="btn" type="button" id="emptyCategoriesBtn" aria-pressed="false"><i data-lucide="layout-grid"></i> Mostrar vacías</button><button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
         <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas o personas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
@@ -1560,6 +1560,7 @@
     ];
 
     let settings = loadSettings();
+    let showEmptyCategories = false; // Vista temporal: cada apertura comienza sin columnas vacías.
     columnDefs = (settings.categories || defaultColumnDefs).map(c => ({...c}));
     let tasks = loadTasks();
     const restoreToken = new URLSearchParams(location.search).get("restaurar");
@@ -2283,17 +2284,18 @@
       const areas = uniqueAreas();
       const board = $("board");
 
-      const showEmpty=settings.showEmptyCategories!==false;
-      const hasTaskFilter=["searchInput","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"].some(id=>$(id).value.trim());
+      const showEmpty=showEmptyCategories;
       const areaSelection=$("areaFilter").value;
-      $("emptyCategoriesBtn").setAttribute("aria-pressed",String(showEmpty));
-      $("emptyCategoriesBtn").innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías':'<i data-lucide="layout-grid"></i> Ver vacías';
-      const taskAreas=new Set(tasks.map(t=>t.area));
       const matchedAreas=new Set(rows.map(t=>t.area));
-      const emptyCount=areas.filter(a=>!taskAreas.has(a)).length;
-      $("emptyCategoriesBtn").innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías ('+emptyCount+')':'<i data-lucide="layout-grid"></i> Mostrar vacías ('+emptyCount+')';
-      const visibleAreas=areas.filter(area=>(!areaSelection||areaSelection===area)&&(matchedAreas.has(area)||(!hasTaskFilter&&(taskAreas.has(area)||showEmpty))))
-        .sort((a,b)=>Number(taskAreas.has(b))-Number(taskAreas.has(a))||Number(matchedAreas.has(b))-Number(matchedAreas.has(a)));
+      const taskAreas=new Set(tasks.map(t=>t.area));
+      const eligibleAreas=areas.filter(area=>!areaSelection||areaSelection===area);
+      const emptyCount=eligibleAreas.filter(area=>!matchedAreas.has(area)).length;
+      const emptyButton=$("emptyCategoriesBtn");
+      emptyButton.setAttribute("aria-pressed",String(showEmpty));
+      emptyButton.classList.toggle("active",showEmpty);
+      emptyButton.innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías ('+emptyCount+')':'<i data-lucide="layout-grid"></i> Mostrar vacías ('+emptyCount+')';
+      const visibleAreas=eligibleAreas.filter(area=>showEmpty||matchedAreas.has(area))
+        .sort((a,b)=>Number(matchedAreas.has(b))-Number(matchedAreas.has(a))||Number(taskAreas.has(b))-Number(taskAreas.has(a)));
       board.innerHTML = visibleAreas.map(area => {
         const info = columnInfo(area);
         const items = rows.filter(t => t.area === area);
@@ -2888,7 +2890,7 @@
     $("styleNewBtn").addEventListener("click",()=>{$("styleArea").value="";loadCategoryStyle();$("styleName").focus();});
     $("styleName").addEventListener("input",()=>{if(!categoryIconManual&&!$("styleArea").value)$("styleIcon").value=rankedCategoryIcons($("styleName").value)[0]||"circle-dot";refreshCategoryStylePreview();});
     $("styleIconSearch").addEventListener("input",refreshCategoryStylePreview);
-    $("emptyCategoriesBtn").addEventListener("click",()=>{settings.showEmptyCategories=settings.showEmptyCategories===false;saveSettings();renderBoard();});
+    $("emptyCategoriesBtn").addEventListener("click",()=>{showEmptyCategories=!showEmptyCategories;renderBoard();});
     $("board").addEventListener("click",e=>{
       const button=e.target.closest("[data-category-style]");
       if(button) openCategoryStyle(button.dataset.categoryStyle);
