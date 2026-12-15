@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.15.studio.6" />
+  <meta name="app-version" content="2026.12.15.studio.7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1033,6 +1033,13 @@
     .category-icon-grid button{display:grid;place-items:center;min-height:42px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:#334155;cursor:pointer}
     .category-icon-grid button[aria-pressed="true"]{background:#e3eaff;border-color:#5274db;color:#304db6}.category-icon-grid svg{width:20px;height:20px}
     .category-icon-suggestion{margin-top:12px}.category-icon-suggestion[hidden]{display:none}.category-icon-suggestion button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;white-space:normal;min-height:44px}.category-icon-suggestion button svg{width:21px;height:21px;flex-shrink:0}
+    .category-manage-select{display:flex;gap:8px}.category-manage-select select{min-width:0;flex:1}.category-manage-select .btn{flex-shrink:0}
+    .category-delete-panel{border:1px solid #f0c5c5;background:#fff6f6;border-radius:12px;padding:12px;margin-top:14px}.category-delete-panel[hidden],.category-manager-actions [hidden]{display:none!important}.category-delete-panel p{font-size:.83rem;margin:8px 0}.category-danger{color:#b42318!important;border-color:#e7b4b4!important}.category-manager-actions{flex-wrap:wrap}
+    .column.is-empty .empty{padding:14px 8px;font-size:.75rem}.column.is-empty .col-head{margin-bottom:6px}
+    .board{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}.compact .board{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+    @media(min-width:1280px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.compact .board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+    @media(min-width:1700px){.board{grid-template-columns:repeat(5,minmax(0,1fr))}.compact .board{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(max-width:700px){.board,.compact .board{grid-template-columns:minmax(0,1fr)}.section-actions{flex-wrap:wrap}.category-manager-actions .btn{font-size:.78rem}}
     .task-contact{background:#e7efff!important;color:#294c9c!important;overflow-wrap:anywhere}
   </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -1076,7 +1083,7 @@
       <div class="stat panel" data-summary="overdue" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-x"></i></span><div><strong id="statDue">0</strong><small>Vencidas</small></div><span class="badge" style="background:#fff1f1;border-color:#e4b7b7">Alerta</span></div>
       <div class="stat panel" data-summary="today" tabindex="0" role="button"><span class="stat-icon"><i data-lucide="calendar-days"></i></span><div><strong id="statToday">0</strong><small>Vencen hoy</small></div></div>
     </section>
-    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
+    <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn primary" type="button" id="newCategoryBtn"><i data-lucide="plus"></i> Nueva categoría</button><button class="btn" type="button" id="emptyCategoriesBtn" aria-pressed="true"><i data-lucide="layout-grid"></i> Ver vacías</button><button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
         <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas o personas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
@@ -1241,9 +1248,11 @@
 
   <dialog id="categoryStyleDialog">
     <form class="modal" id="categoryStyleForm">
-      <h3>Personalizar categoría</h3>
+      <h3>Administrar categorías</h3>
       <label for="styleArea">Categoría</label>
-      <select id="styleArea" class="field"></select>
+      <div class="category-manage-select"><select id="styleArea" class="field"></select><button type="button" class="btn" id="styleNewBtn"><i data-lucide="plus"></i> Nueva</button></div>
+      <label for="styleName">Nombre de la categoría</label>
+      <input id="styleName" class="field" maxlength="90" required placeholder="Nombre de la nueva categoría" />
       <div class="category-style-preview" id="stylePreview"><span class="lucide-col" id="stylePreviewIcon"></span><strong id="stylePreviewName"></strong></div>
       <label for="styleColor">Color de la categoría</label>
       <div class="category-color-row"><input id="styleColor" type="color" class="field"><span id="styleColorCode"></span></div>
@@ -1251,7 +1260,8 @@
       <input id="styleIcon" class="field" placeholder="Ej.: graduation-cap" required pattern="[a-z0-9-]+">
       <div id="styleIconSuggestion" class="category-icon-suggestion" hidden></div>
       <div id="styleIconGrid" class="category-icon-grid" aria-label="Iconos disponibles"></div>
-      <div class="modal-actions"><button type="button" class="btn" id="cancelCategoryStyle">Cancelar</button><button type="submit" class="btn primary">Guardar categoría</button></div>
+      <div class="category-delete-panel" id="categoryDeletePanel" hidden><strong>Eliminar categoría</strong><p id="categoryDeleteMessage"></p><label for="categoryMoveTarget" id="categoryMoveLabel">Mover sus tareas a</label><select id="categoryMoveTarget" class="field"></select><div class="modal-actions"><button type="button" class="btn" id="cancelCategoryDelete">Volver</button><button type="button" class="btn category-danger" id="confirmCategoryDelete">Confirmar eliminación</button></div></div>
+      <div class="modal-actions category-manager-actions"><button type="button" class="btn category-danger" id="styleDeleteBtn"><i data-lucide="trash-2"></i> Eliminar</button><button type="button" class="btn" id="cancelCategoryStyle">Cancelar</button><button type="submit" class="btn primary">Guardar categoría</button></div>
     </form>
   </dialog>
 
@@ -1270,8 +1280,8 @@
 
       <div class="config-section">
         <h4>Categorías</h4>
-        <div class="hint">Podés modificar el color y elegir cualquier icono disponible de Lucide escribiendo su nombre, por ejemplo: clipboard-list, database, trophy o calendar-days.</div>
-        <div class="category-config-list" id="categoryConfigList"></div>
+        <div class="hint">Para crear, editar o eliminar categorías, usá el administrador Categorías y colores o la paleta de cada columna.</div>
+        <div id="categoryConfigList" hidden></div>
       </div>
 
       <div class="config-section">
@@ -1406,6 +1416,7 @@
     const DEFAULT_FIREBASE_CONFIG = {"apiKey": "AIzaSyCyaPuH3e35AB9aIx_d2qUA28435UJqjf0", "authDomain": "aplicacionparajugaric.firebaseapp.com", "projectId": "aplicacionparajugaric", "storageBucket": "aplicacionparajugaric.firebasestorage.app", "messagingSenderId": "744240763447", "appId": "1:744240763447:web:79a21a7f7468dc231b65b2", "measurementId": "G-YMRZEF672J"};
     const SETTINGS_KEY = "tablero_canvas_advanced_settings_v1";
 
+    const additionalColumnDefs = [{"name":"CRM","color":"#4f7bc7","icon":"contact-round"},{"name":"Accesos","color":"#64748b","icon":"key-round"},{"name":"Inducción","color":"#467bc1","icon":"door-open"},{"name":"Seguimiento estudiantil","color":"#168b82","icon":"radar"},{"name":"Retención y permanencia","color":"#487e59","icon":"heart-handshake"},{"name":"Fidelización","color":"#a364b5","icon":"heart"},{"name":"Finales","color":"#9465d4","icon":"book-open-check"},{"name":"Egreso","color":"#4362b3","icon":"graduation-cap"},{"name":"Bienestar Estudiantil","color":"#168c91","icon":"users-round"},{"name":"Comunicaciones y mailing","color":"#4169ba","icon":"mail"},{"name":"Informes y estadísticas","color":"#815bc7","icon":"chart-line"},{"name":"Reuniones","color":"#b38c30","icon":"calendar-days"},{"name":"Proyectos y mejoras","color":"#368a9d","icon":"lightbulb"},{"name":"Calendario académico","color":"#8760ac","icon":"calendar-check"}];
     const defaultColumnDefs = [
       {name:"Inscripciones", color:"#7f72f4", icon:"clipboard-list"},
       {name:"Mejorar inscripciones", color:"#f2a10b", icon:"trending-up"},
@@ -1425,7 +1436,8 @@
       {name:"Base de datos", color:"#f1a32e", icon:"database"},
       {name:"Pagos", color:"#6647b8", icon:"wallet-cards"},
       {name:"Competencia", color:"#6e50b8", icon:"scan-search"},
-      {name:"CCAP", color:"#ad5a86", icon:"landmark"}
+      {name:"CCAP", color:"#ad5a86", icon:"landmark"},
+      ...additionalColumnDefs
     ];
     let columnDefs = [];
 
@@ -1590,6 +1602,11 @@
         if(!Array.isArray(s.substatuses) || !s.substatuses.length) s.substatuses = defaultSubstatuses;
         if(!s.firebaseConfig) s.firebaseConfig = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
         if(!Array.isArray(s.categories) || !s.categories.length) s.categories = defaultColumnDefs.map(c => ({...c}));
+        if(!s.categoryManagerVersion){
+          for(const c of additionalColumnDefs){if(!s.categories.some(x=>x.name.toLowerCase()===c.name.toLowerCase()))s.categories.push({...c});}
+          s.categoryManagerVersion=1;
+        }
+        if(!Array.isArray(s.categoryAliases))s.categoryAliases=[];
         s.categories = s.categories.map(cat => {
           if(cat.name === "Plan Retoma" && String(cat.color).toLowerCase() === "#ef7777") return {...cat,color:"#0f9f78"};
           if(cat.name === "Bajas" && String(cat.color).toLowerCase() === "#b51012") return {...cat,color:"#475569"};
@@ -1598,7 +1615,7 @@
         });
         return s;
       }catch(e){
-        return {statuses: defaultStatuses.map(x => ({...x})), actionTypes: defaultActionTypes.map(x => ({...x})), substatuses: defaultSubstatuses, categories: defaultColumnDefs.map(c => ({...c})), firebaseConfig: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)};
+        return {categoryManagerVersion:1,categoryAliases:[],statuses: defaultStatuses.map(x => ({...x})), actionTypes: defaultActionTypes.map(x => ({...x})), substatuses: defaultSubstatuses, categories: defaultColumnDefs.map(c => ({...c})), firebaseConfig: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2)};
       }
     }
 
@@ -1674,7 +1691,7 @@
 
     function uniqueAreas(){
       const seeded = columnDefs.map(c => c.name);
-      const extras = [...new Set(tasks.map(t => t.area).filter(a => !seeded.includes(a)))];
+      const extras = [...new Set(tasks.map(t => t.area).filter(a => a && !seeded.includes(a)))];
       return [...seeded, ...extras];
     }
 
@@ -2203,9 +2220,12 @@
 
     function detectCategory(title, description, substatus){
       const source = normalizeTextForDetection([title, description, substatus].join(" "));
-      let bestCategory = "Pedidos";
+      const available=uniqueAreas();
+      let bestCategory = available.includes("Pedidos")?"Pedidos":available[0]||"General";
       let bestScore = 0;
-      for(const [category, keywords] of Object.entries(categoryKeywordMap)){
+      for(const category of available){
+        const original=(settings.categoryAliases||[]).filter(x=>x.to===category).map(x=>x.from);
+        const keywords=[category,...(categoryKeywordMap[category]||[]),...original.flatMap(k=>categoryKeywordMap[k]||[k])];
         let score = 0;
         for(const keyword of keywords){
           const normalizedKeyword = normalizeTextForDetection(keyword);
@@ -2259,15 +2279,21 @@
       const areas = uniqueAreas();
       const board = $("board");
 
-      board.innerHTML = areas.map(area => {
+      const showEmpty=settings.showEmptyCategories!==false;
+      const hasTaskFilter=["searchInput","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"].some(id=>$(id).value.trim());
+      const areaSelection=$("areaFilter").value;
+      $("emptyCategoriesBtn").setAttribute("aria-pressed",String(showEmpty));
+      $("emptyCategoriesBtn").innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías':'<i data-lucide="layout-grid"></i> Ver vacías';
+      const visibleAreas=areas.filter(area=>(!areaSelection||areaSelection===area)&&(rows.some(t=>t.area===area)||(showEmpty&&!hasTaskFilter)));
+      board.innerHTML = visibleAreas.map(area => {
         const info = columnInfo(area);
         const items = rows.filter(t => t.area === area);
-        if(items.length === 0) return "";
+        const areaEncoded=encodeURIComponent(area).replace(/\x27/g,"%27");
         const pendingCount = tasks.filter(t => t.area === area && t.status !== "completada").length;
         const collapsed = collapsedAreas.has(area);
 
         return `
-          <section class="column ${collapsed ? "collapsed" : ""}" style="--category-color:${esc(info.color)}">
+          <section class="column ${collapsed ? "collapsed" : ""} ${items.length?"":"is-empty"}" style="--category-color:${esc(info.color)}">
             <div class="col-head">
               <div class="col-main" style="--category-color:${esc(info.color)}">
                 <div class="col-left">
@@ -2277,26 +2303,26 @@
                     <div class="count">${pendingCount} pendiente${pendingCount===1?"":"s"}</div>
                   </div>
                 </div>
-                <button type="button" class="category-edit" data-category-style="${esc(area)}" title="Editar color e icono" aria-label="Personalizar ${esc(area)}"><i data-lucide="palette"></i></button>
-                <button class="collapse" onclick="toggleColumn('${encodeURIComponent(area)}')" title="Contraer / expandir">${collapsed ? "+" : "−"}</button>
+                <button type="button" class="category-edit" data-category-style="${esc(area)}" title="Editar o eliminar categoría" aria-label="Personalizar ${esc(area)}"><i data-lucide="palette"></i></button>
+                <button class="collapse" onclick="toggleColumn('${areaEncoded}')" title="Contraer / expandir">${collapsed ? "+" : "−"}</button>
               </div>
             </div>
             <div class="column-body">
               <div class="quick-add">
-                <input id="quick-${slug(area)}" class="field" placeholder="Agregar tarea rápida..." />
-                <button class="btn" onclick="quickAdd('${encodeURIComponent(area)}')">Agregar</button>
+                <input id="quick-${areaEncoded}" class="field" placeholder="Agregar tarea rápida..." />
+                <button class="btn" onclick="quickAdd('${areaEncoded}')">Agregar</button>
               </div>
               <div class="task-list">
                 ${items.length ? items.map(taskCard).join("") : `<div class="empty">Sin tareas para mostrar.</div>`}
               </div>
               <div class="column-footer">
-                <button class="btn" onclick="openTaskDialog('${encodeURIComponent(area)}')">+ Nueva tarea en esta columna</button>
+                <button class="btn" onclick="openTaskDialog('${areaEncoded}')">+ Nueva tarea en esta columna</button>
               </div>
             </div>
           </section>
         `;
       }).join("") || '<div class="empty-board"><div><i data-lucide="inbox"></i><strong>No hay tareas para mostrar</strong><span>Probá otra vista o ajustá los filtros.</span></div></div>';
-      $("boardResultCount").textContent = rows.length+" tarea"+(rows.length===1?"":"s")+" · "+new Set(rows.map(t=>t.area)).size+" categorías";
+      $("boardResultCount").textContent = rows.length+" tarea"+(rows.length===1?"":"s")+" · "+visibleAreas.length+" categorías visibles de "+areas.length;
       refreshQuickViews();
       renderStats();
 
@@ -2553,7 +2579,7 @@
 
     function quickAdd(areaEncoded){
       const area = decodeURIComponent(areaEncoded);
-      const input = document.getElementById("quick-" + slug(area));
+      const input = document.getElementById("quick-" + encodeURIComponent(area).replace(/\x27/g,"%27"));
       if(!input) return;
       const title = input.value.trim();
       if(!title) return;
@@ -2689,7 +2715,7 @@
         </div>
       `).join("");
 
-      categoryBox.innerHTML = columnDefs.map((c, i) => `
+      categoryBox.innerHTML = [].map((c, i) => `
         <div class="category-config-row">
           <input class="field category-name" data-index="${i}" value="${esc(c.name)}" placeholder="Categoría" readonly />
           <input type="color" class="field category-color" data-index="${i}" value="${esc(normalizeColor(c.color))}" title="Color" />
@@ -2774,27 +2800,31 @@
       const color = $("styleColor").value;
       const icon = $("styleIcon").value.trim();
       $("stylePreview").style.setProperty("--category-color", color);
-      $("stylePreviewName").textContent = $("styleArea").value;
+      $("stylePreviewName").textContent = $("styleName").value.trim()||"Nueva categoría";
       $("styleColorCode").textContent = color.toUpperCase();
       $("stylePreviewIcon").innerHTML = '<i data-lucide="'+esc(/^[a-z0-9-]+$/.test(icon)?icon:"circle-dot")+'"></i>';
       $("styleIconGrid").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.styleIcon===icon)));
       const suggestion=$("styleIconSuggestion");
-      const key=Object.keys(categoryExtraIcons).find(k=>k.toLowerCase()===$("styleArea").value.trim().toLowerCase());
+      const key=Object.keys(categoryExtraIcons).find(k=>k.toLowerCase()===$("styleName").value.trim().toLowerCase());
       const suggested=key?categoryExtraIcons[key]:"";
       suggestion.hidden=!suggested;
       suggestion.innerHTML=suggested?'<button type="button" class="btn" data-style-icon="'+esc(suggested)+'" aria-pressed="'+String(icon===suggested)+'"><i data-lucide="'+esc(suggested)+'"></i> Icono sugerido para '+esc(key)+'</button>':"";
       refreshIcons();
     }
     function loadCategoryStyle(){
-      const info=columnInfo($("styleArea").value);
+      const area=$("styleArea").value;
+      const info=area?columnInfo(area):{color:"#5274db",icon:"circle-dot"};
+      $("styleName").value=area;
+      $("styleDeleteBtn").hidden=!area;
+      $("categoryDeletePanel").hidden=true;
       $("styleColor").value=normalizeColor(info.color);
       $("styleIcon").value=info.icon||"circle-dot";
       refreshCategoryStylePreview();
     }
     function openCategoryStyle(area){
       const areas=uniqueAreas();
-      $("styleArea").innerHTML=areas.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
-      if(areas.includes(area)) $("styleArea").value=area;
+      $("styleArea").innerHTML='<option value="">+ Nueva categoría</option>'+areas.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
+      $("styleArea").value=areas.includes(area)?area:"";
       $("styleIconGrid").innerHTML=[...new Set(categoryStyleIcons)].map(i=>{
         const category=Object.keys(categoryExtraIcons).find(k=>categoryExtraIcons[k]===i);
         const label=category?category+" · "+i:i;
@@ -2803,7 +2833,11 @@
       loadCategoryStyle();
       if(!$("categoryStyleDialog").open) $("categoryStyleDialog").showModal();
     }
-    $("categoryStyleBtn").addEventListener("click",()=>openCategoryStyle($("areaFilter").value));
+    $("categoryStyleBtn").addEventListener("click",()=>openCategoryStyle($("areaFilter").value||uniqueAreas()[0]));
+    $("newCategoryBtn").addEventListener("click",()=>{openCategoryStyle("");$("styleName").focus();});
+    $("styleNewBtn").addEventListener("click",()=>{$("styleArea").value="";loadCategoryStyle();$("styleName").focus();});
+    $("styleName").addEventListener("input",refreshCategoryStylePreview);
+    $("emptyCategoriesBtn").addEventListener("click",()=>{settings.showEmptyCategories=settings.showEmptyCategories===false;saveSettings();renderBoard();});
     $("board").addEventListener("click",e=>{
       const button=e.target.closest("[data-category-style]");
       if(button) openCategoryStyle(button.dataset.categoryStyle);
@@ -2820,22 +2854,57 @@
       if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
     });
     $("cancelCategoryStyle").addEventListener("click",()=>$("categoryStyleDialog").close());
+    $("styleDeleteBtn").addEventListener("click",()=>{
+      const name=$("styleArea").value;
+      const destinations=uniqueAreas().filter(a=>a!==name);
+      if(!name)return;
+      if(!destinations.length){toast("Debe quedar al menos una categoría.");return;}
+      const count=tasks.filter(t=>t.area===name).length;
+      $("categoryDeleteMessage").textContent=count?`La categoría tiene ${count} tarea(s). Elegí dónde moverlas. No se eliminarán.`:`Se eliminará la categoría ${name}. No contiene tareas.`;
+      $("categoryMoveTarget").innerHTML=destinations.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      $("categoryMoveTarget").hidden=!count;$("categoryMoveLabel").hidden=!count;
+      $("categoryDeletePanel").hidden=false;
+    });
+    $("cancelCategoryDelete").addEventListener("click",()=>$("categoryDeletePanel").hidden=true);
+    $("confirmCategoryDelete").addEventListener("click",()=>{
+      const name=$("styleArea").value,target=$("categoryMoveTarget").value;
+      if(!name||!target||target===name||!uniqueAreas().includes(target))return;
+      const affected=tasks.some(t=>t.area===name);
+      tasks=tasks.map(t=>t.area===name?{...t,area:target,categoryMode:"manual"}:t);
+      if(!columnDefs.some(c=>c.name===target))columnDefs.push(columnInfo(target));
+      columnDefs=columnDefs.filter(c=>c.name!==name);
+      settings.categoryAliases=(settings.categoryAliases||[]).filter(x=>x.to!==name);
+      collapsedAreas.delete(name);
+      if($("areaFilter").value===name)$("areaFilter").value="";
+      saveSettings();if(affected){saveTasksCloudReady();queueReminderSync();}
+      $("categoryStyleDialog").close();renderBoard();toast("Categoría eliminada. Se conservaron todas las tareas.");
+    });
     $("categoryStyleForm").addEventListener("submit",e=>{
       e.preventDefault();
-      const name=$("styleArea").value;
+      const oldName=$("styleArea").value;
+      const name=$("styleName").value.trim();
       const icon=$("styleIcon").value.trim();
       if(!name||!icon)return;
+      if(uniqueAreas().some(a=>a!==oldName&&slug(a)===slug(name))){toast("Ya existe una categoría con ese nombre.");return;}
       const camel=icon.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("");
-      if(window.lucide?.icons && !window.lucide.icons[camel] && !window.lucide.icons[icon] && !categoryStyleIcons.includes(icon) && icon!==columnInfo(name).icon){
+      if(window.lucide?.icons && !window.lucide.icons[camel] && !window.lucide.icons[icon] && !categoryStyleIcons.includes(icon) && icon!==columnInfo(oldName).icon){
         toast("Elegí un icono disponible de Lucide.");return;
       }
-      const updated={...columnInfo(name),name,color:$("styleColor").value,icon};
-      if(columnDefs.some(c=>c.name===name)) columnDefs=columnDefs.map(c=>c.name===name?updated:c);
+      const updated={...columnInfo(oldName||name),name,color:$("styleColor").value,icon};
+      if(oldName&&columnDefs.some(c=>c.name===oldName)) columnDefs=columnDefs.map(c=>c.name===oldName?updated:c);
       else columnDefs.push(updated);
+      if(oldName&&oldName!==name){
+        tasks=tasks.map(t=>t.area===oldName?{...t,area:name,categoryMode:"manual"}:t);
+        settings.categoryAliases=(settings.categoryAliases||[]).map(x=>x.to===oldName?{...x,to:name}:x);
+        settings.categoryAliases.push({from:oldName,to:name});
+        if(collapsedAreas.delete(oldName))collapsedAreas.add(name);
+        if($("areaFilter").value===oldName)$("areaFilter").value="";
+        saveTasksCloudReady();queueReminderSync();
+      }
       saveSettings();
       $("categoryStyleDialog").close();
       renderBoard();
-      toast("Categoría personalizada");
+      toast(oldName?"Categoría actualizada":"Categoría creada");
     });
 
     $("configBtn").addEventListener("click", () => {
@@ -2896,18 +2965,6 @@
         if(newStatuses.some(s => s.id === t.status)) return t;
         return {...t, status: newFirst};
       });
-
-      const categoryColors = [...document.querySelectorAll(".category-color")];
-      if(categoryColors.some(x => isUrgencyRedColor(x.value))){
-        toast("El rojo está reservado para Urgente. Elegí otro color para las categorías.");
-        return;
-      }
-      const categoryIcons = [...document.querySelectorAll(".category-icon")];
-      columnDefs = columnDefs.map((c, i) => ({
-        ...c,
-        color: categoryColors[i]?.value || c.color,
-        icon: categoryIcons[i]?.value.trim() || "circle-dot"
-      }));
 
       const normalizedStatuses = newStatuses.map(s => s.id === "urgente" ? {...s,color:"#d92d20"} : s);
       if(normalizedStatuses.some(s => s.id !== "urgente" && isUrgencyRedColor(s.color))){
