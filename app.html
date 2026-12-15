@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.15.studio.7" />
+  <meta name="app-version" content="2026.12.15.studio.8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1032,6 +1032,7 @@
     .category-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin-top:10px;max-height:210px;overflow:auto;padding:2px}
     .category-icon-grid button{display:grid;place-items:center;min-height:42px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:#334155;cursor:pointer}
     .category-icon-grid button[aria-pressed="true"]{background:#e3eaff;border-color:#5274db;color:#304db6}.category-icon-grid svg{width:20px;height:20px}
+    .category-icon-suggestion .suggested-icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin-top:7px}.category-icon-suggestion .suggested-icons button{flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:.72rem;min-height:61px;padding:7px}.category-icon-suggestion .suggested-icons button[aria-pressed="true"]{background:#e3eaff;border-color:#5274db;color:#304db6}.category-icon-suggestion .suggested-icons svg{width:23px;height:23px}.category-icon-suggestion .hint{margin-top:3px}.category-icon-grid .empty{grid-column:1/-1}
     .category-icon-suggestion{margin-top:12px}.category-icon-suggestion[hidden]{display:none}.category-icon-suggestion button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;white-space:normal;min-height:44px}.category-icon-suggestion button svg{width:21px;height:21px;flex-shrink:0}
     .category-manage-select{display:flex;gap:8px}.category-manage-select select{min-width:0;flex:1}.category-manage-select .btn{flex-shrink:0}
     .category-delete-panel{border:1px solid #f0c5c5;background:#fff6f6;border-radius:12px;padding:12px;margin-top:14px}.category-delete-panel[hidden],.category-manager-actions [hidden]{display:none!important}.category-delete-panel p{font-size:.83rem;margin:8px 0}.category-danger{color:#b42318!important;border-color:#e7b4b4!important}.category-manager-actions{flex-wrap:wrap}
@@ -1259,6 +1260,9 @@
       <label for="styleIcon">Icono (elegí uno o escribí su nombre Lucide)</label>
       <input id="styleIcon" class="field" placeholder="Ej.: graduation-cap" required pattern="[a-z0-9-]+">
       <div id="styleIconSuggestion" class="category-icon-suggestion" hidden></div>
+      <label for="styleIconSearch">Buscador inteligente de iconos</label>
+      <input id="styleIconSearch" class="field" type="search" placeholder="Ej.: reunión, dinero, alumnos, seguridad..." autocomplete="off">
+      <div class="hint" id="styleIconResultCount" aria-live="polite"></div>
       <div id="styleIconGrid" class="category-icon-grid" aria-label="Iconos disponibles"></div>
       <div class="category-delete-panel" id="categoryDeletePanel" hidden><strong>Eliminar categoría</strong><p id="categoryDeleteMessage"></p><label for="categoryMoveTarget" id="categoryMoveLabel">Mover sus tareas a</label><select id="categoryMoveTarget" class="field"></select><div class="modal-actions"><button type="button" class="btn" id="cancelCategoryDelete">Volver</button><button type="button" class="btn category-danger" id="confirmCategoryDelete">Confirmar eliminación</button></div></div>
       <div class="modal-actions category-manager-actions"><button type="button" class="btn category-danger" id="styleDeleteBtn"><i data-lucide="trash-2"></i> Eliminar</button><button type="button" class="btn" id="cancelCategoryStyle">Cancelar</button><button type="submit" class="btn primary">Guardar categoría</button></div>
@@ -2284,7 +2288,12 @@
       const areaSelection=$("areaFilter").value;
       $("emptyCategoriesBtn").setAttribute("aria-pressed",String(showEmpty));
       $("emptyCategoriesBtn").innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías':'<i data-lucide="layout-grid"></i> Ver vacías';
-      const visibleAreas=areas.filter(area=>(!areaSelection||areaSelection===area)&&(rows.some(t=>t.area===area)||(showEmpty&&!hasTaskFilter)));
+      const taskAreas=new Set(tasks.map(t=>t.area));
+      const matchedAreas=new Set(rows.map(t=>t.area));
+      const emptyCount=areas.filter(a=>!taskAreas.has(a)).length;
+      $("emptyCategoriesBtn").innerHTML=showEmpty?'<i data-lucide="eye-off"></i> Ocultar vacías ('+emptyCount+')':'<i data-lucide="layout-grid"></i> Mostrar vacías ('+emptyCount+')';
+      const visibleAreas=areas.filter(area=>(!areaSelection||areaSelection===area)&&(matchedAreas.has(area)||(!hasTaskFilter&&(taskAreas.has(area)||showEmpty))))
+        .sort((a,b)=>Number(taskAreas.has(b))-Number(taskAreas.has(a))||Number(matchedAreas.has(b))-Number(matchedAreas.has(a)));
       board.innerHTML = visibleAreas.map(area => {
         const info = columnInfo(area);
         const items = rows.filter(t => t.area === area);
@@ -2796,6 +2805,55 @@
 
     const categoryExtraIcons = {"Inscripciones":"user-round-plus","Mejorar inscripciones":"chart-line","Hacer un plan de postventa":"hand-heart","Plan Retoma":"rotate-ccw","Morosos":"receipt-text","Rematriculaciones y reinscripciones":"notebook-pen","Programa Puente":"link-2","Día del Estudiante":"cake","Bajas":"log-out","Satisfacción":"smile","Jornada de Puertas Abiertas":"school","No inicios":"calendar-x","Pedidos":"inbox","Acciones Talleres":"goal","Becas":"badge-percent","Base de datos":"table-2","Pagos":"circle-dollar-sign","Competencia":"binoculars","CCAP":"presentation","CRM":"contact-round","Accesos":"key-round"};
     const categoryStyleIcons = ["circle-dot","clipboard-list","clipboard-check","graduation-cap","book-open-check","users-round","user-round","user-minus","heart-handshake","heart","credit-card","wallet-cards","banknote","calendar-days","calendar-check","clock","alarm-clock","bell","mail","phone-call","message-square-text","send","database","chart-no-axes-combined","trending-up","target","trophy","flag","star","sparkles","lightbulb","brain","briefcase-business","folder","file-text","list-todo","check-circle","refresh-cw","bridge","door-open","landmark","package","party-popper","shield-check","monitor","settings","search","scan-search","pause-circle","map-pin",...Object.values(categoryExtraIcons)];
+    const iconThemes=[["alumno estudiante ingresante matricula inscripcion admision reinscripcion rematriculacion cursado carrera academia educacion escuela facultad universidad profesor docente",["graduation-cap","user-round-plus","book-open-check","school","notebook-pen","book-open","users-round"]],["induccion bienvenida ingreso ingreso inicial orientacion inicio incorporacion onboarding",["door-open","handshake","compass","user-round-plus","flag","book-open"]],["seguimiento trayectoria acompanamiento monitoreo alerta asistencia ausentismo riesgo caso tutor tutoria",["radar","route","clipboard-check","activity","eye","users-round"]],["retencion permanencia fidelizacion postventa bienestar apoyo ayuda contencion salud convivencia",["heart-handshake","hand-heart","heart","shield-check","users-round","life-buoy"]],["retoma recuperar reactivar volver retorno bajas abandono desercion no inicio",["rotate-ccw","refresh-cw","user-minus","log-out","calendar-x"]],["finales examen evaluacion parcial calificacion notas acreditacion",["book-open-check","clipboard-check","file-check","notebook-pen","pen-line","award"]],["egreso graduacion titulo diploma certificado certificacion egresado",["graduation-cap","award","scroll-text","file-check","badge-check"]],["mora moroso morosidad deuda cuotas cobro cobranzas pago pagos dinero finanzas tesoreria contabilidad presupuesto facturacion factura descuento promocion arancel",["wallet-cards","receipt-text","credit-card","banknote","circle-dollar-sign","calculator","coins"]],["beca becas beneficio bonificacion descuento economico",["badge-percent","graduation-cap","gift","hand-coins","percent"]],["comunicacion comunicaciones mailing correo email mensaje mensajes whatsapp contacto llamar telefono difusion campana marketing publicidad redes",["mail","message-square-text","phone-call","megaphone","send","contact-round","at-sign"]],["crm clientes contactos relaciones ventas comercial leads prospecto",["contact-round","users-round","address-book","target","handshake","user-round-search"]],["acceso accesos permiso permisos clave usuario login contrasena seguridad autenticacion credenciales sistema",["key-round","lock-keyhole","shield-check","user-round-check","fingerprint","unlock-keyhole"]],["base datos archivo registro listado padron excel planilla hoja documentacion documento",["database","table-2","file-spreadsheet","folder-open","file-text","archive"]],["informe informes estadistica estadisticas analisis indicador indicadores dashboard metricas resultados rendimiento conversion",["chart-line","chart-no-axes-combined","chart-pie","chart-bar","clipboard-list","trending-up","activity"]],["reunion reuniones encuentro agenda consejo coordinacion entrevista equipo personas personal",["users-round","calendar-days","handshake","presentation","messages-square","briefcase-business"]],["calendario fecha fechas cronograma agenda plazo horario calendario academico vencimiento",["calendar-days","calendar-check","calendar-clock","clock","alarm-clock","calendar-range"]],["proyecto proyectos mejora mejoras desarrollo innovacion ideas inteligencia artificial tecnologia automatizacion",["lightbulb","brain","sparkles","workflow","rocket","settings","laptop"]],["satisfaccion encuesta opinion feedback sugerencia reclamo calidad experiencia",["smile","message-square-text","star","clipboard-list","thumbs-up"]],["evento jornada puertas abiertas festejo celebracion estudiante fiesta premio",["party-popper","calendar-days","cake","door-open","gift","ticket"]],["futbol deporte deportes talleres partido competencia torneo",["goal","trophy","medal","flag","target"]],["competencia competidor mercado relevamiento investigacion buscar busqueda",["binoculars","scan-search","search","target","chart-line"]],["pedido pedidos solicitud solicitudes tramite gestion tarea tareas pendientes",["inbox","clipboard-list","list-todo","package","file-text","check-circle"]],["puente colegio convenio alianza articulacion vinculacion extension",["bridge","link-2","handshake","school","network"]],["curso cursos ccap capacitacion formacion taller diplomatura clase",["presentation","book-open","graduation-cap","landmark","notebook-pen"]],["fotografia foto fotos camara imagen imagenes diseno edicion contenido",["camera","image","images","palette","aperture","film"]],["viaje transporte movilidad logistica entrega ubicacion",["map-pin","truck","route","car","plane"]],["personal recursos humanos rrhh contratacion vacaciones licencia",["briefcase-business","users-round","user-round-check","calendar-days","badge-check"]],["salud medico emergencia psicologia psicologico psicologica",["heart-pulse","stethoscope","brain","life-buoy","shield-check"]],["biblioteca lectura libro libros material",["library","book-open","book-marked","folder-open"]],["infraestructura edificio mantenimiento aula aulas instalaciones",["building-2","school","wrench","settings","door-open"]],["sistemas software web pagina app aplicacion soporte informatica",["monitor","laptop","code","globe","settings","headset"]],["administracion administrativo oficina organizacion gestion",["briefcase-business","clipboard-list","folders","landmark","settings"]]];
+    let categoryIconManual=false;
+    function normalizeIconWords(value){return normalizeTextForDetection(value).replace(/[^a-z0-9]+/g," ").trim();}
+    function iconLabel(icon){return icon.replace(/-/g," ");}
+    function allCategoryIcons(){
+      const library=Object.keys(window.lucide?.icons||{}).filter(k=>/^[A-Z]/.test(k)).map(k=>k.replace(/([a-z0-9])([A-Z])/g,"$1-$2").replace(/([A-Z])([A-Z][a-z])/g,"$1-$2").toLowerCase());
+      return [...new Set([...categoryStyleIcons,...iconThemes.flatMap(x=>x[1]),...library])];
+    }
+    function rankedCategoryIcons(value){
+      const query=normalizeIconWords(value);
+      if(!query)return [];
+      const words=query.split(" ").filter(w=>w.length>2&&!["para","con","del","los","las","una","por"].includes(w));
+      const score=new Map();
+      const add=(icon,n)=>score.set(icon,Math.max(score.get(icon)||0,n));
+      for(const [name,icon] of Object.entries(categoryExtraIcons)){
+        const norm=normalizeIconWords(name);
+        if(query===norm)add(icon,1000);
+        else if(words.some(w=>norm.split(" ").some(t=>t===w||t.startsWith(w)&&w.length>=4||w.startsWith(t)&&t.length>=4)))add(icon,25);
+      }
+      for(const def of additionalColumnDefs){
+        if(query===normalizeIconWords(def.name))add(def.icon,980);
+      }
+      for(const [keywords,icons] of iconThemes){
+        const terms=keywords.split(" ");
+        const hits=words.reduce((n,w)=>n+(terms.some(t=>t===w)?5:terms.some(t=>w.length>=4&&(t.startsWith(w)||w.startsWith(t)&&t.length>=4))?3:0),0);
+        if(hits)icons.forEach((icon,i)=>add(icon,100+hits*15-i*3));
+      }
+      for(const icon of allCategoryIcons()){
+        const norm=normalizeIconWords(icon);
+        if(query===norm)add(icon,950);
+        else if(norm.includes(query))add(icon,85);
+        else if(words.some(w=>norm.split(" ").includes(w)))add(icon,35);
+      }
+      return [...score.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    }
+    function renderCategoryIconChoices(){
+      const current=$("styleIcon").value.trim();
+      const query=$("styleIconSearch").value.trim();
+      const category=$("styleName").value.trim();
+      const recommended=rankedCategoryIcons(category).slice(0,5);
+      const suggestion=$("styleIconSuggestion");
+      suggestion.hidden=!category;
+      suggestion.innerHTML=category?'<strong><i data-lucide="sparkles"></i> Sugerencias para '+esc(category)+'</strong><div class="hint">'+(recommended.length?'Elegí un icono relacionado con el nombre.':'Sin coincidencias directas. Probá buscar un tema o elegí un icono.')+'</div><div class="suggested-icons">'+recommended.map(i=>'<button type="button" class="btn" data-style-icon="'+esc(i)+'" title="'+esc(i)+'" aria-pressed="'+String(i===current)+'"><i data-lucide="'+esc(i)+'"></i><span>'+esc(iconLabel(i))+'</span></button>').join("")+'</div>':"";
+      const all=allCategoryIcons();
+      const results=query?rankedCategoryIcons(query):[...new Set([...recommended,...categoryStyleIcons,...all])];
+      const displayed=results.slice(0,120);
+      $("styleIconResultCount").textContent=query?(results.length?results.length+" coincidencias"+(results.length>120?" · primeras 120":""):"No se encontraron iconos"):"Mostrando "+displayed.length+" de "+all.length+" iconos. Buscá en español o inglés.";
+      $("styleIconGrid").innerHTML=displayed.map(i=>'<button type="button" data-style-icon="'+esc(i)+'" title="'+esc(i)+'" aria-label="'+esc(i)+'" aria-pressed="'+String(i===current)+'"><i data-lucide="'+esc(i)+'"></i></button>').join("")||'<div class="empty">Probá otra palabra.</div>';
+    }
     function refreshCategoryStylePreview(){
       const color = $("styleColor").value;
       const icon = $("styleIcon").value.trim();
@@ -2803,12 +2861,7 @@
       $("stylePreviewName").textContent = $("styleName").value.trim()||"Nueva categoría";
       $("styleColorCode").textContent = color.toUpperCase();
       $("stylePreviewIcon").innerHTML = '<i data-lucide="'+esc(/^[a-z0-9-]+$/.test(icon)?icon:"circle-dot")+'"></i>';
-      $("styleIconGrid").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.styleIcon===icon)));
-      const suggestion=$("styleIconSuggestion");
-      const key=Object.keys(categoryExtraIcons).find(k=>k.toLowerCase()===$("styleName").value.trim().toLowerCase());
-      const suggested=key?categoryExtraIcons[key]:"";
-      suggestion.hidden=!suggested;
-      suggestion.innerHTML=suggested?'<button type="button" class="btn" data-style-icon="'+esc(suggested)+'" aria-pressed="'+String(icon===suggested)+'"><i data-lucide="'+esc(suggested)+'"></i> Icono sugerido para '+esc(key)+'</button>':"";
+      renderCategoryIconChoices();
       refreshIcons();
     }
     function loadCategoryStyle(){
@@ -2818,6 +2871,8 @@
       $("styleDeleteBtn").hidden=!area;
       $("categoryDeletePanel").hidden=true;
       $("styleColor").value=normalizeColor(info.color);
+      categoryIconManual=!!area;
+      $("styleIconSearch").value="";
       $("styleIcon").value=info.icon||"circle-dot";
       refreshCategoryStylePreview();
     }
@@ -2825,18 +2880,14 @@
       const areas=uniqueAreas();
       $("styleArea").innerHTML='<option value="">+ Nueva categoría</option>'+areas.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
       $("styleArea").value=areas.includes(area)?area:"";
-      $("styleIconGrid").innerHTML=[...new Set(categoryStyleIcons)].map(i=>{
-        const category=Object.keys(categoryExtraIcons).find(k=>categoryExtraIcons[k]===i);
-        const label=category?category+" · "+i:i;
-        return '<button type="button" data-style-icon="'+esc(i)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" aria-pressed="false"><i data-lucide="'+esc(i)+'"></i></button>';
-      }).join("");
       loadCategoryStyle();
       if(!$("categoryStyleDialog").open) $("categoryStyleDialog").showModal();
     }
     $("categoryStyleBtn").addEventListener("click",()=>openCategoryStyle($("areaFilter").value||uniqueAreas()[0]));
     $("newCategoryBtn").addEventListener("click",()=>{openCategoryStyle("");$("styleName").focus();});
     $("styleNewBtn").addEventListener("click",()=>{$("styleArea").value="";loadCategoryStyle();$("styleName").focus();});
-    $("styleName").addEventListener("input",refreshCategoryStylePreview);
+    $("styleName").addEventListener("input",()=>{if(!categoryIconManual&&!$("styleArea").value)$("styleIcon").value=rankedCategoryIcons($("styleName").value)[0]||"circle-dot";refreshCategoryStylePreview();});
+    $("styleIconSearch").addEventListener("input",refreshCategoryStylePreview);
     $("emptyCategoriesBtn").addEventListener("click",()=>{settings.showEmptyCategories=settings.showEmptyCategories===false;saveSettings();renderBoard();});
     $("board").addEventListener("click",e=>{
       const button=e.target.closest("[data-category-style]");
@@ -2844,14 +2895,14 @@
     });
     $("styleArea").addEventListener("change",loadCategoryStyle);
     $("styleColor").addEventListener("input",refreshCategoryStylePreview);
-    $("styleIcon").addEventListener("input",refreshCategoryStylePreview);
+    $("styleIcon").addEventListener("input",()=>{categoryIconManual=true;refreshCategoryStylePreview();});
     $("styleIconGrid").addEventListener("click",e=>{
       const button=e.target.closest("[data-style-icon]");
-      if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
+      if(button){categoryIconManual=true;$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
     });
     $("styleIconSuggestion").addEventListener("click",e=>{
       const button=e.target.closest("[data-style-icon]");
-      if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
+      if(button){categoryIconManual=true;$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
     });
     $("cancelCategoryStyle").addEventListener("click",()=>$("categoryStyleDialog").close());
     $("styleDeleteBtn").addEventListener("click",()=>{
@@ -2887,7 +2938,7 @@
       if(!name||!icon)return;
       if(uniqueAreas().some(a=>a!==oldName&&slug(a)===slug(name))){toast("Ya existe una categoría con ese nombre.");return;}
       const camel=icon.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("");
-      if(window.lucide?.icons && !window.lucide.icons[camel] && !window.lucide.icons[icon] && !categoryStyleIcons.includes(icon) && icon!==columnInfo(oldName).icon){
+      if(window.lucide?.icons && !window.lucide.icons[camel] && !window.lucide.icons[icon] && !allCategoryIcons().includes(icon) && icon!==columnInfo(oldName).icon){
         toast("Elegí un icono disponible de Lucide.");return;
       }
       const updated={...columnInfo(oldName||name),name,color:$("styleColor").value,icon};
