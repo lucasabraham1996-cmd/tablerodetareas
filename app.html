@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.11.studio.4" />
+  <meta name="app-version" content="2026.12.15.studio.5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1022,6 +1022,18 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
   </style>
+  <style>
+    .category-edit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #ffffffa0;border-radius:9px;background:#ffffff90;color:#24364c;cursor:pointer;padding:0}
+    .category-edit svg{width:16px;height:16px}.col-left{flex:1;min-width:0}.col-title{min-width:0}
+    #categoryStyleDialog{width:min(510px,calc(100% - 18px))}
+    #categoryStyleForm label{display:block;margin-top:14px;margin-bottom:6px;font-weight:650}
+    .category-style-preview{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px;border-radius:12px;background:color-mix(in srgb,var(--category-color) 24%,white);border:1px solid var(--category-color)}
+    .category-color-row{display:flex;align-items:center;gap:12px}.category-color-row input{width:76px;height:44px;padding:4px}.category-color-row span{font-family:monospace;color:#475569}
+    .category-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin-top:10px;max-height:210px;overflow:auto;padding:2px}
+    .category-icon-grid button{display:grid;place-items:center;min-height:42px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:#334155;cursor:pointer}
+    .category-icon-grid button[aria-pressed="true"]{background:#e3eaff;border-color:#5274db;color:#304db6}.category-icon-grid svg{width:20px;height:20px}
+    .task-contact{background:#e7efff!important;color:#294c9c!important;overflow-wrap:anywhere}
+  </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -1038,7 +1050,7 @@
       <div class="toolbar">
         <button class="btn" id="todoBtn" type="button"><i data-lucide="list-todo"></i> Por hacer <span id="todoBtnCount">0</span></button>
         <button class="btn" id="overdueBtn"><i data-lucide="calendar-clock"></i> Vencidas <span id="overdueBtnCount">0</span></button>
-<details class="tools-menu" id="toolsMenu"><summary class="btn" aria-label="Herramientas"><i data-lucide="ellipsis"></i> Herramientas</summary><div class="tools-panel"><div class="tools-label">Personalización</div>        <button class="btn" id="configBtn"><i data-lucide="palette"></i> Categorías y colores</button>
+<details class="tools-menu" id="toolsMenu"><summary class="btn" aria-label="Herramientas"><i data-lucide="ellipsis"></i> Herramientas</summary><div class="tools-panel"><div class="tools-label">Personalización</div>        <button class="btn" id="categoryStyleBtn" type="button"><i data-lucide="palette"></i> Categorías y colores</button><button class="btn" id="configBtn"><i data-lucide="settings"></i> Configuración general</button>
         <button class="btn" id="integrationBtn"><i data-lucide="bell-ring"></i> Recordatorios</button>
         <button class="btn" id="downloadMobileBtn"><i data-lucide="smartphone"></i> Descargar móvil</button>
         <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button><div class="tools-label">Datos y sincronización</div>        <button class="btn" id="importXlsBtn" title="Importar tareas desde un archivo .XLS"><i data-lucide="file-spreadsheet"></i> Importar XLS</button>
@@ -1066,7 +1078,7 @@
     <div class="section-heading" id="boardHeading"><div><h2>Mis tareas</h2><p id="boardResultCount">Tus acciones por categoría</p></div><div class="section-actions">        <button class="btn" id="compactBtn" aria-label="Cambiar densidad del tablero" title="Cambiar densidad del tablero"><i data-lucide="columns-3"></i> Vista compacta</button>        <button class="btn" id="collapseBtn" aria-label="Contraer o expandir categorías" title="Contraer o expandir categorías"><i data-lucide="minimize-2"></i> Contraer todo</button></div></div>
     <section class="meta-grid">
       <div class="filters panel" style="grid-column:1/-1">
-        <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
+        <div class="filter-top"><div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" class="field" aria-label="Buscar tareas" placeholder="Buscar tareas o personas..." /></div><button class="btn" id="filterToggle" type="button" aria-expanded="false" aria-controls="advancedFilters"><i data-lucide="sliders-horizontal"></i> Filtros</button></div>
         <div class="quick-filters" aria-label="Vistas rápidas">
           <button class="quick-filter" data-board-view="pending" aria-pressed="true">Por hacer</button><button class="quick-filter" data-board-view="today" aria-pressed="false">Hoy</button><button class="quick-filter" data-board-view="overdue" aria-pressed="false">Vencidas</button><button class="quick-filter" data-board-view="completed" aria-pressed="false">Realizadas</button><button class="quick-filter" data-board-view="all" aria-pressed="false">Todas</button>
         </div>
@@ -1134,6 +1146,11 @@
         <div>
           <label for="taskOwner">Responsable</label>
           <input id="taskOwner" class="field" placeholder="Ej.: Lucas" />
+        </div>
+        <div>
+          <label for="taskContact">Con quién verlo</label>
+          <input id="taskContact" class="field" list="contactList" placeholder="Ej.: Pablo, Gustavo..." />
+          <datalist id="contactList"></datalist>
         </div>
         <div>
           <label for="taskDeadline">Fecha límite</label>
@@ -1219,6 +1236,21 @@
       </div>
       <div id="taskListContent" class="summary-list"></div>
     </div>
+  </dialog>
+
+  <dialog id="categoryStyleDialog">
+    <form class="modal" id="categoryStyleForm">
+      <h3>Personalizar categoría</h3>
+      <label for="styleArea">Categoría</label>
+      <select id="styleArea" class="field"></select>
+      <div class="category-style-preview" id="stylePreview"><span class="lucide-col" id="stylePreviewIcon"></span><strong id="stylePreviewName"></strong></div>
+      <label for="styleColor">Color de la categoría</label>
+      <div class="category-color-row"><input id="styleColor" type="color" class="field"><span id="styleColorCode"></span></div>
+      <label for="styleIcon">Icono (elegí uno o escribí su nombre Lucide)</label>
+      <input id="styleIcon" class="field" placeholder="Ej.: graduation-cap" required pattern="[a-z0-9-]+">
+      <div id="styleIconGrid" class="category-icon-grid" aria-label="Iconos disponibles"></div>
+      <div class="modal-actions"><button type="button" class="btn" id="cancelCategoryStyle">Cancelar</button><button type="submit" class="btn primary">Guardar categoría</button></div>
+    </form>
   </dialog>
 
   <dialog id="configDialog">
@@ -1771,6 +1803,7 @@
       $("substatusFilter").innerHTML = `<option value="">Todos los subestados</option>` + uniqueSub.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
       $("substatusFilter").value = uniqueSub.includes(currentSubstatus) ? currentSubstatus : "";
 
+      $("contactList").innerHTML = [...new Set(tasks.map(t => t.contact).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).map(p=>`<option value="${esc(p)}"></option>`).join("");
       $("areaList").innerHTML = areas.map(a => `<option value="${esc(a)}"></option>`).join("");
       $("taskStatus").innerHTML = statuses.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
       $("taskActionType").innerHTML = actionTypes.map(x => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join("");
@@ -1792,7 +1825,7 @@
         if(status && t.status !== status) return false;
         if(substatus && (t.substatus || "") !== substatus) return false;
 
-        const hay = [t.title, t.description, t.owner, t.area, t.substatus, ...normalizeSubtasks(t.subtasks).map(s => s.text)].join(" ").toLowerCase();
+        const hay = [t.title, t.description, t.owner, t.contact, t.area, t.substatus, ...normalizeSubtasks(t.subtasks).map(s => s.text)].join(" ").toLowerCase();
         if(q && !hay.includes(q)) return false;
 
         if(deadline){
@@ -1957,6 +1990,7 @@
                 ${t.recurrence === "monthly" ? `<span class="tag monthly-tag"><i data-lucide="repeat-2"></i> Mensual · día ${esc(t.recurrenceDay || "-")}</span>` : ""}
                 ${t.priority ? `<span class="tag">Prioridad ${priorityLabel(t.priority)}</span>` : ""}
                 ${t.owner ? `<span class="tag"><i data-lucide="user-round"></i> ${esc(t.owner)}</span>` : ""}
+                ${t.contact ? `<span class="tag task-contact"><i data-lucide="users-round"></i> Ver con: ${esc(t.contact)}</span>` : ""}
               </div>
               ${attachmentListHtml(t.attachments)}
             </div>
@@ -2121,6 +2155,7 @@
             <span>· ${esc(statusById(t.status).label)}</span>
             <span>· ${esc(actionTypeById(t.actionType).label)}</span>
             ${t.owner ? `<span>· ${esc(t.owner)}</span>` : ""}
+            ${t.contact ? `<span>· Ver con: ${esc(t.contact)}</span>` : ""}
             ${t.deadline ? `<span>· ${esc(formatDateAR(t.deadline))}${t.status !== "completada" ? ` · ${esc(deadlineLabel(t.deadline))}` : ""}</span>` : ""}
             ${t.recurrence === "monthly" ? `<span>· Mensual día ${esc(t.recurrenceDay || "-")}</span>` : ""}
           </div>
@@ -2234,12 +2269,13 @@
             <div class="col-head">
               <div class="col-main" style="--category-color:${esc(info.color)}">
                 <div class="col-left">
-                  <span class="lucide-col"><i data-lucide="${info.icon}"></i></span>
+                  <span class="lucide-col"><i data-lucide="${esc(info.icon)}"></i></span>
                   <div class="col-title">
                     <span class="col-title-text">${esc(area)}</span>
                     <div class="count">${pendingCount} pendiente${pendingCount===1?"":"s"}</div>
                   </div>
                 </div>
+                <button type="button" class="category-edit" data-category-style="${esc(area)}" title="Editar color e icono" aria-label="Personalizar ${esc(area)}"><i data-lucide="palette"></i></button>
                 <button class="collapse" onclick="toggleColumn('${encodeURIComponent(area)}')" title="Contraer / expandir">${collapsed ? "+" : "−"}</button>
               </div>
             </div>
@@ -2430,6 +2466,7 @@
       $("categoryMode").value = task.categoryMode || "manual";
       updateCategoryModeUI();
       $("taskOwner").value = task.owner || "";
+      $("taskContact").value = task.contact || "";
       $("taskDeadline").value = task.deadline || "";
       $("taskRecurrence").value = task.recurrence || "none";
       $("taskRecurrenceDay").value = task.recurrenceDay || "";
@@ -2560,6 +2597,7 @@
         area: categoryMode === "auto" ? detectedArea : $("taskArea").value.trim(),
         categoryMode,
         owner: $("taskOwner").value.trim(),
+        contact: $("taskContact").value.trim(),
         deadline: $("taskDeadline").value,
         recurrence: $("taskRecurrence").value,
         recurrenceDay: $("taskRecurrence").value === "monthly" ? Math.min(31, Math.max(1, Number($("taskRecurrenceDay").value) || new Date().getDate())) : null,
@@ -2726,6 +2764,62 @@
     $("addSubstatusBtn").addEventListener("click", () => {
       settings.substatuses.push("Nuevo subestado");
       renderConfigDialog();
+    });
+
+    const categoryStyleIcons = ["circle-dot","clipboard-list","clipboard-check","graduation-cap","book-open-check","users-round","user-round","user-minus","heart-handshake","heart","credit-card","wallet-cards","banknote","calendar-days","calendar-check","clock","alarm-clock","bell","mail","phone-call","message-square-text","send","database","chart-no-axes-combined","trending-up","target","trophy","flag","star","sparkles","lightbulb","brain","briefcase-business","folder","file-text","list-todo","check-circle","refresh-cw","bridge","door-open","landmark","package","party-popper","shield-check","monitor","settings","search","scan-search","pause-circle","map-pin"];
+    function refreshCategoryStylePreview(){
+      const color = $("styleColor").value;
+      const icon = $("styleIcon").value.trim();
+      $("stylePreview").style.setProperty("--category-color", color);
+      $("stylePreviewName").textContent = $("styleArea").value;
+      $("styleColorCode").textContent = color.toUpperCase();
+      $("stylePreviewIcon").innerHTML = '<i data-lucide="'+esc(/^[a-z0-9-]+$/.test(icon)?icon:"circle-dot")+'"></i>';
+      $("styleIconGrid").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.styleIcon===icon)));
+      refreshIcons();
+    }
+    function loadCategoryStyle(){
+      const info=columnInfo($("styleArea").value);
+      $("styleColor").value=normalizeColor(info.color);
+      $("styleIcon").value=info.icon||"circle-dot";
+      refreshCategoryStylePreview();
+    }
+    function openCategoryStyle(area){
+      const areas=uniqueAreas();
+      $("styleArea").innerHTML=areas.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
+      if(areas.includes(area)) $("styleArea").value=area;
+      $("styleIconGrid").innerHTML=categoryStyleIcons.map(i=>'<button type="button" data-style-icon="'+i+'" title="'+i+'" aria-label="'+i+'" aria-pressed="false"><i data-lucide="'+i+'"></i></button>').join("");
+      loadCategoryStyle();
+      if(!$("categoryStyleDialog").open) $("categoryStyleDialog").showModal();
+    }
+    $("categoryStyleBtn").addEventListener("click",()=>openCategoryStyle($("areaFilter").value));
+    $("board").addEventListener("click",e=>{
+      const button=e.target.closest("[data-category-style]");
+      if(button) openCategoryStyle(button.dataset.categoryStyle);
+    });
+    $("styleArea").addEventListener("change",loadCategoryStyle);
+    $("styleColor").addEventListener("input",refreshCategoryStylePreview);
+    $("styleIcon").addEventListener("input",refreshCategoryStylePreview);
+    $("styleIconGrid").addEventListener("click",e=>{
+      const button=e.target.closest("[data-style-icon]");
+      if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
+    });
+    $("cancelCategoryStyle").addEventListener("click",()=>$("categoryStyleDialog").close());
+    $("categoryStyleForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const name=$("styleArea").value;
+      const icon=$("styleIcon").value.trim();
+      if(!name||!icon)return;
+      const camel=icon.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("");
+      if(window.lucide?.icons && !window.lucide.icons[camel] && !window.lucide.icons[icon] && !categoryStyleIcons.includes(icon) && icon!==columnInfo(name).icon){
+        toast("Elegí un icono disponible de Lucide.");return;
+      }
+      const updated={...columnInfo(name),name,color:$("styleColor").value,icon};
+      if(columnDefs.some(c=>c.name===name)) columnDefs=columnDefs.map(c=>c.name===name?updated:c);
+      else columnDefs.push(updated);
+      saveSettings();
+      $("categoryStyleDialog").close();
+      renderBoard();
+      toast("Categoría personalizada");
     });
 
     $("configBtn").addEventListener("click", () => {
@@ -2942,6 +3036,7 @@
       "Tarea",
       "Categoría",
       "Responsable",
+      "Con quién verlo",
       "Fecha límite",
       "Estado",
       "Subestado",
@@ -3092,6 +3187,7 @@
             area,
             categoryMode: areaRaw ? "manual" : "auto",
             owner: String(importCell(row, ["Responsable","Owner"]) || "").trim(),
+            contact: String(importCell(row, ["Con quién verlo","Contacto","Persona","Contact"]) || "").trim(),
             deadline,
             recurrence,
             recurrenceDay: recurrence === "monthly" ? recurrenceDay : null,
@@ -3152,6 +3248,7 @@
         "Categoría": task.area || "",
         "Tipo de acción": actionType?.label || "",
         "Responsable": task.owner || "",
+        "Con quién verlo": task.contact || "",
         "Fecha límite": exportTaskDate(task.deadline),
         "Estado": status?.label || task.status || "",
         "Subestado": task.substatus || "",
@@ -3169,6 +3266,7 @@
         {wch:28},
         {wch:22},
         {wch:22},
+        {wch:26},
         {wch:15},
         {wch:18},
         {wch:22},
@@ -3192,7 +3290,7 @@
       const pendingTasks = tasks.filter(t => t.status !== "completada");
       const doneTasks = tasks.filter(t => t.status === "completada");
       const headers = [
-        "Tarea","Categoría","Tipo de acción","Responsable","Fecha límite","Estado",
+        "Tarea","Categoría","Tipo de acción","Responsable","Con quién verlo","Fecha límite","Estado",
         "Subestado","Prioridad","Progreso subtareas","Subtareas","Periodicidad","Descripción"
       ];
 
