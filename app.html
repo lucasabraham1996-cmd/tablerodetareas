@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.15.studio.5" />
+  <meta name="app-version" content="2026.12.15.studio.6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1032,6 +1032,7 @@
     .category-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin-top:10px;max-height:210px;overflow:auto;padding:2px}
     .category-icon-grid button{display:grid;place-items:center;min-height:42px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:#334155;cursor:pointer}
     .category-icon-grid button[aria-pressed="true"]{background:#e3eaff;border-color:#5274db;color:#304db6}.category-icon-grid svg{width:20px;height:20px}
+    .category-icon-suggestion{margin-top:12px}.category-icon-suggestion[hidden]{display:none}.category-icon-suggestion button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;white-space:normal;min-height:44px}.category-icon-suggestion button svg{width:21px;height:21px;flex-shrink:0}
     .task-contact{background:#e7efff!important;color:#294c9c!important;overflow-wrap:anywhere}
   </style>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -1248,6 +1249,7 @@
       <div class="category-color-row"><input id="styleColor" type="color" class="field"><span id="styleColorCode"></span></div>
       <label for="styleIcon">Icono (elegí uno o escribí su nombre Lucide)</label>
       <input id="styleIcon" class="field" placeholder="Ej.: graduation-cap" required pattern="[a-z0-9-]+">
+      <div id="styleIconSuggestion" class="category-icon-suggestion" hidden></div>
       <div id="styleIconGrid" class="category-icon-grid" aria-label="Iconos disponibles"></div>
       <div class="modal-actions"><button type="button" class="btn" id="cancelCategoryStyle">Cancelar</button><button type="submit" class="btn primary">Guardar categoría</button></div>
     </form>
@@ -2766,7 +2768,8 @@
       renderConfigDialog();
     });
 
-    const categoryStyleIcons = ["circle-dot","clipboard-list","clipboard-check","graduation-cap","book-open-check","users-round","user-round","user-minus","heart-handshake","heart","credit-card","wallet-cards","banknote","calendar-days","calendar-check","clock","alarm-clock","bell","mail","phone-call","message-square-text","send","database","chart-no-axes-combined","trending-up","target","trophy","flag","star","sparkles","lightbulb","brain","briefcase-business","folder","file-text","list-todo","check-circle","refresh-cw","bridge","door-open","landmark","package","party-popper","shield-check","monitor","settings","search","scan-search","pause-circle","map-pin"];
+    const categoryExtraIcons = {"Inscripciones":"user-round-plus","Mejorar inscripciones":"chart-line","Hacer un plan de postventa":"hand-heart","Plan Retoma":"rotate-ccw","Morosos":"receipt-text","Rematriculaciones y reinscripciones":"notebook-pen","Programa Puente":"link-2","Día del Estudiante":"cake","Bajas":"log-out","Satisfacción":"smile","Jornada de Puertas Abiertas":"school","No inicios":"calendar-x","Pedidos":"inbox","Acciones Talleres":"goal","Becas":"badge-percent","Base de datos":"table-2","Pagos":"circle-dollar-sign","Competencia":"binoculars","CCAP":"presentation","CRM":"contact-round","Accesos":"key-round"};
+    const categoryStyleIcons = ["circle-dot","clipboard-list","clipboard-check","graduation-cap","book-open-check","users-round","user-round","user-minus","heart-handshake","heart","credit-card","wallet-cards","banknote","calendar-days","calendar-check","clock","alarm-clock","bell","mail","phone-call","message-square-text","send","database","chart-no-axes-combined","trending-up","target","trophy","flag","star","sparkles","lightbulb","brain","briefcase-business","folder","file-text","list-todo","check-circle","refresh-cw","bridge","door-open","landmark","package","party-popper","shield-check","monitor","settings","search","scan-search","pause-circle","map-pin",...Object.values(categoryExtraIcons)];
     function refreshCategoryStylePreview(){
       const color = $("styleColor").value;
       const icon = $("styleIcon").value.trim();
@@ -2775,6 +2778,11 @@
       $("styleColorCode").textContent = color.toUpperCase();
       $("stylePreviewIcon").innerHTML = '<i data-lucide="'+esc(/^[a-z0-9-]+$/.test(icon)?icon:"circle-dot")+'"></i>';
       $("styleIconGrid").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.styleIcon===icon)));
+      const suggestion=$("styleIconSuggestion");
+      const key=Object.keys(categoryExtraIcons).find(k=>k.toLowerCase()===$("styleArea").value.trim().toLowerCase());
+      const suggested=key?categoryExtraIcons[key]:"";
+      suggestion.hidden=!suggested;
+      suggestion.innerHTML=suggested?'<button type="button" class="btn" data-style-icon="'+esc(suggested)+'" aria-pressed="'+String(icon===suggested)+'"><i data-lucide="'+esc(suggested)+'"></i> Icono sugerido para '+esc(key)+'</button>':"";
       refreshIcons();
     }
     function loadCategoryStyle(){
@@ -2787,7 +2795,11 @@
       const areas=uniqueAreas();
       $("styleArea").innerHTML=areas.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");
       if(areas.includes(area)) $("styleArea").value=area;
-      $("styleIconGrid").innerHTML=categoryStyleIcons.map(i=>'<button type="button" data-style-icon="'+i+'" title="'+i+'" aria-label="'+i+'" aria-pressed="false"><i data-lucide="'+i+'"></i></button>').join("");
+      $("styleIconGrid").innerHTML=[...new Set(categoryStyleIcons)].map(i=>{
+        const category=Object.keys(categoryExtraIcons).find(k=>categoryExtraIcons[k]===i);
+        const label=category?category+" · "+i:i;
+        return '<button type="button" data-style-icon="'+esc(i)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" aria-pressed="false"><i data-lucide="'+esc(i)+'"></i></button>';
+      }).join("");
       loadCategoryStyle();
       if(!$("categoryStyleDialog").open) $("categoryStyleDialog").showModal();
     }
@@ -2800,6 +2812,10 @@
     $("styleColor").addEventListener("input",refreshCategoryStylePreview);
     $("styleIcon").addEventListener("input",refreshCategoryStylePreview);
     $("styleIconGrid").addEventListener("click",e=>{
+      const button=e.target.closest("[data-style-icon]");
+      if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
+    });
+    $("styleIconSuggestion").addEventListener("click",e=>{
       const button=e.target.closest("[data-style-icon]");
       if(button){$("styleIcon").value=button.dataset.styleIcon;refreshCategoryStylePreview();}
     });
