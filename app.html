@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="app-version" content="2026.12.15.studio.9" />
+  <meta name="app-version" content="2026.12.18.rescate.1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Acciones" />
@@ -1065,12 +1065,16 @@
         <button class="btn" id="iphoneShortcutBtn"><i data-lucide="square-plus"></i> Acceso rápido iPhone</button><div class="tools-label">Datos y sincronización</div>        <button class="btn" id="importXlsBtn" title="Importar tareas desde un archivo .XLS"><i data-lucide="file-spreadsheet"></i> Importar XLS</button>
         <button class="btn" id="exportXlsxBtn" title="Descargar un Excel con las tareas hechas y por hacer"><i data-lucide="download"></i> Exportar Excel</button>
         <button class="btn" id="sheetSyncBtn" title="Enviar el tablero actual al Google Sheet"><i data-lucide="refresh-cw"></i> Actualizar Sheet</button>
-        <button class="btn" id="cloudPullBtn" title="Traer las tareas guardadas en la nube"><i data-lucide="cloud-download"></i> Traer de nube</button>
-        <button class="btn" id="cloudPushBtn" title="Usar las tareas de este equipo como copia principal"><i data-lucide="cloud-upload"></i> Subir a nube</button></div></details>
+        <button class="btn" id="backupJsonBtn" type="button" title="Descargar todas las tareas en JSON"><i data-lucide="download"></i> Respaldo JSON</button>
+        <button class="btn" id="restoreJsonBtn" type="button" title="Combinar una copia recuperada con tus tareas actuales"><i data-lucide="file-up"></i> Recuperar tareas JSON</button>
+        <button class="btn" id="backupHistoryBtn" type="button"><i data-lucide="history"></i> Historial de respaldos</button>
+        <button class="btn" id="cloudPullBtn" title="Combinar las tareas del equipo con las de la nube"><i data-lucide="cloud-download"></i> Traer de nube</button>
+        <button class="btn" id="cloudPushBtn" title="Combinar y sincronizar las tareas sin borrar las de la nube"><i data-lucide="cloud-upload"></i> Subir a nube</button></div></details>
         <button class="btn primary" id="newTaskBtn"><i data-lucide="plus"></i> Nueva tarea</button>
       </div>
     </header>
     <input id="importXlsFile" type="file" accept=".xls,application/vnd.ms-excel" hidden />
+    <input id="restoreJsonFile" type="file" accept=".json,application/json" hidden />
 
     <section class="overview">
       <div><div class="eyebrow" id="overviewDate">Tu jornada</div><h2>Organizá tu día.</h2><p id="overviewMessage">Todas tus acciones, en un solo lugar.</p></div>
@@ -1579,6 +1583,116 @@
         }
       }catch(e){ console.warn("Limpieza URL restauración:", e); }
       setTimeout(()=>toast("✅ Tareas del trabajo restauradas"),250);
+    }
+    // Track local edits independently of remote snapshots. Never replace a whole list on sync.
+    const taskId = t => String(t.id);
+    const canonicalTask = x => JSON.stringify(x, (_k,v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
+    const taskEqual = (a,b) => !!a && !!b && canonicalTask(a) === canonicalTask(b);
+    const taskState = list => new Map(list.map(t=>[taskId(t),canonicalTask(t)]));
+    let lastLocalState = taskState(tasks);
+    let knownRemote = new Map();
+    let cloudManualBusy = false, cloudWriteRunning = false;
+    const pendingCloudChanges = new Map();
+    function normalizedTaskList(list) {
+      if(!Array.isArray(list)||list.some(t=>!t||typeof t!=="object"||!String(t.id||"").trim()||typeof t.title!=="string")) throw Error("El archivo no contiene una lista válida de tareas.");
+      const m=new Map();
+      for(const t of list)m.set(taskId(t),{...t,id:taskId(t),attachments:Array.isArray(t.attachments)?t.attachments:[]});
+      return [...m.values()];
+    }
+    function combineTaskLists(local,incoming,preferIncoming=false){
+      const map=new Map(local.map(t=>[taskId(t),t]));
+      let added=0,conflicts=0;
+      for(const t of incoming){
+        const id=taskId(t), previous=map.get(id);
+        if(!previous){map.set(id,t);added++;}
+        else if(!taskEqual(previous,t)){conflicts++;if(preferIncoming)map.set(id,t);}
+      }
+      return {tasks:[...map.values()],added,conflicts};
+    }
+    function downloadTaskBackup(list,name="respaldo"){
+      const blob=new Blob([JSON.stringify(list,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="tablero_"+name+"_"+new Date().toISOString().replace(/[:.]/g,"-")+".json";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    }
+    function openBackupDB(){
+      return new Promise((resolve,reject)=>{
+        const req=indexedDB.open("tablero_respaldo_seguro_v1",1);
+        req.onupgradeneeded=()=>req.result.createObjectStore("snapshots",{keyPath:"id",autoIncrement:true});
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      });
+    }
+    async function recordTaskBackup(list,label){
+      const db=await openBackupDB();
+      try{await new Promise((resolve,reject)=>{
+        const tx=db.transaction("snapshots","readwrite");
+        tx.objectStore("snapshots").add({date:new Date().toISOString(),label,tasks:JSON.parse(JSON.stringify(list))});
+        tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+      });}finally{db.close();}
+    }
+    async function listTaskBackups(){
+      const db=await openBackupDB();
+      try{return await new Promise((resolve,reject)=>{
+        const req=db.transaction("snapshots").objectStore("snapshots").getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      });}finally{db.close();}
+    }
+    async function saveBackupBeforeChange(list,label){
+      try{await recordTaskBackup(list,label);return true;}catch(e){
+        console.error("Respaldo:",e);downloadTaskBackup(list,"antes_de_"+label.replace(/[^a-z0-9]/gi,"_"));
+        return confirm("No se pudo guardar el respaldo automático. Se descargó una copia JSON. ¿Confirmás que la guardaste y querés continuar?");
+      }
+    }
+    function applySafeLocalTasks(list){
+      // Persist before switching the in-memory board, so quota errors never discard the current list.
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(list));tasks=list;lastLocalState=taskState(tasks);renderBoard();
+    }
+    let incomingCloudQueue=Promise.resolve();
+    function updateLocalStateFromCloud(remote){
+      if(localStorage.getItem(CLOUD_SYNC_KEY)!=="1"||cloudManualBusy||!Array.isArray(remote))return;
+      incomingCloudQueue=incomingCloudQueue.then(async()=>{
+        if(localStorage.getItem(CLOUD_SYNC_KEY)!=="1"||cloudManualBusy)return;
+        let incoming;try{incoming=normalizedTaskList(remote);}catch(e){return;}
+        const previousKnown=knownRemote;
+        const mergeIncoming=()=>{
+          const map=new Map(tasks.map(t=>[taskId(t),t]));let changed=false,replaced=false;
+          for(const t of incoming){
+            const id=taskId(t),old=map.get(id),prev=previousKnown.get(id);
+            if(pendingCloudChanges.has(id))continue;
+            if(!old){map.set(id,t);changed=true;}
+            else if(!taskEqual(old,t)&&prev&&taskEqual(old,prev)){map.set(id,t);changed=true;replaced=true;}
+          }
+          return {list:[...map.values()],changed,replaced};
+        };
+        let next=mergeIncoming();
+        if(next.replaced){
+          try{await recordTaskBackup(tasks,"antes de cambios de nube");}
+          catch(e){console.warn("No fue posible respaldar los cambios remotos",e);return;}
+          if(cloudManualBusy||localStorage.getItem(CLOUD_SYNC_KEY)!=="1")return;
+          next=mergeIncoming(); // check for local edits made while the backup was written
+        }
+        knownRemote=new Map(incoming.map(t=>[taskId(t),t]));
+        if(next.changed){
+          try{applySafeLocalTasks(next.list);toast("Nube: se incorporaron cambios sin borrar tareas locales");}catch(e){console.error(e);toast("No se pudieron guardar los cambios remotos en este equipo");}
+        }
+      }).catch(console.error);
+    }
+    window.receiveCanvasRemoteTasks=updateLocalStateFromCloud;
+    async function flushCloudChanges(){
+      if(cloudWriteRunning||cloudManualBusy||localStorage.getItem(CLOUD_SYNC_KEY)!=="1"||!window.canvasFirestore||!window.syncTasksToFirestore||!pendingCloudChanges.size)return;
+      cloudWriteRunning=true;
+      try{
+        while(pendingCloudChanges.size&&localStorage.getItem(CLOUD_SYNC_KEY)==="1"){
+          const entries=[...pendingCloudChanges.entries()];
+          const ok=await window.syncTasksToFirestore(entries.filter(([,v])=>v.task).map(([,v])=>v.task),entries.filter(([,v])=>!v.task).map(([id])=>id),new Map(entries.map(([id,v])=>[id,v.expected])));
+          if(ok!==true)throw Error("No se confirmó el guardado.");
+          for(const [id,v] of entries){
+            const latest=pendingCloudChanges.get(id);
+            if(latest===v)pendingCloudChanges.delete(id);
+            else if(latest)latest.expected=v.task;
+          }
+        }
+      }catch(e){console.error("Sincronización:",e);toast("Cambios guardados en este equipo. No se pudo sincronizar; probá Subir a nube.");}
+      finally{cloudWriteRunning=false;}
     }
     let onlyPending = settings.onlyPending !== false;
     let collapsedAreas = new Set(settings.collapsedAreas || []);
@@ -3524,80 +3638,99 @@
     }
 
     async function pullTasksFromCloud(){
-      const btn = $("cloudPullBtn");
-      const originalText = btn?.innerHTML;
-      if(btn){ btn.disabled = true; btn.textContent = "Conectando…"; }
-      if(!await ensureCloudReady()){
-        if(btn){ btn.disabled = false; btn.innerHTML = originalText; refreshIcons(); }
-        toast("No se pudo conectar con Firebase. Recargá la página y probá de nuevo.");
-        return;
-      }
+      if(cloudManualBusy||cloudWriteRunning){toast("Esperá a que termine la sincronización");return;}
+      const btn=$("cloudPullBtn"),originalText=btn.innerHTML;
+      cloudManualBusy=true;btn.disabled=true;btn.textContent="Conectando…";
       try{
-        if(btn) btn.textContent = "Descargando…";
-        const remote = await window.loadTasksFromFirestore();
-        if(!Array.isArray(remote) || !remote.length){
-          toast("La nube está vacía: no encontré tareas para traer.");
-          return;
-        }
-        const preview = remote.slice(0,12).map((t,i) => `${i+1}. ${t.title || "(sin título)"}`).join("\n");
-        const projectId = (() => {
-          try{
-            const raw = settings.firebaseConfig;
-            const cfg = typeof raw === "string" ? JSON.parse(raw) : raw;
-            return cfg?.projectId || "(sin projectId)";
-          }catch{ return "(config inválida)"; }
-        })();
-        alert(`Firebase (${projectId}) tiene ${remote.length} tarea${remote.length===1?"":"s"}:\n\n${preview}${remote.length>12?"\n\n…y más.":""}`);
-        tasks = remote.map(t => ({...t, attachments:t.attachments || []}));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        localStorage.setItem(CLOUD_SYNC_KEY, "1");
-
-        onlyPending = false;
-        collapsedAreas = new Set();
-        const clearIds = ["searchInput","areaFilter","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"];
-        clearIds.forEach(id => {
-          const el = $(id);
-          if(el) el.value = "";
-        });
-        saveSettings();
-        renderBoard();
-        try{
-          const own = new URL(location.href);
-          own.searchParams.delete("nube");
-          history.replaceState({}, "", own.toString());
-          if(window.parent && window.parent !== window){
-            const pu = new URL(window.parent.location.href);
-            pu.searchParams.delete("nube");
-            window.parent.history.replaceState({}, "", pu.toString());
-          }
-        }catch(e){}
-        toast(`☁️ LISTO: se trajeron ${tasks.length} tareas de la nube`);
-      }catch(err){
-        console.error("Traer nube:", err);
-        toast("Error al descargar de la nube: " + (err?.message || "desconocido"));
-      }finally{
-        if(btn){ btn.disabled = false; btn.innerHTML = originalText; refreshIcons(); }
-      }
+        if(!await ensureCloudReady())throw Error("No se pudo conectar con Firebase");
+        const remote=normalizedTaskList(await window.loadTasksFromFirestore());
+        if(!remote.length){toast("La nube no tiene tareas. Tus tareas locales quedaron intactas.");return;}
+        const overview=combineTaskLists(tasks,remote);
+        const preferRemote=overview.conflicts>0&&confirm("Hay "+overview.conflicts+" tareas con diferencias entre este equipo y la nube. Aceptar: usar la versión de la nube en esas tareas. Cancelar: conservar la versión de este equipo.");
+        const merged=combineTaskLists(tasks,remote,preferRemote);
+        if(!confirm("Se incorporarán "+merged.added+" tareas de la nube y el tablero quedará con "+merged.tasks.length+" tareas. No se borrará ninguna tarea por traer la nube. ¿Continuar?"))return;
+        if(!await saveBackupBeforeChange(tasks,"antes de traer nube"))return;
+        if(!await saveBackupBeforeChange(remote,"copia nube antes de traer"))return;
+        applySafeLocalTasks(merged.tasks);knownRemote=new Map(remote.map(t=>[taskId(t),t]));
+        localStorage.setItem(CLOUD_SYNC_KEY,"1");
+        // Local conflicts kept intentionally; publishing them requires an explicit safe push.
+        if(preferRemote)for(const t of remote)pendingCloudChanges.delete(taskId(t));
+        onlyPending=false;collapsedAreas=new Set();
+        ["searchInput","areaFilter","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"].forEach(id=>{const el=$(id);if(el)el.value="";});
+        saveSettings();renderBoard();
+        try{const own=new URL(location.href);own.searchParams.delete("nube");history.replaceState({},"",own.toString());if(window.parent&&window.parent!==window){const pu=new URL(window.parent.location.href);pu.searchParams.delete("nube");window.parent.history.replaceState({},"",pu.toString());}}catch(e){}
+        toast("☁️ Se combinaron las tareas: "+tasks.length+" en total.");
+      }catch(err){console.error("Traer nube:",err);toast("No se pudo combinar: "+(err?.message||"error desconocido"));}
+      finally{cloudManualBusy=false;btn.disabled=false;btn.innerHTML=originalText;refreshIcons();}
     }
 
     async function pushTasksToCloud(){
-      if(!await ensureCloudReady()){
-        toast("No se pudo conectar con la nube");
-        return;
-      }
-      const ok = confirm(`Vas a usar las ${tasks.length} tareas de ESTE equipo como lista principal y reemplazar la copia de la nube. ¿Continuar?`);
-      if(!ok) return;
+      if(cloudManualBusy||cloudWriteRunning){toast("Esperá a que termine la sincronización");return;}
+      cloudManualBusy=true;
       try{
-        const uploaded = await window.replaceTasksInFirestore(tasks);
-        if(uploaded !== true) throw new Error("Firebase no confirmó la subida");
-        localStorage.setItem(CLOUD_SYNC_KEY, "1");
-        toast(`☁️ Se subieron ${tasks.length} tareas. Este tablero quedó como principal.`);
-      }catch(err){
-        console.error("Subir nube:", err);
-        const detail = err?.code || err?.message || "error desconocido";
-        toast("No se pudieron subir las tareas: " + detail);
-      }
+        if(!await ensureCloudReady())throw Error("No se pudo conectar con la nube");
+        const remote=normalizedTaskList(await window.loadTasksFromFirestore());
+        const combined=combineTaskLists(tasks,remote,false);
+        if(!confirm("Se combinarán las tareas de ambos equipos: "+combined.tasks.length+" en total. "+combined.conflicts+" tareas tienen diferencias; en esas se usará la versión de este equipo. No se eliminarán tareas exclusivas de la nube. ¿Continuar?"))return;
+        if(!await saveBackupBeforeChange(tasks,"antes de subir nube"))return;
+        if(!await saveBackupBeforeChange(remote,"copia nube antes de subir"))return;
+        const remoteMap=new Map(remote.map(t=>[taskId(t),t]));
+        const merged=combineTaskLists(tasks,remote,false).tasks;
+        const toWrite=merged.filter(t=>!taskEqual(t,remoteMap.get(taskId(t))));
+        applySafeLocalTasks(merged);
+        const queued=[...pendingCloudChanges.entries()];
+        let uploaded=await window.syncTasksToFirestore(toWrite,[],new Map(toWrite.map(t=>[taskId(t),remoteMap.get(taskId(t))||null])));
+        if(uploaded!==true)throw Error("Firebase no confirmó la subida");
+        for(const [id,v] of queued)if(pendingCloudChanges.get(id)===v)pendingCloudChanges.delete(id);
+        knownRemote=new Map(merged.map(t=>[taskId(t),t]));
+        localStorage.setItem(CLOUD_SYNC_KEY,"1");toast("☁️ Se combinaron "+merged.length+" tareas sin borrar las de la nube.");
+      }catch(err){console.error("Subir nube:",err);toast("No se pudo sincronizar: "+(err?.message||"desconocido"));}
+      finally{cloudManualBusy=false;flushCloudChanges();}
     }
+
+    $("backupJsonBtn").addEventListener("click",()=>downloadTaskBackup(tasks));
+    $("backupHistoryBtn").addEventListener("click",async()=>{
+      try{
+        const backups=(await listTaskBackups()).sort((a,b)=>b.id-a.id);
+        if(!backups.length){toast("Todavía no hay respaldos automáticos");return;}
+        const dialog=document.createElement("dialog");dialog.style.cssText="max-width:650px;width:92%;padding:22px;border:1px solid #cbd5e1;border-radius:14px";
+        const header=document.createElement("h3");header.textContent="Historial de respaldos";dialog.append(header);
+        const close=document.createElement("button");close.className="btn";close.textContent="Cerrar";close.onclick=()=>dialog.close();dialog.append(close);
+        const list=document.createElement("div");list.style.cssText="display:grid;gap:10px;max-height:60vh;overflow:auto;margin-top:14px";
+        for(const backup of backups){
+          const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding:8px";
+          const label=document.createElement("span");label.textContent=new Date(backup.date).toLocaleString("es-AR")+" · "+backup.label+" · "+backup.tasks.length+" tareas";
+          const dl=document.createElement("button");dl.className="btn";dl.textContent="Descargar JSON";dl.onclick=()=>downloadTaskBackup(backup.tasks,"historial_"+backup.id);row.append(label,dl);list.append(row);
+        }
+        dialog.append(list);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
+      }catch(e){toast("No se pudo abrir el historial de respaldos.");}
+    });
+    $("restoreJsonBtn").addEventListener("click",()=>$("restoreJsonFile").click());
+    $("restoreJsonFile").addEventListener("change",async(e)=>{
+      const file=e.target.files?.[0];e.target.value="";
+      if(!file)return;
+      if(cloudManualBusy||cloudWriteRunning){toast("Esperá a que termine la sincronización y volvé a elegir el JSON.");return;}
+      cloudManualBusy=true;
+      try{
+        const raw=JSON.parse(await file.text());
+        const recovered=normalizedTaskList(Array.isArray(raw)?raw:raw.tasks);
+        if(!recovered.length){toast("El archivo no contiene tareas.");return;}
+        const first=combineTaskLists(tasks,recovered);
+        const preferRecovered=first.conflicts>0&&confirm("Encontré "+first.conflicts+" tareas que existen tanto en la copia recuperada como en el tablero, con datos diferentes. Aceptar: usar las versiones recuperadas (sus estados y detalles). Cancelar: conservar los estados y detalles actuales.");
+        const merged=combineTaskLists(tasks,recovered,preferRecovered);
+        if(!confirm("Se agregarán "+merged.added+" tareas recuperadas y quedarán "+merged.tasks.length+" tareas en total. Se conservarán todas las tareas exclusivas del tablero actual. ¿Confirmar recuperación?"))return;
+        if(!await saveBackupBeforeChange(tasks,"antes de recuperar JSON"))return;
+        if(!await saveBackupBeforeChange(recovered,"archivo recuperado"))return;
+        // Keep restored data local until the user verifies it and chooses the safe push.
+        localStorage.removeItem(CLOUD_SYNC_KEY);pendingCloudChanges.clear();
+        applySafeLocalTasks(merged.tasks);
+        onlyPending=false;collapsedAreas=new Set();
+        ["searchInput","areaFilter","actionTypeFilter","statusFilter","substatusFilter","deadlineFilter"].forEach(id=>{const el=$(id);if(el)el.value="";});
+        saveSettings();renderBoard();
+        toast("✅ Recuperación lista: "+merged.added+" tareas agregadas. Revisá el tablero antes de presionar Subir a nube.");
+      }catch(err){console.error("Recuperar JSON:",err);toast("No se pudo recuperar: "+(err?.message||"archivo inválido"));}
+      finally{cloudManualBusy=false;}
+    });
 
     $("cloudPullBtn").addEventListener("click", pullTasksFromCloud);
     $("cloudPushBtn").addEventListener("click", pushTasksToCloud);
@@ -3680,30 +3813,22 @@
     window.addEventListener("canvas-firebase-ready", () => initializeFirebaseIfConfigured());
 
     async function initializeFirebaseIfConfigured(){
-      const raw = settings.firebaseConfig;
-      if(!raw || !window.initCanvasFirebase) return;
+      const raw=settings.firebaseConfig;
+      if(!raw||!window.initCanvasFirebase)return;
       try{
-        const config = typeof raw === "string" ? JSON.parse(raw) : raw;
-        const db = await window.initCanvasFirebase(config);
-        if(db && localStorage.getItem(CLOUD_SYNC_KEY) === "1"){
-          const remote = await window.loadTasksFromFirestore();
-          if(Array.isArray(remote) && remote.length){
-            tasks = remote;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-            renderBoard();
-          }
-        }
-      }catch(err){
-        console.error(err);
-      }
+        const config=typeof raw==="string"?JSON.parse(raw):raw;
+        await window.initCanvasFirebase(config);
+        flushCloudChanges();
+      }catch(err){console.error(err);}
     }
-
     function saveTasksCloudReady(){
+      const next=taskState(tasks);
       saveTasks();
-      if(localStorage.getItem(CLOUD_SYNC_KEY) === "1" && window.canvasFirestore && window.syncTasksToFirestore){
-        window.syncTasksToFirestore(tasks).catch(console.error);
+      if(localStorage.getItem(CLOUD_SYNC_KEY)==="1"){
+        for(const t of tasks)if(lastLocalState.get(taskId(t))!==next.get(taskId(t)))pendingCloudChanges.set(taskId(t),{task:JSON.parse(JSON.stringify(t)),expected:pendingCloudChanges.has(taskId(t))?pendingCloudChanges.get(taskId(t)).expected:(knownRemote.get(taskId(t))||null)});
+        for(const id of lastLocalState.keys())if(!next.has(id))pendingCloudChanges.set(id,{task:null,expected:pendingCloudChanges.has(id)?pendingCloudChanges.get(id).expected:(knownRemote.get(id)||null)});
       }
-      queueSheetSync();
+      lastLocalState=next;flushCloudChanges();queueSheetSync();
     }
 
     function queueReminderSync(){
@@ -3843,7 +3968,7 @@
 
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, setDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocsFromServer, setDoc, deleteDoc, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
     window.initCanvasFirebase = async function(config){
       try{
@@ -3852,14 +3977,10 @@
         const db = getFirestore(app);
         window.canvasFirestore = db;
         if(!window.canvasLiveUnsubscribe){
-          window.canvasLiveUnsubscribe = onSnapshot(collection(db, "canvas_tasks"), snap => {
-            if(!snap || snap.empty) return;
-            const remote = snap.docs.map(d => ({id:d.id, ...d.data()}));
-            const localJson = JSON.stringify((window.getCanvasTasks?.() || []).map(t => ({...t, attachments:t.attachments || []})));
-            const remoteJson = JSON.stringify(remote.map(t => ({...t, attachments:t.attachments || []})));
-            if(localStorage.getItem("tablero_canvas_cloud_sync_v1") === "1" && localJson !== remoteJson && window.applyCanvasRemoteTasks){
-              window.applyCanvasRemoteTasks(remote);
-            }
+          window.canvasLiveUnsubscribe = onSnapshot(collection(db, "canvas_tasks"), {includeMetadataChanges:true}, snap => {
+            if(!snap || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+            const remote=snap.docs.map(d=>({...d.data(),id:d.id}));
+            window.receiveCanvasRemoteTasks?.(remote);
           }, err => console.error("Firebase live:", err));
         }
         return db;
@@ -3889,43 +4010,34 @@
       return safe;
     }
 
-    window.syncTasksToFirestore = async function(tasks){
-      const db = window.canvasFirestore;
-      if(!db) return false;
-      const ref = collection(db, "canvas_tasks");
-      const snap = await getDocs(ref);
-      const safeTasks = (tasks || []).map(cloudSafeTask);
-      const wanted = new Set(safeTasks.map(t => String(t.id)));
-      for(const item of snap.docs){
-        if(!wanted.has(String(item.id))) await deleteDoc(doc(db, "canvas_tasks", item.id));
+    window.syncTasksToFirestore=async function(upserts,deletedIds=[],expected=null){
+      const db=window.canvasFirestore;if(!db)return false;
+      const stable=x=>JSON.stringify(x,(_k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+      const normalize=x=>x?cloudSafeTask({...x,attachments:x.attachments||[]}):null;
+      async function writeOne(id,next){
+        const ref=doc(db,"canvas_tasks",String(id));
+        if(!expected){if(next)await setDoc(ref,next);else await deleteDoc(ref);return;}
+        await runTransaction(db,async tx=>{
+          const snap=await tx.get(ref),current=snap.exists()?{...snap.data(),id:snap.id}:null;
+          if(stable(normalize(current))===stable(normalize(next)))return;
+          const previous=expected.get(String(id))||null;
+          if(stable(normalize(current))!==stable(normalize(previous)))throw Error("La nube cambió desde la última revisión. Usá Traer de nube y luego Subir a nube para revisar las diferencias.");
+          if(next)tx.set(ref,next);else tx.delete(ref);
+        });
       }
-      for(const task of safeTasks){
-        await setDoc(doc(db, "canvas_tasks", String(task.id)), task);
-      }
+      for(const task of (upserts||[]).map(cloudSafeTask))await writeOne(task.id,task);
+      // Only explicit local deletions are sent, never inferred by comparing whole lists.
+      for(const id of deletedIds)await writeOne(id,null);
       return true;
     };
-
-    window.loadTasksFromFirestore = async function(){
-      const db = window.canvasFirestore;
-      if(!db) return null;
-      const snap = await getDocs(collection(db, "canvas_tasks"));
-      return snap.docs.map(d => ({id:d.id, ...d.data()}));
+    window.loadTasksFromFirestore=async function(){
+      const db=window.canvasFirestore;if(!db)return null;
+      const snap=await getDocsFromServer(collection(db,"canvas_tasks"));
+      return snap.docs.map(d=>({...d.data(),id:d.id}));
     };
-
-    window.replaceTasksInFirestore = async function(tasks){
-      const db = window.canvasFirestore;
-      if(!db) return false;
-      const ref = collection(db, "canvas_tasks");
-      const snap = await getDocs(ref);
-      const safeTasks = (tasks || []).map(cloudSafeTask);
-      const wanted = new Set(safeTasks.map(t => String(t.id)));
-      for(const item of snap.docs){
-        if(!wanted.has(String(item.id))) await deleteDoc(doc(db, "canvas_tasks", item.id));
-      }
-      for(const task of safeTasks){
-        await setDoc(doc(db, "canvas_tasks", String(task.id)), task);
-      }
-      return true;
+    window.replaceTasksInFirestore=async function(tasks){
+      // Kept for compatibility with the current interface. This is now non-destructive.
+      return window.syncTasksToFirestore(tasks,[],new Map((tasks||[]).map(t=>[String(t.id),null])));
     };
 
     window.dispatchEvent(new Event("canvas-firebase-ready"));
